@@ -49,10 +49,9 @@ keeps a stable adapter path so each runner can adopt its checked pin independent
   the selected operator's app grants and calls the public review and event
   commands. A one-app workspace can use this interface without defining any
   shared coordinator role.
-- Put cross-game policies and workspace-specific role contracts in Games
-  Workspace. Use App Coordinator to launch and inspect the registered
-  sessions. Keep reusable work, handoff and delivery primitives with the kits
-  that own them.
+- Put cross-game policies and workspace-specific role contracts in `games-workspace`.
+  Use App Coordinator to launch and inspect registered sessions. Keep reusable
+  work, handoff and delivery primitives with the kits that own them.
 
 ## Coordinator naming and migration
 

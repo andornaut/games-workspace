@@ -11,7 +11,7 @@ The [development and delivery policy](../design/game-policies.md#development-and
 3. A departure captures local `main`, runs its full gate in an isolated container and pushes that exact commit by fast-forward. GitHub Actions builds the admitted commit and deploys its artifact to Cloudflare after the required checks pass. The runner tracks CI and deployment for that same commit. When the range changes only paths under `docs/` and the runner has no pending deployment, it skips the gate and deployment, pushes the exact commit and watches required CI.
 4. Failures are fixed forward with a new change on `main`. Failed trees are never retried unchanged, and nothing is reverted.
 
-The games workspace sets `resources.memoryMiB` to `4096` in each game's `delivery-kit.json`. Local container launchers use the same 4 GiB ceiling. See [resource admission](../design/game-policies.md#resource-admission).
+The games-workspace sets `resources.memoryMiB` to `4096` in each game's `delivery-kit.json`. Local container launchers use the same 4 GiB ceiling. See [resource admission](../design/game-policies.md#resource-admission).
 
 ### Delivery control
 
