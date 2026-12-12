@@ -76,7 +76,7 @@ affected resident, and use the idle and drained boundary above.
 
 ## Role messaging
 
-All roles, in Claude and Codex, use the coordination-kit CLI installed in the primary Games Workspace checkout and pass that checkout's absolute root, including from a game or kit worktree. Invoke it as `node <root>/node_modules/@andornaut/coordination-kit/dist/cli.js --root <root> ...`, never through `npx`. Follow the [communication and recipient guards](../design/game-policies.md#communication).
+All roles, in Claude and Codex, use the coordination-kit CLI installed in the primary games-workspace checkout and pass that checkout's absolute root, including from a game or kit worktree. Invoke it as `node <root>/node_modules/@andornaut/coordination-kit/dist/cli.js --root <root> ...`, never through `npx`. Follow the [communication and recipient guards](../design/game-policies.md#communication).
 
 Use `@andornaut/coordination-kit/build/registry` for registry SDK imports and
 `@andornaut/delivery-kit/build/source-identity` for Delivery Kit source identity
@@ -106,7 +106,7 @@ Pull your inbox at startup, on a wake and at each safe work boundary. After an a
 
 Use `harness doctor --role ROLE` to check the route and managed endpoint without sending. Session startup, `codex ready`, diagnostics and wakes use the same managed socket when no override is set. Invalid overrides fail closed. A readiness probe does not establish native question clearance.
 
-Send a note to the Games Workspace coordinator using its current registry key. In the recipient session, read and close it.
+Send a note to the games-workspace coordinator using its current registry key. In the recipient session, read and close it.
 
 ```bash
 COORDINATOR_ROOT=/absolute/path/to/games-workspace
@@ -119,7 +119,7 @@ node "$CK" --root "$COORDINATOR_ROOT" msg done ID --work ck-0017
 
 ## Monitoring
 
-Delivery Kit records the scheduled review once per hour at :30 in America/Toronto and delivers bus events as they happen. The stored brief summarizes the selected review route. Quiet slots create no inbox notice or wake. A new actionable finding sends a reference to the owner who can act, or to the Games Workspace coordinator if it needs routing. Inspect the recorded slot with `review show --app ID --slot ISO_TIMESTAMP` using the review host's ID. The Games Workspace coordinator works with owners to reconcile the workspace, including independent work.
+Delivery Kit records the scheduled review once per hour at :30 in America/Toronto and delivers bus events as they happen. The stored brief summarizes the selected review route. Quiet slots create no inbox notice or wake. A new actionable finding sends a reference to the owner who can act, or to the games-workspace coordinator if it needs routing. Inspect the recorded slot with `review show --app ID --slot ISO_TIMESTAMP` using the review host's ID. The games-workspace coordinator works with owners to reconcile the workspace, including independent work.
 
 Coordination Kit 11.2.1 surfaces eligible unread work at existing review and
 question resolution boundaries. Pending questions still guard their owners.
@@ -221,13 +221,17 @@ paths until their consumers finish.
 
 ## Sessions and handoffs
 
-Each role keeps its exact conversation IDs and one shared edit worktree. Native cwd stays at the game root, or the Games Workspace checkout for shared roles. Every role's window belongs in `codex-games` or `claude-games`. A game role's window is the first word of the game's `coordination-kit.json` name plus the role (`ada-tech`, `archie-art`, `chibi-gameplay`). The coordinator uses `games-workspace`. Kit windows use their registered role names. Windows are alphabetical. Moving windows preserves processes and does not activate a role.
+Use lowercase conversation titles. Shared roles use dash-separated names such as
+`games-workspace` and `delivery-kit`. Game roles use the full registry role key
+with a forward slash, such as `ada-the-navigator/tech`.
 
-The coordination-kit registry resolves each role through its optional harness override, otherwise the registry default. Handoffs select explicit games and any included kit roles or the Games Workspace coordinator. Unselected roles retain their existing owners.
+Each role keeps its exact conversation IDs and one shared edit worktree. Native cwd stays at the game root, or the games-workspace checkout for shared roles. Every role's window belongs in `codex-games` or `claude-games`. A game role's window is the first word of the game's `coordination-kit.json` name plus the role (`ada-tech`, `archie-art`, `chibi-gameplay`). The coordinator uses `games-workspace`. Kit windows use their registered role names. Windows are alphabetical. Moving windows preserves processes and does not activate a role.
+
+The coordination-kit registry resolves each role through its optional harness override, otherwise the registry default. Handoffs select explicit games and any included kit roles or the games-workspace coordinator. Unselected roles retain their existing owners.
 
 ### Start the workspace
 
-Run `npm start` from the Games Workspace checkout to bring the workspace up. It is idempotent: rerun it after a reboot, a crash or a partial start instead of launching roles or runners by hand.
+Run `npm start` from the games-workspace checkout to bring the workspace up. It is idempotent: rerun it after a reboot, a crash or a partial start instead of launching roles or runners by hand.
 
 ```bash
 npm start
@@ -252,7 +256,7 @@ Start reads only the operator and agent socket variables from a runner's environ
 
 ### Inspect and resume
 
-Run from the primary Games Workspace checkout or pass its path with `--root`. Select each role explicitly.
+Run from the primary games-workspace checkout or pass its path with `--root`. Select each role explicitly.
 
 ```bash
 node scripts/sessions.mjs plan --role games-workspace --role art-kit

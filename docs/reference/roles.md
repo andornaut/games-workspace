@@ -29,7 +29,7 @@ These contracts describe duties and desired capabilities. They grant no authorit
 
 Game roles are addressed as `<game>/art`, `<game>/gameplay` and `<game>/tech`. Shared roles use their names directly. Repository file ownership maps remain authoritative.
 
-### Art
+### art
 
 Own the game's visual assets and asset pipeline.
 
@@ -38,22 +38,22 @@ Own the game's visual assets and asset pipeline.
 - Handoffs: Give Tech reviewed assets, exact revisions and disclosed deviations; Route reusable asset needs to art-kit; keep game-specific art in the game.
 - Desired tools: core repository, git, role-messaging; task-specific browser, image-generation, isolated-checks, image-inspection.
 
-### Gameplay
+### gameplay
 
 Own the game's rules, tuning and player-facing copy.
 
 - Owns: Precise approved rules, values and player copy in the game's existing design documents; Proposals and unresolved decisions with explicit status for future source comparison; Exact native decision references in ignored local audit artifacts.
 - Boundaries: Preserve existing approvals; No asset, integration, publication or operational authority.
-- Handoffs: Give Tech precise approved behavior and acceptance cases; Pair design-document updates with implementation and reconcile superseded rules into a consistent current specification; Route reusable contracts to game-kit and global policy questions to Games Workspace.
+- Handoffs: Give Tech precise approved behavior and acceptance cases; Pair design-document updates with implementation and reconcile superseded rules into a consistent current specification; Route reusable contracts to game-kit and global policy questions to games-workspace.
 - Desired tools: core repository, git, role-messaging; task-specific browser, isolated-checks.
 
-### Tech
+### tech
 
 Own game implementation, integration and exact-revision approval.
 
 - Owns: Approved implementation and consumer kit adoption; Reviewed integration, focused proof and the exact SHA, base, dependencies and approval package.
 - Boundaries: Preserve Art and Gameplay ownership and independent acceptance; After confirmed operational transfer, no queue admission, runner mutation or delivery reporting authority.
-- Handoffs: Give Games Workspace the reviewed exact-revision delivery approval and blockers; Route reusable source defects to the owning kit; verify game interactions and adoption.
+- Handoffs: Give games-workspace the reviewed exact-revision delivery approval and blockers; Route reusable source defects to the owning kit; verify game interactions and adoption.
 - Desired tools: core repository, git, role-messaging; task-specific browser, isolated-checks, delivery-observation, image-inspection.
 
 ### art-kit
@@ -80,7 +80,7 @@ Own reusable game delivery for scheduled and ad hoc releases, including the runn
 
 - Owns: Kit source, tests, documentation and checked publication; Runner, delivery control, request and configuration-check contracts for every game.
 - Boundaries: No game source, consumer adoption or live operational authority from source ownership; Never create runners, restart owners or change routing without scoped authorization.
-- Handoffs: Give Games Workspace and Tech checked packages, exact APIs, pins and capability limits.
+- Handoffs: Give games-workspace and Tech checked packages, exact APIs, pins and capability limits.
 - Desired tools: core repository, git, role-messaging; task-specific isolated-checks, native-session, registry, delivery-observation.
 
 ### coordination-kit
@@ -89,10 +89,10 @@ Own reusable cross-harness coordination: registry, store, messaging, harness ada
 
 - Owns: Kit source, tests, documentation and checked publication; Common registry, store, messaging, wake, harness adapter, session, handoff, work, question and hold contracts across Claude and Codex, plus work-file check and report commands.
 - Boundaries: No game source, consumer adoption or live operational authority from source ownership; Never create runners, restart owners or change routing without scoped authorization.
-- Handoffs: Give delivery-kit, Games Workspace and Tech checked packages, exact APIs, pins and capability limits.
+- Handoffs: Give delivery-kit, games-workspace and Tech checked packages, exact APIs, pins and capability limits.
 - Desired tools: core repository, git, role-messaging; task-specific isolated-checks, native-session, registry.
 
-### Games Workspace
+### games-workspace
 
 Coordinate roles, policy, decisions and approved delivery across the workspace. Use the exact registered role key for coordination commands.
 

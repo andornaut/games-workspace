@@ -1,8 +1,8 @@
-# Games Workspace
+# games-workspace
 
 [![Source checks](https://github.com/andornaut/games-workspace/actions/workflows/source.yml/badge.svg)](https://github.com/andornaut/games-workspace/actions/workflows/source.yml)
 
-Games Workspace coordinates Ada the Navigator, Archie, Chibi and four shared
+games-workspace coordinates Ada the Navigator, Archie, Chibi and four shared
 kits. It holds our role catalog, game policies, delivery schedules and
 workspace configuration. The reusable launcher and orchestration package
 live in [App Coordinator](https://github.com/andornaut/app-coordinator).

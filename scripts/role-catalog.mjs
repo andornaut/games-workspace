@@ -224,7 +224,7 @@ export function renderBrief(catalog, context) {
   const handoff =
     contract.type === "games-workspace"
       ? "`CK handoff open|state|ready|active|show`"
-      : "`CK handoff ready|active|show`. Games Workspace opens handoffs and sets state";
+      : "`CK handoff ready|active|show`. games-workspace opens handoffs and sets state";
   const peers = [
     "games-workspace",
     "art-kit",

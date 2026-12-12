@@ -75,7 +75,7 @@
   },
   "roles": {
     "art": {
-      "name": "Art",
+      "name": "art",
       "scope": "game",
       "purpose": "Own the game's visual assets and asset pipeline.",
       "owns": [
@@ -101,7 +101,7 @@
       }
     },
     "gameplay": {
-      "name": "Gameplay",
+      "name": "gameplay",
       "scope": "game",
       "purpose": "Own the game's rules, tuning and player-facing copy.",
       "owns": [
@@ -116,7 +116,7 @@
       "handoffs": [
         "Give Tech precise approved behavior and acceptance cases",
         "Pair design-document updates with implementation and reconcile superseded rules into a consistent current specification",
-        "Route reusable contracts to game-kit and global policy questions to Games Workspace"
+        "Route reusable contracts to game-kit and global policy questions to games-workspace"
       ],
       "tools": {
         "required": ["repository", "git", "role-messaging"],
@@ -124,7 +124,7 @@
       }
     },
     "tech": {
-      "name": "Tech",
+      "name": "tech",
       "scope": "game",
       "purpose": "Own game implementation, integration and exact-revision approval.",
       "owns": [
@@ -136,7 +136,7 @@
         "After confirmed operational transfer, no queue admission, runner mutation or delivery reporting authority"
       ],
       "handoffs": [
-        "Give Games Workspace the reviewed exact-revision delivery approval and blockers",
+        "Give games-workspace the reviewed exact-revision delivery approval and blockers",
         "Route reusable source defects to the owning kit; verify game interactions and adoption"
       ],
       "tools": {
@@ -214,7 +214,7 @@
         "Never create runners, restart owners or change routing without scoped authorization"
       ],
       "handoffs": [
-        "Give Games Workspace and Tech checked packages, exact APIs, pins and capability limits"
+        "Give games-workspace and Tech checked packages, exact APIs, pins and capability limits"
       ],
       "tools": {
         "required": ["repository", "git", "role-messaging"],
@@ -239,7 +239,7 @@
         "Never create runners, restart owners or change routing without scoped authorization"
       ],
       "handoffs": [
-        "Give delivery-kit, Games Workspace and Tech checked packages, exact APIs, pins and capability limits"
+        "Give delivery-kit, games-workspace and Tech checked packages, exact APIs, pins and capability limits"
       ],
       "tools": {
         "required": ["repository", "git", "role-messaging"],
@@ -247,7 +247,7 @@
       }
     },
     "games-workspace": {
-      "name": "Games Workspace",
+      "name": "games-workspace",
       "scope": "shared",
       "purpose": "Coordinate roles, policy, decisions and approved delivery across the workspace. Use the exact registered role key for coordination commands.",
       "owns": [

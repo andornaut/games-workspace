@@ -1,31 +1,31 @@
 ---
 name: game-sessions
-description: Recover existing game Art, Gameplay and Tech sessions and the shared kit and workspace coordinator roles on their registered harness by exact session ID, or replace a closed Games Workspace session on the same harness. Use game-create for new games and game-handoff for harness transfers.
+description: Recover existing game Art, Gameplay and Tech sessions and the shared kit and workspace coordinator roles on their registered harness by exact session ID, or replace a closed games-workspace session on the same harness. Use game-create for new games and game-handoff for harness transfers.
 ---
 
 # Game sessions
 
 For exact-ID recovery and scope checks, read `node_modules/@andornaut/coordination-kit/skills/coordination-recovery/SKILL.md`. Use `game-handoff` for harness changes.
 
-In an unenrolled workspace, `ck` is `node <root>/node_modules/@andornaut/coordination-kit/dist/cli.js --root <root>` and `dk G` is `DELIVERY_KIT_ROOT=<root> node <game>/node_modules/@andornaut/delivery-kit/dist/cli.js`, where `<root>` is the Games Workspace checkout. Never use npx.
+In an unenrolled workspace, `ck` is `node <root>/node_modules/@andornaut/coordination-kit/dist/cli.js --root <root>` and `dk G` is `DELIVERY_KIT_ROOT=<root> node <game>/node_modules/@andornaut/delivery-kit/dist/cli.js`, where `<root>` is the games-workspace checkout. Never use npx.
 
 On an admitted successor, the trusted workspace owner calls the session or startup entry with the qualified owner binding. Use its admitted registry projection to verify exact IDs and paths. Register an existing binding through `runSelectedHandoff(root, owner, ["session", "start", "--role", publicRole, "--native-id", id], reply)` in `scripts/role-admission.mjs`. Keep unqualified registry replacement, channel and runner operations pending with their owners.
 
-Bring the workspace up with `npm start` from the Games Workspace checkout, or `npm start -- --role ROLE` for selected roles. It resumes each role on its registry harness, confirms the development-channel prompt and reconciles runners managed by this workspace. Never start a role or runner by hand: a hand-started frontend lacks the delivery-kit channel, and a runner under another operator refuses departures with `caller-unbound`.
+Bring the workspace up with `npm start` from the games-workspace checkout, or `npm start -- --role ROLE` for selected roles. It resumes each role on its registry harness, confirms the development-channel prompt and reconciles runners managed by this workspace. Never start a role or runner by hand: a hand-started frontend lacks the delivery-kit channel, and a runner under another operator refuses departures with `caller-unbound`.
 
 ## Identity and scope
 
 - Every role's window lives in `claude-games` or `codex-games`. A game role uses the first word of the game's name plus the role (`ada-tech`, `archie-art`). The coordinator window is `games-workspace` and other shared roles use their registered names.
-- Native cwd is the game root (game roles) or the Games Workspace root (shared roles). Edit scope is `.worktrees/art|gameplay|tech` (games) or `.worktrees/coordinator` (kits). Keep their branches and WIP.
+- Native cwd is the game root (game roles) or the games-workspace root (shared roles). Edit scope is `.worktrees/art|gameplay|tech` (games) or `.worktrees/coordinator` (kits). Keep their branches and WIP.
 
 ## Resume existing sessions
 
-1. From the Games Workspace checkout run `node scripts/sessions.mjs plan` for all registered roles, or repeat `--role ROLE` to narrow the read-only inventory. Use `--root` to select a checkout. A slot is `live` when the exact frontend is present, `missing` when it has no pane or process, `dead` when its exact marked pane has exited or returned to the shell, or `blocked` when the binding is missing or ambiguous. Preserve blocked slots and report their reasons.
+1. From the games-workspace checkout run `node scripts/sessions.mjs plan` for all registered roles, or repeat `--role ROLE` to narrow the read-only inventory. Use `--root` to select a checkout. A slot is `live` when the exact frontend is present, `missing` when it has no pane or process, `dead` when its exact marked pane has exited or returned to the shell, or `blocked` when the binding is missing or ambiguous. Preserve blocked slots and report their reasons.
 2. Verify the exact native ID and cwd. `npm start -- --role ROLE` uses `sessions.mjs resume` for eligible slots without adding a prompt. Selecting Tech also reconciles that game's runner. Use `--force-rebind` for a busy runner only with the corresponding authority.
 3. On Claude, the launcher confirms only the exact "Loading development channels" prompt with option 1 selected, the role channel listed and no draft. Report any directory-trust prompt to the user.
 4. The resumed role follows the bundled session-start verification. If a recorded decision no longer has a visible form, its owner re-prompts with the same options. The record stays pending until the user explicitly answers or cancels.
 
-## Replace a closed Games Workspace session
+## Replace a closed games-workspace session
 
 An explicit same-harness replacement request authorizes changing the ID, nothing broader.
 
