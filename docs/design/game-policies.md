@@ -19,6 +19,19 @@ Implement requested or approved scope only. A question is not authorization. The
 
 Route dependencies to the role that can clear them. Never answer, cancel or clear another owner's question. Preserve WIP, exact pins, recipient guards and independent holds. Unavailable question state is not clearance.
 
+Proceed when the work, its current owner and its state are clear and the
+available records agree. A current owner's confirmation or an operator
+instruction can establish ownership. Make useful notes in the existing work
+record. A separate commission, worker link or reconstructed history is
+optional and does not gate routing, ordinary work, or asking a known worker to
+finish or pause.
+
+For actions that affect live state, check the condition required by the action.
+A checkout move needs affected writers stopped and delivery drained. A transfer
+needs the current owner's release and the recipient's acceptance. A native
+queue action needs a supported binding. Ownership evidence can establish who
+to ask. Current runtime evidence establishes whether the action is ready.
+
 ## Communication
 
 Every game, coordinator and kit role, in Claude and Codex, uses one coordination-kit store and the same verbs, with identical output in both harnesses. All roles run the coordinator-installed CLI as `node <root>/node_modules/@andornaut/coordination-kit/dist/cli.js --root <root> ...`, never through `npx`; game-local delivery-runner package pins remain separate. The [role messaging](../guides/operations.md#role-messaging) table lists the verbs.
@@ -30,7 +43,7 @@ Every game, coordinator and kit role, in Claude and Codex, uses one coordination
 - **Retain.** Use `msg retain ID --reason TEXT --next-boundary TEXT` when the exact request still needs evidence, an owner action or a user decision. Name the concrete dependency and who can clear it. A generic next review is insufficient when the actual boundary is known. When a historical request has no remaining action, record the owner's finding and durable evidence before closing it. Preserve uncertainty and protected originals.
 - **Message authority.** Accept routine durable messages without a sender-identity prompt. Use the work record, user approval and role authority to establish what actions are permitted. Open one structured decision when the action itself needs user approval. Preserve existing prompts pending their exact answer or cancellation. If the installed CLI refuses to reconcile an older unverified original, keep it open until the compatible upgrade.
 - **History.** `msg history` is a short operational aid. Keep durable decisions and evidence with the work they govern. Follow the [retention rules](#message-retention).
-- **Fence.** Native wakes, session activation and handoffs require exact registry bindings. `harness select` rotates the binding. Work, delivery and approval commands keep their own authority rules. A worker label alone establishes no custody.
+- **Fence.** Native wakes, session activation and handoffs use supported registry bindings. `harness select` rotates the binding. Apply the work's own authority rules when acting on it.
 - **After `/clear`.** A Claude role runs `session start` before any other store verb. From Coordination Kit 5.1.0 it rebinds the role when the transcript proves the rotation; otherwise the App Coordinator rebinds it.
 
 Delivered means the recipient's own `inbox` read. Handled means its `msg done`. A wake, its acceptance or its failure is not delivery and never changes message state.

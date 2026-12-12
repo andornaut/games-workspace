@@ -301,6 +301,8 @@ maintenance window:
    active workers, runner owners, launch roots, Git remote, review and delivery
    routes, and any absolute references to the checkout. Record the current
    registry revision, journal head, runner controls and ingest cursors.
+   Use the current owner or operator's confirmation for custody. Carry forward
+   old records and unresolved work while checking today's processes and writes.
 2. Rehearse the checkout move on a disposable copy using the exact supported
    Coordination Kit rebind procedure. Verify access to the same journal,
    original messages, work, holds, pending decisions and handoffs. Keep
