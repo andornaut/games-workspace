@@ -231,7 +231,9 @@ The coordination-kit registry resolves each role through its optional harness ov
 
 ### Start the workspace
 
-Run `npm start` from the games-workspace checkout to bring the workspace up. It is idempotent: rerun it after a reboot, a crash or a partial start instead of launching roles or runners by hand.
+Use the Node version in `.nvmrc`. From the games-workspace checkout,
+`npm start` uses the pinned App Coordinator launcher. Rerun it after a reboot,
+a crash or a partial start to preserve live roles and start missing ones.
 
 ```bash
 npm start
@@ -242,9 +244,8 @@ npm start -- --harness claude
 Set `deliveryStartup.<app>` in [app-coordinator.json](../../app-coordinator.json)
 to `external` when another service or operator starts the runner. Startup then
 resumes the role without inspecting or changing that runner. Use `coordinator`
-to manage runner startup here. When an app has no entry, startup uses the
-existing default and manages its runner if it has a registered bus owner.
-Apps without a registered bus owner have no runner to manage.
+to manage runner startup here. Startup manages only apps explicitly set to
+`coordinator` that have a registered bus owner.
 
 - Every registered role resumes on the harness the registry resolves for it, through the same path as `sessions.mjs resume`. Live panes are preserved, only missing or dead slots start, and blocked slots are reported without changes.
 - `--role ROLE` (repeatable) limits the roles, and limits runners to games whose bus owner is selected. `--harness claude|codex` only asserts the registry: start refuses when any selected role resolves to another harness. A harness change goes through the [game-handoff](../../skills/game-handoff/SKILL.md) skill.

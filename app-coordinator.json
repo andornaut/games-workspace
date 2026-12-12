@@ -21,7 +21,8 @@
     "roleAliases": {
       "games-workspace": "game-coordinator",
       "game-coordinator": "games-workspace"
-    }
+    },
+    "claudeChannel": "delivery-kit-monitor"
   },
   "deliverySshAgent": "checkout",
   "deliveryStartup": {
