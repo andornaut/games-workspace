@@ -5,7 +5,6 @@
       "ada-the-navigator/art": "ada-art",
       "ada-the-navigator/gameplay": "ada-gameplay",
       "ada-the-navigator/tech": "ada-tech",
-      "app-coordinator": "app-coordinator",
       "archies-dog-walks/art": "archie-art",
       "archies-dog-walks/gameplay": "archie-gameplay",
       "archies-dog-walks/tech": "archie-tech",
@@ -15,12 +14,13 @@
       "chibis-way-home/tech": "chibi-tech",
       "coordination-kit": "coordination-kit",
       "delivery-kit": "delivery-kit",
-      "game-coordinator": "app-coordinator",
-      "game-kit": "game-kit"
+      "game-coordinator": "games-workspace",
+      "game-kit": "game-kit",
+      "games-workspace": "games-workspace"
     },
     "roleAliases": {
-      "app-coordinator": "game-coordinator",
-      "game-coordinator": "app-coordinator"
+      "games-workspace": "game-coordinator",
+      "game-coordinator": "games-workspace"
     }
   },
   "deliverySshAgent": "checkout",

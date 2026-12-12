@@ -57,11 +57,11 @@ test("role contracts resolve game ownership and shared kits without guessing unk
     "game-kit",
     "delivery-kit",
     "coordination-kit",
-    "app-coordinator",
+    "games-workspace",
   ]);
   assert.equal(
     roleContract(catalog, "game-coordinator").type,
-    "app-coordinator",
+    "games-workspace",
   );
   for (const type of ["art", "gameplay", "tech"]) {
     assert.equal(roleContract(catalog, `Any_game.v2/${type}`).type, type);
@@ -266,7 +266,7 @@ const roles = [
   "delivery-kit",
   "coordination-kit",
   "game-coordinator",
-  "app-coordinator",
+  "games-workspace",
 ];
 const retired =
   /\bepochs?\b|enrol|receipt|\bledger\b|accounting|\bmessage (?:send|dispatch|status|reconcile|retire-spool)\b|\binbox (?:snapshot|ack)\b|\bprotocol (?:boundary|claim|work)|\bnpx\b/i;
@@ -325,7 +325,7 @@ test("every role brief stays within 60 lines and 4 KB with long absolute paths",
     contacts
       .filter(
         (name) =>
-          ["game-coordinator", "app-coordinator"].includes(role) ||
+          ["game-coordinator", "games-workspace"].includes(role) ||
           !name.includes("/") ||
           (["art", "gameplay", "tech"].includes(role) &&
             name.startsWith(`${games[0]}/`)),
@@ -389,7 +389,7 @@ test("role briefs name only coordination-kit verbs the installed commands.md lis
   ];
   for (const role of roles) {
     const verbs = briefVerbs(renderBrief(catalog, { ...context, role }));
-    const expected = ["game-coordinator", "app-coordinator"].includes(role)
+    const expected = ["game-coordinator", "games-workspace"].includes(role)
       ? [...common, "handoff open", "handoff state"]
       : common;
     assert.deepEqual([...verbs].sort(), [...expected].sort(), role);

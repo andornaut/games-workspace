@@ -9,11 +9,11 @@ export const verification =
   "Native project, pending questions, quota, HOLD and Remote Control connection require supported native verification by the caller.";
 
 function sessionName(role) {
-  return role === "game-coordinator" ? "app-coordinator" : role;
+  return role === "game-coordinator" ? "games-workspace" : role;
 }
 
 export function resolveSessionRole(registry, name) {
-  if (name === "app-coordinator" && !Object.hasOwn(registry.roles, name)) {
+  if (name === "games-workspace" && !Object.hasOwn(registry.roles, name)) {
     return resolveRole(registry, "game-coordinator");
   }
   return resolveRole(registry, name);
@@ -156,7 +156,7 @@ export function plan(root, registry, options, panes, processes) {
       };
     }
     const renamedCoordinator =
-      role === "app-coordinator" &&
+      role === "games-workspace" &&
       !Object.hasOwn(registry.roles, "game-coordinator");
     const previousMarker = (pane) =>
       renamedCoordinator &&

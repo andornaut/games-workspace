@@ -86,7 +86,7 @@ test("roles default to every registered role and reject unknown names", () => {
     "game/tech",
   ]);
   assert.deepEqual(
-    selectRoles(registry, ["app-coordinator", "game-coordinator"]),
+    selectRoles(registry, ["games-workspace", "game-coordinator"]),
     ["game-coordinator"],
   );
   assert.throws(() => selectRoles(registry, ["nope"]), /nope/);

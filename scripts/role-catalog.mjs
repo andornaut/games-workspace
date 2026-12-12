@@ -11,7 +11,7 @@ const types = [
   "game-kit",
   "delivery-kit",
   "coordination-kit",
-  "app-coordinator",
+  "games-workspace",
 ];
 const roleDocsPath = "docs/reference/roles.md";
 const text = (value) =>
@@ -106,7 +106,7 @@ export function roleContract(catalog, role) {
   if (!text(role)) throw new Error("Role is required");
   const match = /^([^/\r\n]+)\/(art|gameplay|tech)$/.exec(role);
   const type =
-    match?.[2] ?? (role === "game-coordinator" ? "app-coordinator" : role);
+    match?.[2] ?? (role === "game-coordinator" ? "games-workspace" : role);
   if (
     !Object.hasOwn(catalog.roles, type) ||
     (role.includes("/") && match === null)
@@ -222,11 +222,11 @@ export function renderBrief(catalog, context) {
     return `${path.slice(prefix.length)}${name ? ` under ${name}` : ""}`;
   };
   const handoff =
-    contract.type === "app-coordinator"
+    contract.type === "games-workspace"
       ? "`CK handoff open|state|ready|active|show`"
-      : "`CK handoff ready|active|show`. App Coordinator opens handoffs and sets state";
+      : "`CK handoff ready|active|show`. Games Workspace opens handoffs and sets state";
   const peers = [
-    "app-coordinator",
+    "games-workspace",
     "art-kit",
     "game-kit",
     "delivery-kit",
@@ -234,9 +234,9 @@ export function renderBrief(catalog, context) {
   ]
     .filter((type) => type !== contract.type)
     .map((type) =>
-      type === "app-coordinator"
+      type === "games-workspace"
         ? (contacts.find(({ role }) =>
-            ["app-coordinator", "game-coordinator"].includes(role),
+            ["games-workspace", "game-coordinator"].includes(role),
           )?.role ?? type)
         : type,
     );

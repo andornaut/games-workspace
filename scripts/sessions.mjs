@@ -59,7 +59,7 @@ export function startupBrief(
 ) {
   const { root, config, registryFile, varDir } = layout;
   const coordinator =
-    roleContract(catalog, slot.role).type === "app-coordinator";
+    roleContract(catalog, slot.role).type === "games-workspace";
   const contacts = [];
   const unavailableContacts = [];
   for (const role of Object.keys(registry.roles)
