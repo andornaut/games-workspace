@@ -260,8 +260,8 @@ Start reads only the operator and agent socket variables from a runner's environ
 Run from the primary games-workspace checkout or pass its path with `--root`. Select each role explicitly.
 
 ```bash
-node scripts/sessions.mjs plan --role games-workspace --role art-kit
-node scripts/sessions.mjs brief --role games-workspace
+./node_modules/.bin/app-coordinator plan --role games-workspace --role art-kit
+./node_modules/.bin/app-coordinator brief --role games-workspace
 ```
 
 - `plan` reports sorted exact-ID slots, catalog and tool checks and local blockers. `check` also exits nonzero for blockers. Optional role tools are reported separately from launch requirements.
@@ -279,7 +279,7 @@ Every Claude ↔ Codex handoff starts one fresh root conversation for each selec
 
 1. For a prepared handoff, record the handoff ID, scope, current registry revision, and each role's source ID and previous destination ID in its handoff evidence. Record every fresh ID before launch or registry mutation. For Codex, create an empty persistent root thread in the existing native project and role root using the [native creation transaction](../../skills/game-create/contracts.md#native-identity-transaction). For Claude, reserve a fresh UUID and use the [new-session launch path](../../skills/game-create/contracts.md#claude-path).
 2. Use the installed `updateRegistry` API to replace only the selected roles' inactive `conversations[TARGET]` IDs in one revision-checked update. Verify that each destination differs from its source and previous destination, is unique across the registry, and leaves the effective source binding, worktree and hold unchanged. On a revision conflict, re-read and reconcile the exact scope and source bindings before proceeding.
-3. Plan the selected roles with `node scripts/sessions.mjs plan --role ROLE --harness TARGET --held`. If an old destination occupies the canonical pane, verify its recorded identity and idle exit before clearing the slot. Preserve any live turn, pending prompt or draft and report that blocker. Launch the fresh IDs with `node scripts/sessions.mjs resume --role ROLE --harness TARGET --held --handoff-marker ID`. Add `--new` for the first Claude launch only. After ambiguity, verify the native launch before retrying and resume only the fresh ID recorded for this handoff.
+3. Plan the selected roles with `./node_modules/.bin/app-coordinator plan --role ROLE --harness TARGET --held`. If an old destination occupies the canonical pane, verify its recorded identity and idle exit before clearing the slot. Preserve any live turn, pending prompt or draft and report that blocker. Launch the fresh IDs with `./node_modules/.bin/app-coordinator resume --role ROLE --harness TARGET --held --handoff-marker ID`. Add `--new` for the first Claude launch only. After ambiguity, verify the native launch before retrying and resume only the fresh ID recorded for this handoff.
 4. Supply the exact role and handoff ID, current checkpoint location, and the instruction to stay held. The checkpoint links approved work, branches and proof, unresolved original messages, questions and holds. Obtain the fresh conversation's acceptance before switching the harness.
 
 ### Verify and complete a handoff

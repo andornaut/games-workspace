@@ -25,7 +25,7 @@ Use game-sessions runtime/native preflight. The numbered transaction is the Code
 
 1. Persist the creation journal as in step 1, with a fresh random UUID per role recorded before any launch.
 2. Register each UUID held under `conversations.claude` with the same locked registry update as the Codex path ([coordinated registration](#coordinated-registration)).
-3. For each role run `node scripts/sessions.mjs resume --role ROLE --held --new`. It launches `claude --session-id <uuid>` in the game root with the canonical session, window and pane markers. Verify the native session ID and cwd before recording the step done.
+3. For each role run `./node_modules/.bin/app-coordinator resume --role ROLE --held --new`. It launches `claude --session-id <uuid>` in the game root with the canonical session, window and pane markers. Verify the native session ID and cwd before recording the step done.
 4. After an ambiguous launch, never repeat `--new`: the ID may already exist. Reconcile it natively, then use plain `resume`.
 
 ## Coordinated registration
