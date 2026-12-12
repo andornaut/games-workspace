@@ -1,4 +1,5 @@
 {
+  "deliverySshAgent": "checkout",
   "deliveryStartup": {
     "ada-the-navigator": "coordinator",
     "archies-dog-walks": "coordinator",

@@ -59,13 +59,14 @@ export const usage = [
   "  --root PATH      Coordinator checkout. Defaults to the current directory.",
 ].join("\n");
 
-function readDeliveryStartup(root, apps, readFile) {
+function readStartupSettings(root, apps, readFile) {
   const file = resolve(root, "app-coordinator.json");
   let metadata;
   try {
     metadata = JSON.parse(readFile(file, "utf8"));
   } catch (error) {
-    if (error.code === "ENOENT") return {};
+    if (error.code === "ENOENT")
+      return { deliveryStartup: {}, deliverySshAgent: "desktop" };
     if (error instanceof SyntaxError) throw new Error(`${file}: invalid JSON`);
     throw error;
   }
@@ -80,7 +81,10 @@ function readDeliveryStartup(root, apps, readFile) {
         `${file}: deliveryStartup.${app} must be coordinator or external`,
       );
   }
-  return startup;
+  const { deliverySshAgent = "desktop" } = metadata;
+  if (deliverySshAgent !== "desktop" && deliverySshAgent !== "checkout")
+    throw new Error(`${file}: deliverySshAgent must be desktop or checkout`);
+  return { deliveryStartup: startup, deliverySshAgent };
 }
 
 export function selectRoles(registry, requested) {
@@ -144,7 +148,11 @@ export function operatorMismatch(expected, env) {
       : [`${key} is not ${expected.role}'s ${expected.harness} conversation`]),
     ...(env.SSH_AUTH_SOCK === expected.socket
       ? []
-      : [`SSH_AUTH_SOCK is not ${expected.socket}`]),
+      : [
+          expected.socket === undefined
+            ? "SSH_AUTH_SOCK must be unset for checkout authentication"
+            : "SSH_AUTH_SOCK differs from the configured desktop socket",
+        ]),
   ];
 }
 
@@ -152,8 +160,9 @@ export function runnerEnv(base, root, expected) {
   const env = {
     ...base,
     DELIVERY_KIT_ROOT: root,
-    SSH_AUTH_SOCK: expected.socket,
   };
+  delete env.SSH_AUTH_SOCK;
+  if (expected.socket !== undefined) env.SSH_AUTH_SOCK = expected.socket;
   for (const key of Object.values(NATIVE_ENV)) delete env[key];
   env[NATIVE_ENV[expected.harness]] = expected.id;
   return env;
@@ -508,7 +517,11 @@ async function startWorkspace(ports, root, options, layout, access, owner) {
   const roles = selectRoles(registry, options.roles);
   assertHarness(registry, options.harness, roles);
   const apps = layout.config.games;
-  const deliveryStartup = readDeliveryStartup(root, apps, ports.readFile);
+  const { deliveryStartup, deliverySshAgent } = readStartupSettings(
+    root,
+    apps,
+    ports.readFile,
+  );
   const games = Object.keys(apps)
     .sort()
     .filter(
@@ -523,7 +536,11 @@ async function startWorkspace(ports, root, options, layout, access, owner) {
     (r) => r.action === "resume-requested" && r.harness === "claude" && r.pane,
   );
   const prompts = await confirmChannelPrompts(ports, 60000, launched);
-  const runnerPorts = { dk: installedDk(layout), ...ports };
+  const runnerPorts = {
+    dk: installedDk(layout),
+    ...ports,
+    socket: deliverySshAgent === "checkout" ? undefined : ports.socket,
+  };
   const runners = [];
   for (const game of games) {
     if (access.selected) {

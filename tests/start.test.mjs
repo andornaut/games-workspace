@@ -278,6 +278,37 @@ test("a matching runner is kept without lifecycle calls", async () => {
   );
 });
 
+test("checkout authentication clears an inherited agent socket on startup", async () => {
+  const ports = runnerPorts([stopped, running({ identity: { pid: 5151 } })], {
+    CLAUDE_CODE_SESSION_ID: claudeId,
+  });
+  ports.env.SSH_AUTH_SOCK = socket;
+  const code = await main(
+    {
+      ...ports,
+      loadLayout: () => ({ root: "/", config: { games: { game: {} } } }),
+      readRegistry: () => registry,
+      readFile: () =>
+        JSON.stringify({
+          deliverySshAgent: "checkout",
+          deliveryStartup: { game: "coordinator" },
+        }),
+      sessions: async ({ output }) =>
+        output(
+          JSON.stringify({
+            slots: [{ role: "game/tech", state: "live", action: "preserved" }],
+          }),
+        ),
+      output: () => {},
+    },
+    ["--root", "/", "--role", "game/tech"],
+  );
+  assert.equal(code, 0);
+  const [, startEnv] = ports.calls.find(([name]) => name === "runner start");
+  assert.equal(Object.hasOwn(startEnv, "SSH_AUTH_SOCK"), false);
+  assert.equal(startEnv.CLAUDE_CODE_SESSION_ID, claudeId);
+});
+
 test("a busy stale runner is left alone without --force-rebind", async () => {
   const ports = runnerPorts([running({ idle: false })], {
     ...goodEnv,
