@@ -58,8 +58,9 @@ keeps a stable adapter path so each runner can adopt its checked pin independent
 
 [**App Coordinator**](https://github.com/andornaut/app-coordinator) is the
 reusable tool. **Games Workspace** is this instance for our three games. The
-Games Coordinator is its operator role. The live checkout and registry role
-still use `game-coordinator`.
+Games Coordinator is its operator role. The live checkout uses
+`games-workspace`, and the store keeps its existing `game-coordinator` role
+key pending role selection.
 
 Keep the display name independent of the registry ID and checkout path.
 The [rename runbook](../guides/operations.md#rename-the-coordinator) covers
@@ -176,7 +177,7 @@ Game and kit paths are relative to the coordinator checkout in `coordination-kit
 
 ```text
 workspace/
-  game-coordinator/
+  games-workspace/
     coordination-kit.json, roles.json           tracked workspace and role definitions
     package.json, package-lock.json   tracked kit pins
     docs/, scripts/, skills/, tests/  tracked policy, tooling and checks

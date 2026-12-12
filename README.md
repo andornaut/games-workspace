@@ -1,6 +1,6 @@
 # Games Workspace
 
-[![Source checks](https://github.com/andornaut/game-coordinator/actions/workflows/source.yml/badge.svg)](https://github.com/andornaut/game-coordinator/actions/workflows/source.yml)
+[![Source checks](https://github.com/andornaut/games-workspace/actions/workflows/source.yml/badge.svg)](https://github.com/andornaut/games-workspace/actions/workflows/source.yml)
 
 Games Workspace coordinates Ada the Navigator, Archie, Chibi and four shared
 kits. It holds our role catalog, game policies, delivery schedules and
@@ -9,8 +9,8 @@ live in [App Coordinator](https://github.com/andornaut/app-coordinator).
 For a single app, Coordination Kit and Delivery Kit can be used independently
 or together.
 
-The live checkout and registry role currently use `game-coordinator`. The
-workspace adopts the packaged launcher at its verified maintenance boundary.
+The live checkout and GitHub repository use `games-workspace`. The store
+keeps `game-coordinator` as its existing role key pending role selection.
 
 - [Choose a setup](docs/design/architecture.md#choose-a-setup) for one app or a shared workspace.
 - [Set up one app](docs/guides/single-app.md) with either kit or both.

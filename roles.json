@@ -288,5 +288,17 @@
       "label": "Work lifecycle",
       "path": "docs/design/game-policies.md#work-lifecycle"
     }
-  ]
+  ],
+  "roleTypes": {
+    "archies-dog-walks/art": "art",
+    "archies-dog-walks/gameplay": "gameplay",
+    "archies-dog-walks/tech": "tech",
+    "chibis-way-home/art": "art",
+    "chibis-way-home/gameplay": "gameplay",
+    "chibis-way-home/tech": "tech",
+    "ada-the-navigator/art": "art",
+    "ada-the-navigator/gameplay": "gameplay",
+    "ada-the-navigator/tech": "tech",
+    "game-coordinator": "app-coordinator"
+  }
 }
