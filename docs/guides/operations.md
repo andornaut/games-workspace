@@ -362,7 +362,7 @@ unresolved hold can keep the checkout at its original location.
 | Path                                | Committed | Contents                                                                                                  |
 | ----------------------------------- | --------- | --------------------------------------------------------------------------------------------------------- |
 | `README.md`                         | yes       | Project overview and documentation links                                                                  |
-| `app-coordinator.json`              | yes       | Per-app runner startup responsibility                                                                     |
+| `app-coordinator.json`              | yes       | Session namespace, window names, role aliases and per-app runner startup responsibility                   |
 | `coordination-kit.json`             | yes       | Workspace configuration for games, kits, shared role names and the review schedule                        |
 | `roles.json`                        | yes       | Role catalog source for the generated `docs/reference/roles.md`                                           |
 | `docs/`                             | yes       | Workspace guides, shared policy, role catalog, design and work history                                    |

@@ -1,4 +1,28 @@
 {
+  "sessions": {
+    "namespace": "games",
+    "windows": {
+      "ada-the-navigator/art": "ada-art",
+      "ada-the-navigator/gameplay": "ada-gameplay",
+      "ada-the-navigator/tech": "ada-tech",
+      "app-coordinator": "app-coordinator",
+      "archies-dog-walks/art": "archie-art",
+      "archies-dog-walks/gameplay": "archie-gameplay",
+      "archies-dog-walks/tech": "archie-tech",
+      "art-kit": "art-kit",
+      "chibis-way-home/art": "chibi-art",
+      "chibis-way-home/gameplay": "chibi-gameplay",
+      "chibis-way-home/tech": "chibi-tech",
+      "coordination-kit": "coordination-kit",
+      "delivery-kit": "delivery-kit",
+      "game-coordinator": "app-coordinator",
+      "game-kit": "game-kit"
+    },
+    "roleAliases": {
+      "app-coordinator": "game-coordinator",
+      "game-coordinator": "app-coordinator"
+    }
+  },
   "deliverySshAgent": "checkout",
   "deliveryStartup": {
     "ada-the-navigator": "coordinator",
