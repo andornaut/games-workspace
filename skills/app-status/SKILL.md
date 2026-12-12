@@ -8,7 +8,7 @@ description: Report outstanding and in-progress work across all registered apps,
 Resolve the workspace root from the registry. By default, cover every registered app, kit and shared role in that workspace.
 
 - In an unenrolled workspace, run `node <root>/node_modules/@andornaut/coordination-kit/dist/cli.js --root <root>` followed by the commands below.
-- On the admitted successor, the trusted App Coordinator owner invokes `runSelectedStatus(root, owner, argv, reply)` from `scripts/role-admission.mjs`. Pass the same commands as argument arrays without a root override. Use public registry names and report any unavailable owner path.
+- On the admitted successor, the trusted workspace owner invokes `runSelectedStatus(root, owner, argv, reply)` from `scripts/role-admission.mjs`. Pass the same commands as argument arrays without a root override. Use public registry names and report any unavailable owner path.
 
 When the installed package bundles `coordination-status`, use its inventory and reporting rules with the invocation above. Apply the workspace scope, delivery and prompt-visibility rules below.
 
