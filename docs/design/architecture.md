@@ -22,7 +22,8 @@ Game Kit and Art Kit are optional libraries for the app itself and can be used w
 | ---------------- | ------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Coordination Kit | Work, messages, decisions, holds, sessions and handoffs. Review routing, briefs, guarded notifications and slot receipts. | An operator or scheduler can call `review deliver` directly. Delivery Kit can call the same command when configured.                                                                                           |
 | Delivery Kit     | Departure schedule and requests, isolated local gates, exact-commit pushes and CI/deploy observation.                     | The app supplies gate commands and CI configuration. In this workspace GitHub Actions builds and deploys to Cloudflare. A configured runner can invoke Coordination Kit for reviews and delivery event ingest. |
-| App Coordinator  | Shared workspace policy, cross-app routing and handoff review, registry administration, and delivery oversight.           | Uses Coordination Kit for records and role operations and Delivery Kit for runner control and delivery evidence. App owners implement, verify and integrate changes.                                           |
+| App Coordinator  | Reusable session planning, startup, and orchestration across registered apps.                                             | Uses Coordination Kit for role and handoff operations and Delivery Kit for explicitly delegated runner startup.                                                                                                |
+| Games Workspace  | Our app and role configuration, cross-game policies, review and departure schedules, and operational state.               | Uses the coordinator launcher and both kits. Game owners implement, verify and integrate changes in their own repositories.                                                                                    |
 | Game Kit         | Shared game runtime, input, layout, Phaser adapters and build integrations.                                               | Games import the pieces they need. Their owners keep product design, content and configuration in the app repository.                                                                                          |
 
 Give each review route one caller. This workspace already uses a Delivery Kit runner to
@@ -30,10 +31,9 @@ trigger the hourly review. A standalone Coordination Kit installation can use an
 invocation or an existing scheduler. The optional delivery adapter is the seam for
 integrated operation. A workspace root selects either standalone delivery or an adapter.
 Delivery Kit owns the packaged workspace adapter. Coordination Kit owns the
-public registry and review contracts the adapter uses. App Coordinator selects the
-adapter and supplies the shared app configuration and operator grants.
-The App Coordinator checkout pins Delivery Kit 11.2.0 and uses a stable adapter
-path so each game runner can adopt the release at its own checked cutover.
+public registry and review contracts the adapter uses. Games Workspace selects the
+adapter and supplies the app configuration and operator bindings. The workspace
+keeps a stable adapter path so each runner can adopt its checked pin independently.
 
 ### Interface rules
 
@@ -49,15 +49,17 @@ path so each game runner can adopt the release at its own checked cutover.
   the selected operator's app grants and calls the public review and event
   commands. A one-app workspace can use this interface without defining any
   shared coordinator role.
-- Put shared policies and cross-app orchestration in App Coordinator. Keep
-  reusable single-app session, status, handoff and delivery commands in the
-  kits that own them.
+- Put cross-game policies and workspace-specific role contracts in Games
+  Workspace. Use App Coordinator to launch and inspect the registered
+  sessions. Keep reusable work, handoff and delivery primitives with the kits
+  that own them.
 
 ## Coordinator naming and migration
 
-**App Coordinator** is the product name. Its scope is a shared portfolio
-of apps. Coordination Kit already handles coordination among agents, including inside a
-single app. The checkout and operational role key still use `game-coordinator`.
+[**App Coordinator**](https://github.com/andornaut/app-coordinator) is the
+reusable tool. **Games Workspace** is this instance for our three games. The
+Games Coordinator is its operator role. The live checkout and registry role
+still use `game-coordinator`.
 
 Keep the display name independent of the registry ID and checkout path.
 The [rename runbook](../guides/operations.md#rename-the-coordinator) covers
