@@ -311,6 +311,11 @@ maintenance window:
    drafts, and drain the affected runners through their supported lifecycle.
    Verify that the old processes and locks are gone. Leave unrelated
    applications and shared infrastructure running.
+   When an approved pause affects a shared Codex endpoint, use the ephemeral
+   Remote Control operation on the pinned server instance. Verify disabled
+   Remote Control and continuing local access for unrelated sessions. Restore
+   Remote Control if the move cannot begin, and verify it is connected before
+   closing the window.
 4. Move and rebind the checkout with writers stopped through destination
    verification. If a check fails before the new binding is published, restore
    the original checkout and cancel the prepared move using the rehearsed
