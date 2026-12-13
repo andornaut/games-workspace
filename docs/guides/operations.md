@@ -106,6 +106,12 @@ Pull your inbox once after startup or activation, on a Coordination Kit notice,
 on an explicit operator request, or during the scheduled review. If a supported
 check shows unread originals, pull once at the next safe boundary.
 
+Send role messages from the role's registered conversation so the CLI can
+resolve its native identity. If the runtime omits that context, pass your own
+verified binding with `--native-id ID` and check `senderVerification` in the
+send receipt. A role address alone can label a message without verifying its
+sender. An unregistered conversation can still queue an unbound request.
+
 Inspect the exact original with `msg status ID` when a send is ambiguous or a
 wake is coalesced, guarded, or delayed. Report the original ID and message state
 alongside the wake outcome, any blocker reference, and the next safe action. A
