@@ -44,6 +44,11 @@ provides the checked game-local package pin and lockfile. The coordinator
 checkout's pin supplies its operator CLI. `npm start` preserves existing
 residents. Use this procedure for intentional runner replacement.
 
+Before upgrading Coordination Kit across a major version, give every game
+runner a Delivery Kit version that supports both Coordination Kit versions.
+Read the running versions with `status --app ID` before switching the shared
+Coordination Kit install. The operator CLI and resident can run different pins.
+
 1. The [operational owner](../reference/roles.md) verifies the game-local
    package against its checked pin and compares the installed and running
    versions with `status --app ID`. Validate the layout with `check-config`.
