@@ -14,13 +14,8 @@
       "chibis-way-home/tech": "chibi-tech",
       "coordination-kit": "coordination-kit",
       "delivery-kit": "delivery-kit",
-      "game-coordinator": "games-workspace",
       "game-kit": "game-kit",
       "games-workspace": "games-workspace"
-    },
-    "roleAliases": {
-      "games-workspace": "game-coordinator",
-      "game-coordinator": "games-workspace"
     },
     "claudeChannel": "delivery-kit-monitor"
   },
