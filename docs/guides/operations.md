@@ -45,15 +45,19 @@ checkout's pin supplies its operator CLI. `npm start` preserves existing
 residents. Use this procedure for intentional runner replacement.
 
 1. The [operational owner](../reference/roles.md) verifies the game-local
-   package against the checked pin and validates the layout with `check-config`.
-   If the game uses an installed unit, verify its executable and arguments.
-2. Wait for the affected residents and shared review host to be idle and
-   drained. Replace one resident at a time. Verify that the old process has
-   exited and its singleton locks are free before starting its replacement.
+   package against its checked pin and compares the installed and running
+   versions with `status --app ID`. Validate the layout with `check-config`.
+   If an installed unit runs the app, verify its executable and arguments.
+2. For an app-only change, wait until that runner is idle and drained. Verify
+   that it has exited and both locks are free before starting its replacement.
+   For a shared adapter path change, stop every affected resident at that
+   boundary before updating `delivery-adapter.json`. Then start the replacements
+   one at a time. Each resident expects the path selected at its startup.
 3. Use `status --app ID` to compare resident and installed provenance and check
    the singleton locks and supported coordinator CLI. Verify the start receipt
    matches the running PID. Preserve the desired delivery control, review route
-   and schedule. Confirm the next normal scheduled slot.
+   and schedule. After a shared change, verify the next normal departures and
+   the first genuine scheduled review.
 
 ### Diagnose a stalled remote-head check
 
@@ -137,18 +141,21 @@ node "$CK" --root "$COORDINATOR_ROOT" msg done ID --work ck-0017
 
 ## Monitoring
 
-Delivery Kit records the scheduled review once per hour at :30 in America/Toronto and delivers bus events as they happen. The stored brief summarizes the selected review route. Quiet slots create no inbox notice or wake. A new actionable finding sends a reference to the owner who can act, or to the games-workspace coordinator if it needs routing. Inspect the recorded slot with `review show --app ID --slot ISO_TIMESTAMP` using the review host's ID. The games-workspace coordinator works with owners to reconcile the workspace, including independent work.
+The Ada runner asks Coordination Kit to store the hourly :30 America/Toronto
+review. Delivery events arrive as they happen. Quiet slots create no notice
+or wake. Inspect a stored brief with `review show --app ID --slot ISO_TIMESTAMP`
+using the review host's app ID.
 
-Coordination Kit 11.2.1 surfaces eligible unread work at existing review and
-question resolution boundaries. Pending questions still guard their owners.
-A recovered wake prompts collection, and the recipient records handling separately.
+Lead with user decisions, fresh failures, overdue handoffs and the next action
+for each owner. Group repeated visibility limits by cause. Keep the full
+inventory available for reconciliation, including work outside the route.
 
 ### Review evidence
 
 - Inspect exact message metadata with `msg status ID`. Each recipient collects its original bodies with `msg inbox --include-body` from its bound session. Follow the existing handling and retention rules.
 - The review records durable questions and each owner's latest answer reference without answer text. Keep these separate from local markers and exact native prompt visibility. Codex history and coarse state can leave the live prompt unknown. Verify the exact prompt with its owner or report the missing evidence and preserve its guard.
 - Native queue reads are separate from the durable inbox. Check worker lineage under the actual parent. The slot's verified observations, previously verified observations and persisted archive-read progress describe different coverage. Report partial lineage, unavailable worker queues and refused acknowledgments under their owning parent, with a reason and next boundary.
-- Report a newly observed failure separately from failures already reported in earlier slots. The [review reference](https://github.com/andornaut/coordination-kit/blob/v11.0.0/docs/reference/review.md) defines the recorded fields and observation limits.
+- Read [the review reference](https://github.com/andornaut/coordination-kit/blob/v14.1.0/docs/reference/review.md) for recorded fields and observation limits.
 
 ### Review pass
 

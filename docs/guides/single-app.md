@@ -1,172 +1,116 @@
 # Single-app setup
 
-Run these commands from the app's primary Git checkout. Use the verified
-release archives for the kits the app uses. Set `CK` and `DK` to the
-installed CLI file paths.
+One app can use any implementation language and keep its existing build tools.
+The Node.js requirement applies to the kit CLIs. Choose the setup that fits the
+app.
 
-Choose Coordination Kit for work and agent collaboration, Delivery Kit for
-delivery lanes, or both to share delivery ownership, events and reviews.
-These setups work in a single Git checkout. Workspace Kit adds oversight
-when apps share owners or policies.
+| Kits                                                                                    | Use them for                                                                  |
+| --------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------- |
+| [Coordination Kit](#coordination-kit-alone)                                             | Tasks, evidence, and role coordination                                        |
+| [Delivery Kit](#delivery-kit-alone)                                                     | Local delivery, gates, and CI tracking                                        |
+| [Coordination Kit and Delivery Kit](#coordination-kit-and-delivery-kit-in-one-checkout) | Coordinated delivery ownership, events, and optional scheduled reviews        |
+| [Coordination Kit and Workspace Kit](#managed-sessions-with-workspace-kit)              | Managed startup and inspection of registered agent sessions, even for one app |
 
 ## Install the tools
 
-Use Node 24.21.0 or newer to run the CLIs. The app keeps its own language and
-build tools. Use the offline tool installer for Coordination Kit alone or
-for both kits. Its manifest requires a Coordination Kit pin. For Delivery
-Kit alone, use direct extraction below or the app's package manager.
-Commit `tool-pins.json` with each package's exact release version, archive
-filename, SHA-256 and source commit. Add `/node_modules/` to the app's
-ignore rules. Extract the verified installer archive to a temporary location
-and set `ck_bootstrap` to its `dist/cli.js`. Put the verified pinned archives
-in `archive_dir`.
+This guide uses Coordination Kit 14.1.0, Delivery Kit 12.0.0, and Workspace
+Kit 0.5.2. Use Node.js 24.21.0 or newer for Coordination Kit and Delivery
+Kit, or 24.24.0 or newer when using Workspace Kit.
 
-```sh
-node "${ck_bootstrap:?}" --root "$PWD" tools install --archives "${archive_dir:?}"
-CK="$PWD/node_modules/@andornaut/coordination-kit/dist/cli.js"
-DK="$PWD/node_modules/@andornaut/delivery-kit/dist/cli.js"
-```
+- **Verified archives.** For Coordination Kit alone or with Delivery Kit,
+  use the [offline installer](https://github.com/andornaut/coordination-kit/blob/v14.1.0/docs/guides/getting-started.md#install-pinned-archives-in-a-checkout).
+  Verify the release assets against `SHA256SUMS` and `SOURCE_COMMIT` and
+  commit the exact `tool-pins.json`. The installer requires a Coordination Kit
+  pin and keeps the tools under ignored `node_modules/` without npm or
+  `package.json`.
+- **npm-managed tools.** Pin the exact GitHub release tarballs in
+  `package.json`, commit the lockfile, and install with `npm ci`. Keep
+  existing npm-managed paths under npm custody. For Workspace Kit, use the
+  [installation guide](https://github.com/andornaut/workspace-kit/blob/v0.5.2/README.md#install-in-a-workspace)
+  with the versions above.
 
-This works from a checkout without `package.json` or npm. Rerun the same
-command to check or refresh installed tools. For existing npm-managed
-packages, use the existing package manager. See the
-[pin schema and upgrade rules](https://github.com/andornaut/coordination-kit/blob/v13.1.0/docs/guides/getting-started.md#install-pinned-archives-in-a-checkout).
-Install finishes before app setup. To add delivery to an existing standalone
-task store, keep its task records at their current root and create a
-coordinated workspace beside it. Register the delivery operator using the
-[companion workspace procedure](https://github.com/andornaut/coordination-kit/blob/d250454/docs/guides/getting-started.md#add-delivery-kit-to-an-existing-standalone-project).
+<a id="direct-extraction-for-older-releases"></a>
 
 ### Direct extraction
 
-Verify the archive and source commit against the release's checksum and source
-files before extracting them. Add `/node_modules/` to the checkout's ignore
-rules. Set each archive variable to the absolute path of the verified file.
-Extract only the kits that this checkout uses.
+For Delivery Kit alone without npm, or for an older archive that predates
+the offline installer, verify the release checksum and source commit before
+extracting the package. Extract only the tools this checkout uses. Set
+`kit` to the package name and `archive` to the verified file's absolute path.
 
 ```sh
-mkdir -p node_modules/@andornaut/coordination-kit
-tar -xzf "${ck_archive:?}" --strip-components=1 -C node_modules/@andornaut/coordination-kit
-CK="$PWD/node_modules/@andornaut/coordination-kit/dist/cli.js"
-node "$CK" --version
-
-mkdir -p node_modules/@andornaut/delivery-kit
-tar -xzf "${dk_archive:?}" --strip-components=1 -C node_modules/@andornaut/delivery-kit
-DK="$PWD/node_modules/@andornaut/delivery-kit/dist/cli.js"
-node "$DK" --version
+mkdir -p "node_modules/@andornaut/${kit:?}"
+tar -xzf "${archive:?}" --strip-components=1 -C "node_modules/@andornaut/$kit"
+node "node_modules/@andornaut/$kit/dist/cli.js" --version
 ```
 
-The module directory lets the packaged adapter find both tools in the same
-checkout. For an existing workspace, follow its installed package manager and
-the [kit upgrade procedure](https://github.com/andornaut/coordination-kit/blob/v12.4.0/docs/guides/upgrading.md).
+Ignore `/node_modules/`. Extract into a fresh package directory so files
+from an older install cannot survive. Use the documented migration for an
+existing live installation.
 
 ### Refresh managed skills after an upgrade
 
-The offline installer refreshes only harnesses with an existing managed
-skill manifest. For direct extraction or a package manager upgrade, run the
-new pinned CLI from the primary checkout after verifying the install. Use
-the harness the app's agents actually run.
-
-```sh
-node "$CK" --root "$PWD" skills sync --harness codex
-```
-
-Use `--harness claude` for Claude. The sync manifest tracks installed digests.
-Review any reported conflicts before adopting local edits. Standalone
-registration installs the skills for the selected harness on first setup.
-Delivery Kit has no agent skills to refresh.
+The offline installer refreshes harnesses with an existing managed skill
+manifest. After a manual archive or npm upgrade, use Coordination Kit's
+[skills sync procedure](https://github.com/andornaut/coordination-kit/blob/v14.1.0/docs/guides/getting-started.md#sync-project-skills)
+for the installed harness. Review any local conflicts.
 
 ## Coordination Kit alone
 
-Coordination Kit infers the project ID from the checkout and creates one
-maintainer role.
-Use the native ID of the existing conversation that owns the work. Use
-`--harness claude` for a Claude conversation.
-
-```sh
-node "$CK" --root "$PWD" init --preview
-node "$CK" --root "$PWD" init
-node "$CK" --root "$PWD" project register --harness codex --native-id "${maintainer_thread:?}"
-```
-
-Use the project's own build, checks and CI. For approval and work commands, see
-the [standalone walkthrough](https://github.com/andornaut/coordination-kit/blob/v12.7.0/docs/guides/standalone.md).
+Follow [standalone setup](https://github.com/andornaut/coordination-kit/blob/v14.1.0/docs/guides/getting-started.md#set-up-a-standalone-project)
+to preview initialization, create the default `maintainer` role, and bind
+its actual conversation. Keep the primary checkout as the task root.
+The [standalone walkthrough](https://github.com/andornaut/coordination-kit/blob/v14.1.0/docs/guides/standalone.md)
+covers approvals, checks, and landing work.
 
 ## Delivery Kit alone
 
-Delivery Kit 11 reads its own workspace config. Commit
-`delivery-workspace.json` in the checkout with the app at `.`. This mode
-requires a root without `coordination-kit.json` or the legacy `config.json`.
-Use the integrated setup below when the same checkout uses both kits.
-Each additional app can declare its own path in the workspace and its own
-`delivery-kit.json`. The same runner commands select each lane independently.
-
-```json
-{
-  "schema": 1,
-  "timezone": "America/Toronto",
-  "apps": {
-    "sample": { "name": "Sample", "path": "." }
-  }
-}
-```
-
-Add `delivery-kit.json` with the app's actual gate commands, branch, remote,
-required CI checks and deployment mode. Choose a gate image with the app's
-toolchain and set `deploy.mode` to `none` when the app uses an independent
-release or rollout workflow. Set `reports.scheduledTicks` to
-`false`, `reports.recipient` to a configured label such as `maintainer` and
-`reports.workerParents` to `[]`. Use the
-[Delivery Kit configuration reference](https://github.com/andornaut/delivery-kit/blob/v11.3.0/docs/reference/configuration.md).
-Keep generated `.delivery-kit/` state out of Git. The local operator controls
-delivery and the app's existing CI handles its build and deployment.
-
-```sh
-node "$DK" --root "$PWD" check-config --app sample
-```
-
-Configuration validation is separate from delivery. Review the normal
-[runner commands](https://github.com/andornaut/delivery-kit/blob/v11.3.0/docs/reference/commands.md)
-before enabling a departure schedule.
+Follow [standalone delivery setup](https://github.com/andornaut/delivery-kit/blob/v12.0.0/docs/guides/single-app.md#delivery-kit-alone).
+Use `delivery-workspace.json` with the app at `.` in a root free of
+`coordination-kit.json`, legacy `config.json`, and `delivery-adapter.json`.
+Commit the app's `delivery-kit.json` with its actual branch, gate image,
+checks and deployment mode. Keep generated `.delivery-kit/` state local.
+The local account operates the lane with its existing authentication.
 
 ## Coordination Kit and Delivery Kit in one checkout
 
-For a new integrated root, use Coordination Kit's app workspace. Commit
-`coordination-kit.json` with one app and the role that operates it.
+For a fresh root, use Coordination Kit's `apps` workspace configuration
+with the app at `.`. Follow the [registry seed procedure](https://github.com/andornaut/coordination-kit/blob/v14.1.0/docs/reference/configuration.md#registry-seed-example)
+and [Delivery Kit's coordinated setup](https://github.com/andornaut/delivery-kit/blob/v12.0.0/docs/guides/single-app.md#one-app-with-coordination-kit).
+Commit `delivery-adapter.json` with the packaged adapter selected. Keep
+registry and runtime state local.
 
-```json
-{
-  "schema": 1,
-  "timezone": "America/Toronto",
-  "wakeMinutes": [],
-  "apps": {
-    "sample": { "name": "Sample", "path": ".", "roles": ["maintainer"] }
-  },
-  "kits": {},
-  "sharedRoles": []
-}
-```
+For one role, bind its actual conversation, set its worktree to `.`, and
+use its exact role key in both `operations.<app>.busOwner` and
+`reports.recipient`. Leave `reports.workerParents` empty. Ordinary delivery
+commands rely on write access to the trusted workspace. The adapter checks
+that the configured bus owner is active and unheld. Coordination Kit checks
+native bindings when review or event delivery targets a conversation. See
+[app-mode authorization](https://github.com/andornaut/delivery-kit/blob/v12.0.0/docs/reference/commands.md#app-mode-authorization).
 
-Use the [registry setup](https://github.com/andornaut/coordination-kit/blob/v12.7.0/docs/reference/configuration.md#registry-seed-example)
-to bind the real operator to `maintainer`, set its worktree to `.` and set
-`operations.sample.busOwner` to `maintainer`. Use the same app-level
-`delivery-kit.json` as above. Keep local registry and runtime state out of Git.
+Keep `wakeMinutes` empty for event ingest without
+automatic reviews. Configure a [review route](https://github.com/andornaut/coordination-kit/blob/v14.1.0/docs/reference/review.md#review-route)
+and review minutes to enable scheduled reviews.
 
-The setup below was verified with Delivery Kit 11.5.0 and Coordination Kit
-13.1.0 in a checkout with one custom role and no `package.json`.
-Use Delivery Kit's packaged [single-app adapter](https://github.com/andornaut/delivery-kit/blob/v11.5.0/docs/guides/single-app.md#one-app-with-coordination-kit).
-Commit the selector as `delivery-adapter.json`.
+Use Delivery Kit's [configuration check](https://github.com/andornaut/delivery-kit/blob/v12.0.0/docs/guides/single-app.md#validate-the-configuration)
+before separately approving runner startup.
 
-```json
-{
-  "schema": 1,
-  "path": "node_modules/@andornaut/delivery-kit/adapters/coordination-kit.mjs"
-}
-```
+### Add delivery to an existing standalone project
 
-Set the report recipient to the bound role and leave `workerParents` empty for
-a solo operator. Keep `wakeMinutes` empty to run reviews directly through
-Coordination Kit. To schedule reviews through the runner, configure a
-[direct route](https://github.com/andornaut/coordination-kit/blob/v12.4.0/docs/reference/review.md#review-route)
-and the desired review minute. Run the same `check-config` command before starting
-a runner. Existing projects need a planned change of delivery authority before
-replacing their active configuration.
+Keep the standalone task store at its current root. Follow the
+[sibling workspace procedure](https://github.com/andornaut/coordination-kit/blob/v14.1.0/docs/guides/getting-started.md#add-delivery-kit-to-an-existing-standalone-project)
+to put coordination and delivery in a new workspace that points to the
+existing app checkout. Continue sending task commands to the original root.
+For an existing coordinated lane, use the
+[upgrade procedure](https://github.com/andornaut/delivery-kit/blob/v12.0.0/docs/guides/upgrading.md#upgrading-to-120)
+to qualify both pins and preserve delivery ownership, bus paths, schedules
+and receipts before replacing an idle, drained runner.
+
+## Managed sessions with Workspace Kit
+
+Add Workspace Kit to a Coordination Kit app workspace to inspect or resume
+the registered sessions, including a single role for a single app. Follow
+[workspace configuration](https://github.com/andornaut/workspace-kit/blob/v0.5.2/README.md#workspace-configuration)
+for exact role keys, optional tmux settings, and launch configuration.
+Delivery Kit is optional here. Delegate runner startup only when the workspace
+owns that lane.
