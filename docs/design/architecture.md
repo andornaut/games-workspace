@@ -30,10 +30,12 @@ Give each review route one caller. This workspace already uses a Delivery Kit ru
 trigger the hourly review. A standalone Coordination Kit installation can use an operator
 invocation or an existing scheduler. The optional delivery adapter is the seam for
 integrated operation. A workspace root selects either standalone delivery or an adapter.
-Delivery Kit owns the packaged workspace adapter. Coordination Kit owns the
-public registry and review contracts the adapter uses. games-workspace selects the
-adapter and supplies the app configuration and operator bindings. The workspace
-keeps a stable adapter path so each runner can adopt its checked pin independently.
+Workspace Kit supplies the packaged entry point selected by Games Workspace in
+`delivery-adapter.json`. It checks ordinary workspace admission and delegates to
+Delivery Kit's adapter. Coordination Kit owns the registry and review contracts.
+Games Workspace supplies app configuration and operator bindings. Change the
+selected path only when all affected runners are idle and drained because each
+runner checks that its startup path still matches.
 
 ### Interface rules
 

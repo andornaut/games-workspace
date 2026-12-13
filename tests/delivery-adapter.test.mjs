@@ -1,13 +1,24 @@
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import {
+  mkdirSync,
+  mkdtempSync,
+  readFileSync,
+  rmSync,
+  symlinkSync,
+  writeFileSync,
+} from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test } from "node:test";
 import { fileURLToPath } from "node:url";
 
-const script = fileURLToPath(
-  new URL("../scripts/delivery-adapter.mjs", import.meta.url),
+const adapter = JSON.parse(
+  readFileSync(new URL("../delivery-adapter.json", import.meta.url), "utf8"),
+);
+const script = fileURLToPath(new URL(`../${adapter.path}`, import.meta.url));
+const deliveryKit = fileURLToPath(
+  new URL("../node_modules/@andornaut/delivery-kit", import.meta.url),
 );
 const techId = "00000000-0000-0000-0000-000000000001";
 const artId = "00000000-0000-0000-0000-000000000002";
@@ -18,8 +29,11 @@ function fixture(t, appPath = "../sample") {
   const root = join(dir, "coordinator");
   const repo = join(root, appPath);
   const registryDir = join(root, ".coordination-kit");
+  const kitScope = join(root, "node_modules/@andornaut");
   mkdirSync(registryDir, { recursive: true });
   mkdirSync(repo, { recursive: true });
+  mkdirSync(kitScope, { recursive: true });
+  symlinkSync(deliveryKit, join(kitScope, "delivery-kit"), "dir");
   const config = {
     schema: 1,
     timezone: "America/Toronto",
@@ -110,6 +124,10 @@ function json(result) {
 }
 
 test("the ordinary adapter refuses every unretired admission pin", (t) => {
+  assert.equal(
+    adapter.path,
+    "node_modules/@andornaut/workspace-kit/scripts/delivery-adapter.mjs",
+  );
   const { root, run } = fixture(t);
   for (const pin of [
     "app-coordinator-admission.json",
@@ -121,7 +139,9 @@ test("the ordinary adapter refuses every unretired admission pin", (t) => {
     const result = run(["workspace", "--json"]);
     assert.equal(result.status, 1);
     assert.equal(result.stdout, "");
-    assert.ok(result.stderr.includes(`Retire ${pin} before starting`));
+    assert.ok(
+      result.stderr.includes(`Retired admission pin .coordination-kit/${pin}`),
+    );
     rmSync(path);
   }
 });

@@ -34,3 +34,4 @@ The role catalog, startup orientation, shared tooling adoption and the work prot
 | gc-0071 | Install the coordination and delivery tools for any single app         | [gc-0071.md](../work/gc-0071.md) |
 | gc-0072 | Make coordination bookkeeping optional                                 | [gc-0072.md](../work/gc-0072.md) |
 | gc-0073 | Upgrade kits across Games Workspace                                     | [gc-0073.md](../work/gc-0073.md) |
+| gc-0074 | Adopt the packaged delivery adapter                                     | [gc-0074.md](../work/gc-0074.md) |

@@ -1,4 +1,4 @@
 {
   "schema": 1,
-  "path": "scripts/delivery-adapter.mjs"
+  "path": "node_modules/@andornaut/workspace-kit/scripts/delivery-adapter.mjs"
 }
