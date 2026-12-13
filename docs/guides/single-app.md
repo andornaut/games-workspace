@@ -22,10 +22,8 @@ which also installs Delivery Kit. The same guide covers
 
 ### Direct extraction
 
-For Delivery Kit alone without a package manager, follow the
-[standalone Delivery Kit guide](https://github.com/andornaut/delivery-kit/blob/v12.2.0/docs/guides/single-app.md#delivery-kit-alone)
-and use the CLI from a verified release archive. Verify the published checksum
-and source commit before extracting into a fresh ignored package directory.
+For Delivery Kit alone without a package manager, use its
+[verified archive installation](https://github.com/andornaut/delivery-kit/blob/cf75ad51ee9091e1dca69990abf4f709bd218280/docs/guides/upgrading.md#install-delivery-kit-without-npm).
 
 ## Coordination Kit alone
 
