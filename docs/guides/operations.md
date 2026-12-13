@@ -102,7 +102,17 @@ Use the shared CLI and root prefix shown below with these arguments.
 
 The recipient collects an original through `msg inbox` or with its own authenticated exact close or retention. Exact collection leaves other unread originals and their wakes intact. A wake leaves message state unchanged. Use [the transfer contract](https://github.com/andornaut/coordination-kit/blob/v11.0.0/docs/reference/store.md#transferring-an-unresolved-message) for required target links and cross-role acceptance.
 
-Pull your inbox at startup, on a wake and at each safe work boundary. After an ambiguous send, look up the original ID before retrying. A guarded wake leaves the original for the recipient’s next safe pull. Escalate repeated delays by original ID and owner.
+Pull your inbox once after startup or activation, on a Coordination Kit notice,
+on an explicit operator request, or during the scheduled review. If a supported
+check shows unread originals, pull once at the next safe boundary.
+
+Inspect the exact original with `msg status ID` when a send is ambiguous or a
+wake is coalesced, guarded, or delayed. Report the original ID and message state
+alongside the wake outcome, any blocker reference, and the next safe action. A
+coalesced wake relies on an existing notice, so leave an unread original for the
+recipient's next eligible pull or the scheduled review. Reconcile the original
+before retrying, reuse its ID for a verified retry, and escalate repeated delays
+by original ID and owner.
 
 Use `harness doctor --role ROLE` to check the route and managed endpoint without sending. Session startup, `codex ready`, diagnostics and wakes use the same managed socket when no override is set. Invalid overrides fail closed. A readiness probe does not establish native question clearance.
 
@@ -114,6 +124,7 @@ COORDINATOR_ROOT=/absolute/path/to/games-workspace
 CK="$COORDINATOR_ROOT/node_modules/@andornaut/coordination-kit/dist/cli.js"
 node "$CK" --root "$COORDINATOR_ROOT" msg send --to "${COORDINATOR_ROLE:?Set the coordinator public role name}" \
   --body-file /absolute/path/to/message.md --link work=ck-0017
+node "$CK" --root "$COORDINATOR_ROOT" msg status ID
 node "$CK" --root "$COORDINATOR_ROOT" msg inbox --include-body
 node "$CK" --root "$COORDINATOR_ROOT" msg done ID --work ck-0017
 ```
