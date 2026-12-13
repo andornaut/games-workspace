@@ -21,19 +21,7 @@ For an existing workspace, keep its stored keys when restoring the registry.
   "appStateDir": "games",
   "apps": {},
   "kits": {},
-  "sharedRoles": ["games-workspace"],
-  "permissions": {
-    "games-workspace": {
-      "workspace": [
-        "registry:manage",
-        "handoff:manage",
-        "store:maintain",
-        "messages:read-all",
-        "policy:manage"
-      ],
-      "apps": {}
-    }
-  }
+  "sharedRoles": ["games-workspace"]
 }
 ```
 
@@ -189,9 +177,9 @@ The sibling checkout uses the same game ID in registration and Delivery Kit comm
 }
 ```
 
-Under `permissions`, give the registered bus owner `delivery:operate`,
-`review:deliver` and `events:ingest` for this app. Use its exact role key and
-leave workspace grants empty for that role.
+Set `operations.<app>.busOwner` in the registry to the exact Tech role key.
+Delivery Kit uses this binding for attribution and accepts routine commands
+from the trusted local workspace.
 
 ```bash
 GAME_ID=example-game
@@ -203,9 +191,9 @@ node "$DK" --root "$COORDINATOR_ROOT" check-config
 node "$DK" --root "$COORDINATOR_ROOT" status --app "$GAME_ID"
 ```
 
-After the approved Tech activation and before runner startup, have that
-registry-bound Tech session initialize `paused` delivery under its own role key
-using the [delivery control command](operations.md#delivery-control).
+After the approved Tech activation and before runner startup, have the
+registered Tech owner initialize `paused` delivery using the
+[delivery control command](operations.md#delivery-control).
 
 If a registered frontend needs to start for held preparation, use the exact roles with
 `sessions.mjs resume --held` only under startup authority. Resolve any remaining blockers
