@@ -9,8 +9,9 @@ live in [App Coordinator](https://github.com/andornaut/app-coordinator).
 For a single app, Coordination Kit and Delivery Kit can be used independently
 or together.
 
-The live checkout and GitHub repository use `games-workspace`. The store
-keeps `game-coordinator` as its existing role key pending role selection.
+Use `games-workspace` as the public coordinator role in commands, alongside
+app roles such as `ada-the-navigator/tech`. Existing records keep their stable
+stored identities.
 
 - [Choose a setup](docs/design/architecture.md#choose-a-setup) for one app or a shared workspace.
 - [Set up one app](docs/guides/single-app.md) with either kit or both.
