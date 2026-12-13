@@ -1,24 +1,16 @@
 import assert from "node:assert/strict";
-import { mkdtempSync, mkdirSync, rmSync, writeFileSync } from "node:fs";
-import { tmpdir } from "node:os";
-import { join } from "node:path";
+import { readFileSync } from "node:fs";
 import { test } from "node:test";
 import {
   assertHarness,
   classifyPane,
   confirmChannelPrompts,
   main,
-  operatorMismatch,
-  planRunner,
-  readOperatorEnv,
-  reconcileRunner,
-  runnerEnv,
   selectRoles,
 } from "@andornaut/workspace-kit/start";
 
 const claudeId = "12345678-1234-1234-1234-123456789abc";
 const codexId = "abcdefab-1234-1234-1234-123456789abc";
-const socket = "/run/user/1000/gcr/ssh";
 const registry = {
   revision: 3,
   harness: "claude",
@@ -40,28 +32,6 @@ const registry = {
     },
   },
   operations: { game: { busOwner: "game/tech" } },
-};
-const expected = {
-  role: "game/tech",
-  harness: "claude",
-  id: claudeId,
-  socket,
-};
-const goodEnv = { CLAUDE_CODE_SESSION_ID: claudeId, SSH_AUTH_SOCK: socket };
-const running = (fields = {}) => ({
-  status: "running",
-  runner_lock_held: true,
-  loop_lock_held: true,
-  idle: true,
-  identity: { pid: 4242 },
-  coordinator_cli: { supported: true },
-  ...fields,
-});
-const stopped = {
-  status: "not running",
-  runner_lock_held: false,
-  loop_lock_held: false,
-  identity: null,
 };
 const dialog = (option = "❯ 1. I am using this for local development") =>
   [
@@ -105,76 +75,6 @@ test("harness option only asserts the registry and names game-handoff on refusal
       /game\/art \(codex\)/.test(error.message) &&
       !/game\/tech/.test(error.message) &&
       /complete a handoff/i.test(error.message),
-  );
-});
-
-test("operator environ read keeps only operator and socket variables", (t) => {
-  const proc = mkdtempSync(join(tmpdir(), "start-proc-"));
-  t.after(() => rmSync(proc, { recursive: true, force: true }));
-  mkdirSync(join(proc, "77"));
-  writeFileSync(
-    join(proc, "77", "environ"),
-    [
-      "API_TOKEN=secret",
-      `CLAUDE_CODE_SESSION_ID=${claudeId}`,
-      `SSH_AUTH_SOCK=${socket}`,
-      "EMPTY=",
-      "",
-    ].join("\0"),
-  );
-  assert.deepEqual(readOperatorEnv(77, proc), goodEnv);
-  assert.equal(readOperatorEnv(78, proc), null);
-});
-
-test("operator mismatch compares the effective binding and socket without values", () => {
-  assert.deepEqual(operatorMismatch(expected, goodEnv), []);
-  assert.deepEqual(
-    operatorMismatch(expected, { ...goodEnv, CODEX_THREAD_ID: codexId }),
-    [],
-  );
-  const reasons = operatorMismatch(expected, {
-    CLAUDE_CODE_SESSION_ID: "other",
-    SSH_AUTH_SOCK: "/tmp/agent",
-  });
-  assert.equal(reasons.length, 2);
-  assert.match(reasons[0], /CLAUDE_CODE_SESSION_ID .*game\/tech/);
-  assert.ok(reasons.every((reason) => !/other|\/tmp\/agent/.test(reason)));
-  assert.deepEqual(
-    operatorMismatch({ ...expected, harness: "codex", id: codexId }, goodEnv),
-    ["CODEX_THREAD_ID is not game/tech's codex conversation"],
-  );
-  assert.equal(operatorMismatch(expected, null), null);
-});
-
-test("runner environment sets one operator variable and the agent socket", () => {
-  const env = runnerEnv(
-    { PATH: "/bin", CLAUDE_CODE_SESSION_ID: "caller", CODEX_THREAD_ID: "x" },
-    "/root",
-    { ...expected, harness: "codex", id: codexId },
-  );
-  assert.deepEqual(env, {
-    PATH: "/bin",
-    DELIVERY_KIT_ROOT: "/root",
-    SSH_AUTH_SOCK: socket,
-    CODEX_THREAD_ID: codexId,
-  });
-});
-
-test("runner plan per state", () => {
-  assert.deepEqual(planRunner(false, stopped, []), { action: "start" });
-  assert.deepEqual(planRunner(false, running(), []), { action: "keep" });
-  assert.deepEqual(planRunner(false, running(), ["x"]), { action: "restart" });
-  assert.deepEqual(planRunner(true, running({ idle: false }), ["x"]), {
-    action: "rebind",
-  });
-  assert.equal(
-    planRunner(false, running({ idle: false }), ["x"]).action,
-    "blocked",
-  );
-  assert.equal(planRunner(false, running(), null).action, "blocked");
-  assert.equal(
-    planRunner(true, running({ identity: null }), ["x"]).action,
-    "blocked",
   );
 });
 
@@ -241,146 +141,6 @@ test("channel confirmation sends one Enter and never answers other prompts", asy
   assert.match(byRole.c.blocked, /not observed/);
 });
 
-function runnerPorts(statuses, env = goodEnv) {
-  const calls = [];
-  return {
-    calls,
-    env: { PATH: "/bin", CLAUDE_CODE_SESSION_ID: "caller" },
-    socket,
-    readEnv: () => env,
-    pidAlive: () => false,
-    kill: (...args) => calls.push(["kill", ...args]),
-    ...fakeClock(),
-    dk: (game, args, childEnv) => {
-      calls.push([args.slice(0, 2).join(" "), childEnv]);
-      if (args[0] === "status")
-        return { status: 0, stdout: JSON.stringify(statuses.shift()) };
-      if (args[1] === "start")
-        return { status: 0, stdout: JSON.stringify({ pid: 5151 }) };
-      return { status: 0, stdout: "{}" };
-    },
-  };
-}
-
-test("a missing runner starts with the registry operator and is verified", async () => {
-  const ports = runnerPorts([stopped, running({ identity: { pid: 5151 } })]);
-  const result = await reconcileRunner(ports, "/root", registry, false, "game");
-  assert.deepEqual(result, {
-    app: "game",
-    pid: 5151,
-    operator: "ok",
-    action: "started",
-  });
-  const [, startEnv] = ports.calls.find(([name]) => name === "runner start");
-  assert.equal(startEnv.CLAUDE_CODE_SESSION_ID, claudeId);
-  assert.equal(startEnv.CODEX_THREAD_ID, undefined);
-  assert.equal(startEnv.SSH_AUTH_SOCK, socket);
-  assert.equal(startEnv.DELIVERY_KIT_ROOT, "/root");
-});
-
-test("a matching runner is kept without lifecycle calls", async () => {
-  const ports = runnerPorts([running({ idle: false })]);
-  const result = await reconcileRunner(ports, "/root", registry, false, "game");
-  assert.equal(result.action, "kept");
-  assert.deepEqual(
-    ports.calls.map(([name]) => name),
-    ["status --app"],
-  );
-});
-
-test("checkout authentication clears an inherited agent socket on startup", async () => {
-  const ports = runnerPorts([stopped, running({ identity: { pid: 5151 } })], {
-    CLAUDE_CODE_SESSION_ID: claudeId,
-  });
-  ports.env.SSH_AUTH_SOCK = socket;
-  const code = await main(
-    {
-      ...ports,
-      loadLayout: () => ({ root: "/", config: { games: { game: {} } } }),
-      readRegistry: () => registry,
-      readFile: () =>
-        JSON.stringify({
-          deliverySshAgent: "checkout",
-          deliveryStartup: { game: "coordinator" },
-        }),
-      sessions: async ({ output }) =>
-        output(
-          JSON.stringify({
-            slots: [{ role: "game/tech", state: "live", action: "preserved" }],
-          }),
-        ),
-      output: () => {},
-    },
-    ["--root", "/", "--role", "game/tech"],
-  );
-  assert.equal(code, 0);
-  const [, startEnv] = ports.calls.find(([name]) => name === "runner start");
-  assert.equal(Object.hasOwn(startEnv, "SSH_AUTH_SOCK"), false);
-  assert.equal(startEnv.CLAUDE_CODE_SESSION_ID, claudeId);
-});
-
-test("a busy stale runner is left alone without --force-rebind", async () => {
-  const ports = runnerPorts([running({ idle: false })], {
-    ...goodEnv,
-    SSH_AUTH_SOCK: undefined,
-  });
-  const result = await reconcileRunner(ports, "/root", registry, false, "game");
-  assert.equal(result.action, "blocked");
-  assert.equal(result.rerun, "npm start -- --force-rebind");
-  assert.deepEqual(
-    ports.calls.map(([name]) => name),
-    ["status --app"],
-  );
-});
-
-test("an idle stale runner is stopped through delivery-kit, then started", async () => {
-  let reads = 0;
-  const ports = runnerPorts([running(), running({ identity: { pid: 5151 } })]);
-  ports.readEnv = () => (reads++ ? goodEnv : {});
-  const result = await reconcileRunner(ports, "/root", registry, false, "game");
-  assert.equal(result.action, "restarted");
-  assert.deepEqual(
-    ports.calls.map(([name]) => name),
-    ["status --app", "runner stop", "runner start", "status --app"],
-  );
-});
-
-test("--force-rebind signals only the verified busy runner PID", async () => {
-  let reads = 0;
-  const ports = runnerPorts([
-    running({ idle: false }),
-    running({ idle: false }),
-    stopped,
-    running({ identity: { pid: 5151 } }),
-  ]);
-  ports.readEnv = () => (reads++ ? goodEnv : {});
-  const result = await reconcileRunner(ports, "/root", registry, true, "game");
-  assert.equal(result.action, "rebound");
-  assert.deepEqual(
-    ports.calls.map(([name, value]) =>
-      name === "kill" ? [name, value] : name,
-    ),
-    [
-      "status --app",
-      "status --app",
-      ["kill", 4242],
-      "status --app",
-      "runner start",
-      "status --app",
-    ],
-  );
-});
-
-test("a start that fails verification is reported as blocked", async () => {
-  const ports = runnerPorts([
-    stopped,
-    running({ coordinator_cli: { supported: false } }),
-  ]);
-  const result = await reconcileRunner(ports, "/root", registry, false, "game");
-  assert.equal(result.action, "blocked");
-  assert.match(result.reason, /coordinator CLI/);
-});
-
 test("start refuses a harness mismatch before touching sessions or runners", async () => {
   const touched = [];
   const ports = {
@@ -396,81 +156,121 @@ test("start refuses a harness mismatch before touching sessions or runners", asy
   assert.deepEqual(touched, []);
 });
 
-test("start reports one line per role and runner and exits nonzero when blocked", async () => {
-  const lines = [];
-  const ports = {
-    ...runnerPorts([running()]),
-    loadLayout: () => ({ root: "/", config: { games: { game: {} } } }),
-    readRegistry: () => registry,
-    readFile: () =>
-      JSON.stringify({
-        deliveryStartup: { game: "coordinator" },
-        deliverySshAgent: "desktop",
-      }),
-    tmux: () => dialog(),
-    output: (text) => lines.push(...text.split("\n")),
-    sessions: async ({ output }, args) => {
-      const role = args[2];
-      assert.deepEqual(args, ["resume", "--role", role, "--root", "/"]);
-      if (role === "game/art")
-        throw new Error(
-          "game/art: Live pane identity is ambiguous; preserve it",
-        );
-      output(
-        JSON.stringify({
-          slots: [
-            {
-              role,
-              harness: "claude",
-              state: "live",
-              observedState: "live",
-              action: "preserved",
-              pane: "%1",
-            },
-          ],
-        }),
-      );
-    },
+test("the workspace profile starts only the selected app runner without session identity or inherited SSH", async () => {
+  const readProfile = (name) =>
+    JSON.parse(readFileSync(new URL(`../${name}`, import.meta.url), "utf8"));
+  const config = readProfile("coordination-kit.json");
+  const settings = readProfile("workspace-kit.json");
+  const app = "ada-the-navigator";
+  const role = `${app}/tech`;
+  const selectedRegistry = {
+    revision: 3,
+    harness: "codex",
+    host: { root: "." },
+    roles: Object.fromEntries(
+      Object.keys(config.apps).map((appId) => [`${appId}/tech`, {}]),
+    ),
+    operations: Object.fromEntries(
+      Object.keys(config.apps).map((appId) => [
+        appId,
+        { busOwner: `${appId}/tech` },
+      ]),
+    ),
   };
-  const code = await main(ports, ["--root", "/"]);
-  assert.equal(code, 1);
-  assert.deepEqual(lines, [
-    "role games-workspace  claude  live  preserved",
-    "role game/art  -  blocked  -  blocked: game/art: Live pane identity is ambiguous; preserve it",
-    "role game/tech  claude  live  preserved",
-    "runner game  pid 4242  operator ok  kept",
-  ]);
-  lines.length = 0;
-  const externalDelivery = [
-    "--root",
-    "/",
-    "--role",
-    "game/tech",
-    "--force-rebind",
-  ];
-  const externalDeliveryCode = await main(
+  const responses = [
     {
-      ...ports,
-      readFile(file) {
-        assert.equal(file, "/workspace-kit.json");
-        return JSON.stringify({ deliveryStartup: { game: "external" } });
-      },
-      dk: () => assert.fail("startup contacted an externally managed runner"),
+      status: "not running",
+      runner_lock_held: false,
+      loop_lock_held: false,
     },
-    externalDelivery,
+    {
+      schema: 1,
+      appId: app,
+      method: "spawn",
+      pid: 5151,
+      status: { running: true },
+    },
+    {
+      status: "running",
+      runner_lock_held: true,
+      loop_lock_held: true,
+      identity: { pid: 5151 },
+      identity_status: "current",
+      coordinator_cli: { supported: true },
+    },
+  ];
+  const calls = [];
+  const lines = [];
+  const result = await main(
+    {
+      loadLayout: () => ({ root: "/", config }),
+      readRegistry: () => selectedRegistry,
+      readFile: () => JSON.stringify(settings),
+      env: {
+        PATH: "/bin",
+        CODEX_THREAD_ID: codexId,
+        CLAUDE_CODE_SESSION_ID: claudeId,
+        SSH_AUTH_SOCK: "/fixture/socket",
+      },
+      output: (text) => lines.push(...text.split("\n")),
+      sessions: ({ output }, args) => {
+        assert.deepEqual(args, ["resume", "--role", role, "--root", "/"]);
+        output(
+          JSON.stringify({
+            slots: [{ role, harness: "codex", state: "blocked" }],
+          }),
+        );
+      },
+      dk: (appId, args, env) => {
+        assert.equal(appId, app);
+        assert.deepEqual(env, { PATH: "/bin", DELIVERY_KIT_ROOT: "/" });
+        calls.push(args);
+        assert.ok(responses.length);
+        return { status: 0, stdout: JSON.stringify(responses.shift()) };
+      },
+    },
+    ["--root", "/", "--role", role],
   );
-  assert.equal(externalDeliveryCode, 0);
-  assert.deepEqual(lines, ["role game/tech  claude  live  preserved"]);
+  assert.equal(result, 1, "the separate session failure remains visible");
+  assert.deepEqual(calls, [
+    ["status", "--app", app],
+    ["runner", "start", "--app", app],
+    ["status", "--app", app],
+  ]);
+  assert.match(lines[0], /role ada-the-navigator\/tech  codex  blocked/);
+  assert.equal(lines[1], "runner ada-the-navigator  pid 5151  started");
+});
+
+test("start skips externally managed runners and rejects unknown app metadata", async () => {
+  const ports = {
+    loadLayout: () => ({ root: "/", config: { apps: { game: {} } } }),
+    readRegistry: () => registry,
+    dk: () => assert.fail("start contacted an externally managed runner"),
+    output: (text) => assert.doesNotMatch(text, /runner /),
+    sessions: ({ output }) =>
+      output(JSON.stringify({ slots: [{ role: "game/tech", state: "live" }] })),
+  };
+  const selection = ["--root", "/", "--role", "game/tech"];
+  assert.equal(
+    await main(
+      {
+        ...ports,
+        readFile: () =>
+          JSON.stringify({ deliveryStartup: { game: "external" } }),
+      },
+      selection,
+    ),
+    0,
+  );
   await assert.rejects(
     main(
       {
         ...ports,
         readFile: () =>
           JSON.stringify({ deliveryStartup: { gaem: "external" } }),
-        sessions: () =>
-          assert.fail("startup resumed a role with invalid metadata"),
+        sessions: () => assert.fail("start used invalid metadata"),
       },
-      externalDelivery,
+      selection,
     ),
     /unknown app in deliveryStartup: gaem/i,
   );

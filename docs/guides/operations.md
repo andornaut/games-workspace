@@ -15,13 +15,13 @@ The games-workspace sets `resources.memoryMiB` to `4096` in each game's `deliver
 
 ### Delivery control
 
-The registry-bound bus owner with the app's `delivery:operate` permission sets its desired state. Use the configured app ID, the owner's exact role key, `enabled` or `paused` and a non-empty reason. Workspace Kit manages [authority transfers](#sessions-and-handoffs).
+The configured active bus owner is responsible for the app's desired state. Use the configured app ID, `enabled` or `paused` and a non-empty reason. Delivery Kit accepts routine operations from the local workspace and uses the configured owner for attribution when no requester is supplied. Workspace Kit manages [authority transfers](#sessions-and-handoffs).
 
 ```bash
 COORDINATOR_ROOT="$(pwd -P)"
 DK="$COORDINATOR_ROOT/node_modules/@andornaut/delivery-kit/dist/cli.js"
 node "$DK" --root "$COORDINATOR_ROOT" control --app ID --state STATE \
-  --reason 'TEXT' --requester OWNER_ROLE
+  --reason 'TEXT'
 node "$DK" --root "$COORDINATOR_ROOT" status --app ID
 ```
 
@@ -41,8 +41,8 @@ Pausing blocks new scheduled and requested departures. Already admitted gates, C
 
 The launcher starts the Delivery Kit CLI installed in the game checkout. Tech
 provides the checked game-local package pin and lockfile. The coordinator
-checkout's pin supplies its operator CLI. `npm start` keeps a running resident
-whose operator binding and agent socket match.
+checkout's pin supplies its operator CLI. `npm start` preserves existing
+residents. Use this procedure for intentional runner replacement.
 
 1. The [operational owner](../reference/roles.md) verifies the game-local
    package against the checked pin and validates the layout with `check-config`.
@@ -51,9 +51,9 @@ whose operator binding and agent socket match.
    drained. Replace one resident at a time. Verify that the old process has
    exited and its singleton locks are free before starting its replacement.
 3. Use `status --app ID` to compare resident and installed provenance and check
-   the singleton locks and supported coordinator CLI. Verify the process's
-   launch arguments and operator binding. Preserve the desired delivery
-   control, review route and schedule. Confirm the next normal scheduled slot.
+   the singleton locks and supported coordinator CLI. Verify the start receipt
+   matches the running PID. Preserve the desired delivery control, review route
+   and schedule. Confirm the next normal scheduled slot.
 
 ### Diagnose a stalled remote-head check
 
@@ -268,10 +268,12 @@ to manage runner startup here. Startup manages only apps explicitly set to
 - The pinned Workspace Kit resumes each role on its registered harness. Live panes are preserved, only missing or dead slots start, and blocked slots are reported without changes.
 - `--role ROLE` (repeatable) limits the roles, and limits runners to games whose bus owner is selected. `--harness claude|codex` only asserts the registry: start refuses when any selected role resolves to another harness. A harness change goes through the [game-handoff](../../skills/game-handoff/SKILL.md) skill.
 - On each Claude slot it launches, start confirms only the exact "Loading development channels" prompt (option 1 highlighted, `server:delivery-kit-monitor` listed, no draft text) within 60 seconds. A directory-trust prompt or any other prompt is reported for the user to answer.
-- Each game's runner operator is the registry's `operations.<game>.busOwner`. A missing runner starts with that role's registered conversation ID in `CLAUDE_CODE_SESSION_ID` or `CODEX_THREAD_ID`, with the other unset. Workspace metadata sets `deliverySshAgent: "checkout"` to unset `SSH_AUTH_SOCK` and use the checkout's SSH configuration. `"desktop"` uses `/run/user/<uid>/gcr/ssh` and is the default when the setting is absent. A running runner whose binding or SSH environment differs is stopped with `runner stop` and started again when idle. A busy one keeps running unless `--force-rebind` is given, which signals that runner, waits for exit and starts it. Each start must report running, the runner lock held and a supported coordinator CLI.
-- The output has one line per role (harness, slot state, action) and per runner (PID, operator binding, action). It exits nonzero when any role or runner is blocked.
+- Delivery Kit uses each app's configured active `operations.<app>.busOwner` for runner attribution. Workspace Kit starts missing runners with both native session variables unset. Each start verifies the Delivery Kit receipt, running PID, both singleton locks and supported coordinator CLI.
+- Workspace metadata sets `deliverySshAgent: "checkout"` to use the checkout's SSH configuration with `SSH_AUTH_SOCK` unset. `"desktop"` uses `/run/user/<uid>/gcr/ssh`. `"inherit"` keeps the caller's socket and is the default.
+- The output has one line per role (harness, slot state, action) and per runner (PID, action). It exits nonzero when any role or runner is blocked.
 
-Start reads only the operator and agent socket variables from a runner's environment. It never changes the registry, harness selection, delivery control or role holds, and leaves gate containers alone.
+Start preserves incumbent runners and their gates. Registry, harness selection,
+delivery control and role holds are managed by their respective commands.
 
 ### Inspect and resume
 
