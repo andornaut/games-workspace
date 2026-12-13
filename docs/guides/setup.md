@@ -25,6 +25,9 @@ For an existing workspace, keep its stored keys when restoring the registry.
 }
 ```
 
+Store project file references, including attachment paths, relative to their owning
+checkout. Resolve them against that checkout when an interface requires an absolute path.
+
 Use the Node version in `.nvmrc` to install the pinned packages from the coordinator checkout.
 Use the repository's pinned check image for source checks. Session operations need
 Git, `flock`, tmux and the authorized native harness. Scheduled delivery also needs its
