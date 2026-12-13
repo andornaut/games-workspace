@@ -10,6 +10,7 @@ Use the primary games-workspace checkout. Its committed [coordination-kit.json](
 describes the existing workspace. For an independent workspace, supply your own config with
 game and kit paths relative to the coordinator checkout. You can start with just the
 coordinator by using the following config, then register games and kits as they are added.
+For an existing workspace, keep its stored keys when restoring the registry.
 
 ```json
 {
@@ -20,9 +21,9 @@ coordinator by using the following config, then register games and kits as they 
   "appStateDir": "games",
   "apps": {},
   "kits": {},
-  "sharedRoles": ["game-coordinator"],
+  "sharedRoles": ["games-workspace"],
   "permissions": {
-    "game-coordinator": {
+    "games-workspace": {
       "workspace": [
         "registry:manage",
         "handoff:manage",
@@ -36,8 +37,8 @@ coordinator by using the following config, then register games and kits as they 
 }
 ```
 
-Install the pinned packages from the coordinator checkout. Both kits require Node 24.21.0 or
-newer. Use the repository's pinned check image for source checks. Session operations need
+Use the Node version in `.nvmrc` to install the pinned packages from the coordinator checkout.
+Use the repository's pinned check image for source checks. Session operations need
 Git, `flock`, tmux and the authorized native harness. Scheduled delivery also needs its
 configured gate image and existing GitHub authentication.
 
@@ -98,7 +99,7 @@ JS
 Configure scheduled reviews once you have a registered host game and an approved review
 minute in `coordination-kit.json`. Use ignored `.coordination-kit/route.json` and the
 [schema-2 route contract](https://github.com/andornaut/coordination-kit/blob/v11.0.0/docs/reference/review.md#review-route).
-The host game's committed `reports.recipient` selects `game-coordinator`. This example
+The host game's committed `reports.recipient` selects the registered coordinator. This example
 uses the game added in the next section.
 
 ```json
@@ -121,7 +122,7 @@ configuration are local runtime state.
 
 ```bash
 ./node_modules/.bin/app-coordinator plan --role games-workspace
-node "$CK" --root "$COORDINATOR_ROOT" harness ready --role game-coordinator
+node "$CK" --root "$COORDINATOR_ROOT" harness ready --role games-workspace
 node "$DK" --root "$COORDINATOR_ROOT" check-config
 ```
 
@@ -154,8 +155,8 @@ location, pins, roles and approvals.
    a lockfile and schema-1 `delivery-kit.json`. See the
    [Delivery Kit configuration reference](https://github.com/andornaut/delivery-kit/blob/v10.0.3/docs/reference/configuration.md)
    for the shape. Set the display name in the coordinator's app entry.
-   Name `game-coordinator` in `reports.recipient` and `reports.workerParents`. Use existing shared
-   checks and actual required CI names. Pick an approved unused departure minute, keep
+   Use the registered coordinator’s stored role key in `reports.recipient` and
+   `reports.workerParents`. Use existing shared checks and actual required CI names. Pick an approved unused departure minute, keep
    `deploy.mode: "none"` until separately approved and leave other schedules intact.
 2. Create distinct role branches and ignored `.worktrees/art`, `.worktrees/gameplay` and
    `.worktrees/tech`. Verify the native project and each persistent root conversation before

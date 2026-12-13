@@ -106,12 +106,13 @@ Pull your inbox at startup, on a wake and at each safe work boundary. After an a
 
 Use `harness doctor --role ROLE` to check the route and managed endpoint without sending. Session startup, `codex ready`, diagnostics and wakes use the same managed socket when no override is set. Invalid overrides fail closed. A readiness probe does not establish native question clearance.
 
-Send a note to the games-workspace coordinator using its current registry key. In the recipient session, read and close it.
+Set `COORDINATOR_ROLE` to the coordinator’s public role name from the session
+plan. Send the note, then read and close it in the recipient session.
 
 ```bash
 COORDINATOR_ROOT=/absolute/path/to/games-workspace
 CK="$COORDINATOR_ROOT/node_modules/@andornaut/coordination-kit/dist/cli.js"
-node "$CK" --root "$COORDINATOR_ROOT" msg send --to game-coordinator \
+node "$CK" --root "$COORDINATOR_ROOT" msg send --to "${COORDINATOR_ROLE:?Set the coordinator public role name}" \
   --body-file /absolute/path/to/message.md --link work=ck-0017
 node "$CK" --root "$COORDINATOR_ROOT" msg inbox --include-body
 node "$CK" --root "$COORDINATOR_ROOT" msg done ID --work ck-0017
