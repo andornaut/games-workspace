@@ -53,47 +53,5 @@
       ]
     }
   },
-  "appStateDir": "games",
-  "permissions": {
-    "archies-dog-walks/tech": {
-      "workspace": [],
-      "apps": {
-        "archies-dog-walks": [
-          "delivery:operate",
-          "review:deliver",
-          "events:ingest"
-        ]
-      }
-    },
-    "chibis-way-home/tech": {
-      "workspace": [],
-      "apps": {
-        "chibis-way-home": [
-          "delivery:operate",
-          "review:deliver",
-          "events:ingest"
-        ]
-      }
-    },
-    "ada-the-navigator/tech": {
-      "workspace": [],
-      "apps": {
-        "ada-the-navigator": [
-          "delivery:operate",
-          "review:deliver",
-          "events:ingest"
-        ]
-      }
-    },
-    "game-coordinator": {
-      "workspace": [
-        "store:maintain",
-        "registry:manage",
-        "handoff:manage",
-        "messages:read-all",
-        "policy:manage"
-      ],
-      "apps": {}
-    }
-  }
+  "appStateDir": "games"
 }
