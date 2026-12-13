@@ -11,7 +11,7 @@
   },
   "devDependencies": {
     "@andornaut/workspace-kit": "https://github.com/andornaut/workspace-kit/releases/download/v0.5.4/workspace-kit-0.5.4.tgz",
-    "@andornaut/coordination-kit": "https://github.com/andornaut/coordination-kit/releases/download/v16.0.0/coordination-kit-16.0.0.tgz",
+    "@andornaut/coordination-kit": "https://github.com/andornaut/coordination-kit/releases/download/v16.0.1/coordination-kit-16.0.1.tgz",
     "@andornaut/delivery-kit": "https://github.com/andornaut/delivery-kit/releases/download/v12.2.0/delivery-kit-12.2.0.tgz",
     "husky": "^9.1.7",
     "lint-staged": "^17.6.0",
