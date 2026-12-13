@@ -38,3 +38,4 @@ The role catalog, startup orientation, shared tooling adoption and the work prot
 | gc-0075 | Simplify setup, compatibility checks and scheduled reviews              | [gc-0075.md](../work/gc-0075.md) |
 | gc-0076 | Verify historical delivery without reopening completed work             | [gc-0076.md](../work/gc-0076.md) |
 | gc-0077 | Stop and restart the workspace without a handoff                       | [gc-0077.md](../work/gc-0077.md) |
+| gc-0078 | Review ownership of workspace, kit and game files                      | [gc-0078.md](../work/gc-0078.md) |
