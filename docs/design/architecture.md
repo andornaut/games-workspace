@@ -103,7 +103,7 @@ Games consume kits as dev dependencies pinned to GitHub release tarballs.
 
 ## Roles and sessions
 
-Every game has three permanent roles, Art, Gameplay and Tech. Each kit has one role, and the workspace has one coordinator. Each role is a long-running agent session (Claude or Codex) with its own Git worktree in the owning repository's ignored `.worktrees/` directory.
+Every game has three permanent roles, Art, Gameplay and Tech. Each registered kit has one role, and the workspace has one coordinator. Each role is a long-running agent session (Claude or Codex) with its own Git worktree in the owning repository's ignored `.worktrees/` directory.
 
 - Art and Gameplay design and build within their scope on their own branches.
 - Tech owns the game's `main`, integrates reviewed work and supplies checked source and pins. After a verified transfer, the games-workspace coordinator owns approved bus operations and the resident runner executes delivery.

@@ -82,6 +82,8 @@ Preserve existing owners' identities, processes, working directories, worktrees,
 
 Integrate approved, reviewed work into local main promptly after focused relevant checks. Workers run focused checks; the integration owner runs combined full gates on the exact integrated revision before publication or deployment. Avoid repeated full feature-branch gates. Ship rules and design changes with the behavior they describe. Reporting an immutable prior release does not freeze subsequent approved source integration; each new candidate needs its own exact-revision gates.
 
+Kit owners may publish as needed after required CI passes on the exact release commit. Live pin changes follow their separate authorization process. Preserve independent holds.
+
 Working games that pass mandatory gates ship on the normal cadence despite known visual or design regressions, unfinished approved refinements or missing final acceptance. Fix forward without rollback or polish-based delivery holds. Game-breaking failures, required red gates and explicit user delivery pauses remain blockers. Unknown feature authority limits that feature, not unrelated releases.
 
 Both scheduled and user-authorized ad hoc releases use the existing Delivery Kit runner. The operational owner submits ad hoc releases through the runner's supported request command. Both follow the [same exact-commit delivery workflow](../guides/operations.md#delivery).
