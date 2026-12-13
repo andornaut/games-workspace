@@ -300,6 +300,21 @@ For a display-name change, update the conversation and project labels, tmux
 window, skills and documentation. Keep the registry ID and checkout path
 stable. A display-name change needs no outage.
 
+For a public role rename, first qualify the released Coordination Kit, App
+Coordinator and Delivery Kit together. Check that the launcher still finds the
+same conversation and that delivery reports and reviews resolve their existing
+stored role keys. At the maintenance boundary, publish the address through
+Coordination Kit with the current registry revision.
+
+```bash
+node "$CK" --root "$COORDINATOR_ROOT" role rename "$CURRENT_ROLE" "$NEW_ROLE" \
+  --apply --expect-revision "$REGISTRY_REVISION"
+```
+
+Check the new address in the launcher, inbox and pending decisions. Confirm
+that public commands reject the old address. Keep the stored work and report
+references and verify the next scheduled review and delivery events.
+
 For a repository and checkout rename, prepare everything before opening one
 maintenance window:
 
@@ -312,9 +327,8 @@ maintenance window:
 2. Rehearse the checkout move on a disposable copy using the exact supported
    Coordination Kit rebind procedure. Verify access to the same journal,
    original messages, work, holds, pending decisions and handoffs. Keep
-   external state in place. Include a stored role ID change only if explicitly
-   required and rehearse its order with the checkout move. Qualify the
-   reversal before booking the outage.
+   external state in place. If the public address changes too, rehearse both
+   operations together. Qualify the reversal before booking the outage.
 3. At the window, quiesce the affected writers, preserve pending prompts and
    drafts, and drain the affected runners through their supported lifecycle.
    Verify that the old processes and locks are gone. Leave unrelated

@@ -56,14 +56,12 @@ keeps a stable adapter path so each runner can adopt its checked pin independent
 ## Coordinator naming and migration
 
 [**App Coordinator**](https://github.com/andornaut/app-coordinator) is the
-reusable tool. **games-workspace** is this instance for our three games. The
-Games Coordinator is its operator role. The live checkout uses
-`games-workspace`, and the store keeps its existing `game-coordinator` role
-key pending role selection.
+reusable tool. **games-workspace** is this instance for our three games. Its
+coordinator uses the public role address for commands and a stable registry
+key for existing work, checkpoints and delivery routes.
 
-Keep the display name independent of the registry ID and checkout path.
 The [rename runbook](../guides/operations.md#rename-the-coordinator) covers
-label changes and the maintenance window for moving the live checkout.
+label changes, publishing a role address and moving the live checkout.
 
 ## Current game workspace
 
