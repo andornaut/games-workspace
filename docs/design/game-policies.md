@@ -108,6 +108,7 @@ Applies to level generation, spawn planning, and encounter or enemy logic.
 
 - Each system is one pure function of explicit context, state and input, with context first and the subject last. It reads no `Math.random`, `Date`, `performance`, page address, engine object or module state it is not handed. Scenes build the request, call the system and apply the result; entropy and the page address enter at the scene or session boundary.
 - Draws come from Game Kit `randomStream(seed, name)`, named by zone, kind and purpose, so adding a draw never shifts another stream. Cosmetic draws come last or from their own stream. A resumable run saves its draw counts.
+- Ada the Navigator uses fresh, unseeded draws for ambient enemy admission, kind, group size and anchor offset on first entry to an encounter cell or after its enemies despawn. Continue restores loaded ambient enemies from the save. All other draws follow the shared stream and save rules.
 - Results are explicit, with no silent fallback. A system that must deliver content returns a typed outcome with a reason and degrades only on a named "nothing fits" outcome. A density system reports requested, delivered and dropped counts by rule. Running out of search budget means unknown, not impossible.
 - Each admit or refuse decision is one predicate that returns the refusal reason.
 - Work is bounded by counters and try limits, never by time.
