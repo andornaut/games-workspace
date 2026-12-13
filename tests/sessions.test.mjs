@@ -546,6 +546,12 @@ test("workspace configuration retains exact session grouping, roots, public addr
   );
   assert.match(brief, /Registered contacts include .*ada-the-navigator\/art/);
   assert.match(brief, /Controls, routing, backlog and delivery audits/);
+
+  await main(ports, ["brief", "--root", root, "--role", role]);
+  const artBrief = readFileSync(report.slots[0].brief.path, "utf8");
+  assert.match(artBrief, /^Role ada-the-navigator\/art on codex\./m);
+  assert.match(artBrief, /Owns Approved assets, visual specifications and asset pipeline work/);
+  assert.match(artBrief, /preserve active holds and pending decisions/);
 });
 
 test("read-only planning defaults to every role and reports an unbound role", async (t) => {

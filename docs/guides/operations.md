@@ -89,7 +89,8 @@ All roles, in Claude and Codex, use the coordination-kit CLI installed in the pr
 
 Use `@andornaut/coordination-kit/build/registry` for registry SDK imports and
 `@andornaut/delivery-kit/build/source-identity` for Delivery Kit source identity
-helpers. Each kit's CLI is its `dist/cli.js`.
+helpers. Coordination Kit and Delivery Kit provide `dist/cli.js`. Use the
+installed `workspace-kit` executable for session operations.
 
 Every message is committed to the selected coordination store before any native wake. This workspace uses the file authority under `.coordination-kit/coordination/`. `msg send` is the only payload path for role-to-role coordination. Native session messages and channel notifications direct recipients to `coordination-kit msg inbox`. Earlier releases used the short alias in notifications.
 

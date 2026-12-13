@@ -136,6 +136,16 @@ The games-workspace coordinator uses the hourly :30 review to reconcile messages
 
 ## Where state lives
 
+Games Workspace tracks this instance's configuration, kit pins, role catalog,
+shared policy and tests that exercise the installed kits together. Workspace Kit
+owns the reusable session launcher, recovery, role-brief rendering and adapter
+code. Coordination Kit owns the store and messaging implementation. Delivery
+Kit owns the delivery engine and generic workflow templates.
+
+Each game tracks its own design, assets, code, tests and delivery configuration.
+Game Kit and Art Kit track their reusable libraries and tools. Keep per-app
+acceptance checks with the app and reusable behavior tests with the kit.
+
 This example shows the primary coordinator checkout alongside Archie and one kit.
 Game and kit paths are relative to the coordinator checkout in `coordination-kit.json`.
 

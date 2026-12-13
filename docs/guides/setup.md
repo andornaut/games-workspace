@@ -63,8 +63,8 @@ parentage. Reconcile ambiguous creation before retrying. The session helper resu
 IDs. Verify the managed Codex control socket or effective Claude Remote Control separately.
 
 Use the Coordination Kit registry SDK with a draft following the installed
-[registry schema](https://github.com/andornaut/coordination-kit/blob/v11.0.0/docs/reference/registry.md).
-See the [minimal registry seed](https://github.com/andornaut/coordination-kit/blob/v11.0.0/docs/reference/configuration.md#registry-seed-example).
+[registry schema](https://github.com/andornaut/coordination-kit/blob/v16.0.1/docs/reference/registry.md).
+See the [minimal registry seed](https://github.com/andornaut/coordination-kit/blob/v16.0.1/docs/reference/configuration.md#registry-seed-example).
 Use the verified coordinator project ID for `host.nativeProjectId` and set `host.root` to
 `"."`. Give each role its verified native conversation binding and worktree path relative
 to the games-workspace checkout. Use `held` ownership and phase for roles awaiting activation, a
@@ -89,7 +89,7 @@ JS
 
 Configure scheduled reviews once you have a registered host game and an approved review
 minute in `coordination-kit.json`. Use ignored `.coordination-kit/route.json` and the
-[schema-2 route contract](https://github.com/andornaut/coordination-kit/blob/v11.0.0/docs/reference/review.md#review-route).
+[schema-2 route contract](https://github.com/andornaut/coordination-kit/blob/v16.0.1/docs/reference/review.md#review-route).
 The host game's committed `reports.recipient` selects the registered coordinator. This example
 uses the game added in the next section.
 
@@ -144,7 +144,7 @@ location, pins, roles and approvals.
 
 1. Create or prepare the game repository on `main`. Commit its source, checks and kit pins,
    a lockfile and schema-1 `delivery-kit.json`. See the
-   [Delivery Kit configuration reference](https://github.com/andornaut/delivery-kit/blob/v10.0.3/docs/reference/configuration.md)
+   [Delivery Kit configuration reference](https://github.com/andornaut/delivery-kit/blob/v12.2.0/docs/reference/configuration.md)
    for the shape. Set the display name in the coordinator's app entry.
    Use the registered coordinator’s stored role key in `reports.recipient` and
    `reports.workerParents`. Use existing shared checks and actual required CI names. Pick an approved unused departure minute, keep
@@ -198,8 +198,9 @@ After the approved Tech activation and before runner startup, have the
 registered Tech owner initialize `paused` delivery using the
 [delivery control command](operations.md#delivery-control).
 
-If a registered frontend needs to start for held preparation, use the exact roles with
-`sessions.mjs resume --held` only under startup authority. Resolve any remaining blockers
+If a registered frontend needs to start for held preparation, use
+`./node_modules/.bin/workspace-kit resume --role ROLE --held` under startup
+authority. Resolve any remaining blockers
 with the owning role. Record infrastructure acceptance separately from registration and
 preserve independent holds. Runner startup and delivery enablement require explicit approval
 and checked Tech readiness. The next genuine scheduled review verifies review coverage.

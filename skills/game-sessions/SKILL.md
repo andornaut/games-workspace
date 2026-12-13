@@ -9,7 +9,7 @@ For exact-ID recovery and scope checks, read `node_modules/@andornaut/coordinati
 
 `ck` is `node <root>/node_modules/@andornaut/coordination-kit/dist/cli.js --root <root>` and `dk G` is `DELIVERY_KIT_ROOT=<root> node <game>/node_modules/@andornaut/delivery-kit/dist/cli.js`, where `<root>` is the games-workspace checkout. Never use npx.
 
-Bring the workspace up with `npm start` from the games-workspace checkout, or `npm start -- --role ROLE` for selected roles. It resumes each role on its registry harness, confirms the development-channel prompt and reconciles runners managed by this workspace. Never start a role or runner by hand: a hand-started frontend lacks the delivery-kit channel, and a runner under another operator refuses departures with `caller-unbound`.
+Bring the workspace up with `npm start` from the games-workspace checkout, or `npm start -- --role ROLE` for selected roles. It resumes each role on its registry harness, confirms the configured development-channel prompt and starts missing managed runners. Use the workspace launcher for registered roles and its configured runners.
 
 ## Identity and scope
 
@@ -19,7 +19,7 @@ Bring the workspace up with `npm start` from the games-workspace checkout, or `n
 ## Resume existing sessions
 
 1. From the games-workspace checkout run `./node_modules/.bin/workspace-kit plan` for all registered roles, or repeat `--role ROLE` to narrow the read-only inventory. Use `--root` to select a checkout. A slot is `live` when the exact frontend is present, `missing` when it has no pane or process, `dead` when its exact marked pane has exited or returned to the shell, or `blocked` when the binding is missing or ambiguous. Preserve blocked slots and report their reasons.
-2. Verify the exact native ID and cwd. `npm start -- --role ROLE` uses `sessions.mjs resume` for eligible slots without adding a prompt. Selecting Tech also reconciles that game's runner. Use `--force-rebind` for a busy runner only with the corresponding authority.
+2. Verify the exact native ID and cwd. `npm start -- --role ROLE` resumes eligible slots and preserves incumbent runners. A selected role can start a missing managed runner when the role is its registered bus owner. Use the [runner replacement procedure](../../docs/guides/operations.md#update-a-runner) when a runner needs an intentional replacement.
 3. On Claude, the launcher confirms only the exact "Loading development channels" prompt with option 1 selected, the role channel listed and no draft. Report any directory-trust prompt to the user.
 4. The resumed role follows the bundled session-start verification. If a recorded decision no longer has a visible form, its owner re-prompts with the same options. The record stays pending until the user explicitly answers or cancels.
 
