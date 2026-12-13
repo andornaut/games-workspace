@@ -130,7 +130,7 @@ A recovered wake prompts collection, and the recipient records handling separate
 
 - On the admitted successor, the trusted App Coordinator owner invokes
   `runSelectedStatus(root, owner, argv, reply)` from
-  `scripts/role-admission.mjs` for `review show` and exact message metadata via
+  `@andornaut/app-coordinator/owner` for `review show` and exact message metadata via
   `msg status`. Pass the command and its options as an array without a root
   override. Collect original bodies through the recipient's admitted inbox
   using `runSelectedInbox`. Follow the existing handling and retention rules.
@@ -248,7 +248,7 @@ resumes the role without inspecting or changing that runner. Use `coordinator`
 to manage runner startup here. Startup manages only apps explicitly set to
 `coordinator` that have a registered bus owner.
 
-- Every registered role resumes on the harness the registry resolves for it, through the same path as `sessions.mjs resume`. Live panes are preserved, only missing or dead slots start, and blocked slots are reported without changes.
+- The pinned App Coordinator resumes each role on its registered harness. Live panes are preserved, only missing or dead slots start, and blocked slots are reported without changes.
 - `--role ROLE` (repeatable) limits the roles, and limits runners to games whose bus owner is selected. `--harness claude|codex` only asserts the registry: start refuses when any selected role resolves to another harness. A harness change goes through the [game-handoff](../../skills/game-handoff/SKILL.md) skill.
 - On each Claude slot it launches, start confirms only the exact "Loading development channels" prompt (option 1 highlighted, `server:delivery-kit-monitor` listed, no draft text) within 60 seconds. A directory-trust prompt or any other prompt is reported for the user to answer.
 - Each game's runner operator is the registry's `operations.<game>.busOwner`. A missing runner starts with that role's registered conversation ID in `CLAUDE_CODE_SESSION_ID` or `CODEX_THREAD_ID`, with the other unset. Workspace metadata sets `deliverySshAgent: "checkout"` to unset `SSH_AUTH_SOCK` and use the checkout's SSH configuration. `"desktop"` uses `/run/user/<uid>/gcr/ssh` and is the default when the setting is absent. A running runner whose binding or SSH environment differs is stopped with `runner stop` and started again when idle. A busy one keeps running unless `--force-rebind` is given, which signals that runner, waits for exit and starts it. Each start must report running, the runner lock held and a supported coordinator CLI.
@@ -393,7 +393,7 @@ unresolved hold can keep the checkout at its original location.
 | `coordination-kit.json`             | yes       | Workspace configuration for games, kits, shared role names and the review schedule                        |
 | `roles.json`                        | yes       | Role catalog source for the generated `docs/reference/roles.md`                                           |
 | `docs/`                             | yes       | Workspace guides, shared policy, role catalog, design and work history                                    |
-| `scripts/`                          | yes       | The role catalog generator, `npm start` (`start.mjs`) and the session helper (`sessions.mjs` and modules) |
+| `scripts/`                          | yes       | Role catalog generation, handoff storage checks and the stable workspace delivery adapter                |
 | `skills/`                           | yes       | Coordinator-local skills for game creation, handoff, session recovery and status                          |
 | `tests/`                            | yes       | Role catalog, session and start tests. `container/` holds the isolated check wrappers                     |
 | `Makefile`                          | yes       | `make check` and `make lint` entry points                                                                 |

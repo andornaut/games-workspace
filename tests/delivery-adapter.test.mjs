@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
+import { createHash, randomUUID } from "node:crypto";
 import {
   mkdirSync,
   mkdtempSync,
@@ -12,8 +13,20 @@ import { join } from "node:path";
 import { test } from "node:test";
 import { fileURLToPath } from "node:url";
 
-import { runSelectedDeliveryAdapter } from "../scripts/delivery-adapter.mjs";
-import { runSelectedStatus } from "../scripts/role-admission.mjs";
+import {
+  runSelectedAppResident as packagedResident,
+  runSelectedDeliveryAdapter as packagedAdapter,
+} from "@andornaut/app-coordinator/delivery";
+import {
+  coordinatorBuildSha256,
+  coordinatorProfileSha256,
+  runSelectedStatus,
+} from "@andornaut/app-coordinator/owner";
+import { roleAdmissionLockIdV1 } from "@andornaut/coordination-kit/build/shared";
+import {
+  runSelectedAppResident,
+  runSelectedDeliveryAdapter,
+} from "../scripts/delivery-adapter.mjs";
 
 const script = fileURLToPath(
   new URL("../scripts/delivery-adapter.mjs", import.meta.url),
@@ -129,10 +142,16 @@ function json(result) {
 
 test("selected forwarding cannot start in an unenrolled workspace", async (t) => {
   const { root } = fixture(t);
+  assert.equal(runSelectedDeliveryAdapter, packagedAdapter);
+  assert.equal(runSelectedAppResident, packagedResident);
   await assert.rejects(
     runSelectedDeliveryAdapter(root, {}, ["--version", "--json"], () => {
       assert.fail("an unenrolled owner received a response");
     }),
+    /requires App Coordinator admission/,
+  );
+  await assert.rejects(
+    runSelectedAppResident(root, {}, { app: "sample" }),
     /requires App Coordinator admission/,
   );
 });
@@ -170,6 +189,62 @@ test("an adapter with a mismatched admission build cannot reach the workspace", 
   assert.equal(result.status, 1);
   assert.equal(result.stdout, "");
   assert.match(result.stderr, /role admission build pin mismatch/);
+});
+
+test("the enrolled adapter pins the package and workspace profile and permits only CLI projection", (t) => {
+  const { root, run } = fixture(t);
+  const directory = join(root, "..", "admission");
+  mkdirSync(directory);
+  writeFileSync(join(directory, "control.lock"), "");
+  writeFileSync(join(directory, "admission.lock"), "");
+  const profile = join(root, "app-coordinator.json");
+  writeFileSync(profile, "{}");
+  const buildSha256 = coordinatorBuildSha256();
+  const epoch = randomUUID();
+  const open = JSON.stringify({
+    schema: 1,
+    phase: "open",
+    epoch,
+    lockId: roleAdmissionLockIdV1(directory),
+    consumers: {
+      appCoordinator: buildSha256,
+      coordinationKit: "1".repeat(64),
+      deliveryKit: "2".repeat(64),
+    },
+  });
+  writeFileSync(join(directory, "admission.json"), open);
+  writeFileSync(
+    join(root, ".coordination-kit", "app-coordinator-admission.json"),
+    JSON.stringify({
+      schema: 1,
+      directory,
+      epoch,
+      openSha256: createHash("sha256").update(open).digest("hex"),
+      buildSha256,
+      profileSha256: coordinatorProfileSha256(root),
+    }),
+  );
+
+  assert.deepEqual(Object.keys(json(run(["workspace", "--json"])).apps), [
+    "sample",
+  ]);
+  for (const args of [
+    ["check-config", "--app", "sample"],
+    ["authorize", "--app", "sample"],
+    ["--version", "--json"],
+    ["events", "ingest", "--app", "sample"],
+  ]) {
+    const result = run(args, { CODEX_THREAD_ID: techId });
+    assert.equal(result.status, 1);
+    assert.equal(result.stdout, "");
+    assert.match(result.stderr, /requires an in-process owner provider/);
+  }
+
+  writeFileSync(profile, '{"sessions":{"namespace":"changed"}}');
+  const result = run(["workspace", "--json"]);
+  assert.equal(result.status, 1);
+  assert.equal(result.stdout, "");
+  assert.match(result.stderr, /role admission workspace profile mismatch/);
 });
 
 test("the adapter preserves sibling app paths, existing bus paths and report role checks", (t) => {

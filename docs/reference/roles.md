@@ -94,7 +94,7 @@ Own reusable cross-harness coordination: registry, store, messaging, harness ada
 
 ### games-workspace
 
-Coordinate roles, policy, decisions and approved delivery across the workspace. Use the exact registered role key for coordination commands.
+Coordinate roles, policy, decisions and approved delivery across the workspace. Use the public role address games-workspace for coordination commands.
 
 - Owns: Controls, routing, backlog and delivery audits; After confirmed transfer: delivery admission, authorized ad hoc requests, gate/CI/deploy and resource limits.
 - Boundaries: No game implementation or kit source ownership; Operational transfer requires explicit source hold, verified target acceptance and activation; Use the existing runner for every departure. No new timers or inferred question clearance.

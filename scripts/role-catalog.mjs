@@ -48,11 +48,17 @@ function validate(catalog) {
   }
   for (const type of types) {
     const role = catalog.roles[type];
+    const scope =
+      type === "games-workspace"
+        ? "workspace"
+        : type.includes("-")
+          ? "shared"
+          : "game";
     if (
       !record(role) ||
       !text(role.name) ||
       !text(role.purpose) ||
-      role.scope !== (type.includes("-") ? "shared" : "game") ||
+      role.scope !== scope ||
       ![role.owns, role.boundaries, role.handoffs].every(strings) ||
       !record(role.tools)
     ) {

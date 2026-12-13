@@ -9,7 +9,7 @@ description: Move selected game and kit roles between Claude and Codex. Prepare 
 
 In an unenrolled workspace, `ck` is `node <root>/node_modules/@andornaut/coordination-kit/dist/cli.js --root <root>` and `dk G` is `DELIVERY_KIT_ROOT=<root> node <game>/node_modules/@andornaut/delivery-kit/dist/cli.js`, where `<root>` is the games-workspace checkout. Use the ordinary registry for IDs, worktrees and cwd. Never use npx or duplicate an owner.
 
-On an admitted successor, the trusted workspace owner calls `runSelectedHandoff(root, owner, argv, reply)` in `scripts/role-admission.mjs` for `session start`, `handoff open|ready|state|show|active` and `harness select`. Read the admitted registry projection through the session launcher for IDs, paths and the current revision. Use public role names and each stage's exact native binding. Use the admitted inbox and runner owner for their respective operations. Keep any stage that lacks a qualified owner path pending.
+On an admitted successor, the trusted workspace owner calls `runSelectedHandoff(root, owner, argv, reply)` from `@andornaut/app-coordinator/owner` for `session start`, `handoff open|ready|state|show|active` and `harness select`. Read the admitted registry projection through the session launcher for IDs, paths and the current revision. Use public role names and each stage's exact native binding. Use the admitted inbox and runner owner for their respective operations. Keep any stage that lacks a qualified owner path pending.
 
 Status: `ck handoff show [ID]`, `dk G status --app G`.
 

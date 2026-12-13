@@ -14,7 +14,7 @@ import {
   reconcileRunner,
   runnerEnv,
   selectRoles,
-} from "../scripts/start.mjs";
+} from "@andornaut/app-coordinator/start";
 
 const claudeId = "12345678-1234-1234-1234-123456789abc";
 const codexId = "abcdefab-1234-1234-1234-123456789abc";
@@ -25,6 +25,7 @@ const registry = {
   host: { root: "." },
   roles: {
     "game-coordinator": {
+      publicName: "games-workspace",
       worktree: ".",
       conversations: { claude: "c0000000-0000-0000-0000-000000000000" },
     },
@@ -85,10 +86,9 @@ test("roles default to every registered role and reject unknown names", () => {
   assert.deepEqual(selectRoles(registry, ["game/tech", "game/tech"]), [
     "game/tech",
   ]);
-  assert.deepEqual(
-    selectRoles(registry, ["games-workspace", "game-coordinator"]),
-    ["game-coordinator"],
-  );
+  assert.deepEqual(selectRoles(registry, ["games-workspace"]), [
+    "game-coordinator",
+  ]);
   assert.throws(() => selectRoles(registry, ["nope"]), /nope/);
 });
 
@@ -104,7 +104,7 @@ test("harness option only asserts the registry and names game-handoff on refusal
     (error) =>
       /game\/art \(codex\)/.test(error.message) &&
       !/game\/tech/.test(error.message) &&
-      /game-handoff/.test(error.message),
+      /complete a handoff/i.test(error.message),
   );
 });
 
@@ -178,28 +178,38 @@ test("runner plan per state", () => {
   );
 });
 
+const channel = "delivery-kit-monitor";
+const classifyDeliveryChannel = (text) => classifyPane(text, channel);
+
 test("only the exact highlighted channel dialog is confirmable", () => {
-  assert.equal(classifyPane(dialog()), "channels");
+  assert.equal(classifyDeliveryChannel(dialog()), "channels");
   assert.equal(
-    classifyPane(dialog("  1. I am using this for local development")),
+    classifyDeliveryChannel(
+      dialog("  1. I am using this for local development"),
+    ),
     "other-prompt",
   );
   assert.equal(
-    classifyPane(dialog().replace("delivery-kit-monitor", "other")),
+    classifyDeliveryChannel(dialog().replace("delivery-kit-monitor", "other")),
     "other-prompt",
   );
-  assert.equal(classifyPane(`${dialog()}\n> draft text`), "other-prompt");
   assert.equal(
-    classifyPane("Do you trust the files in this folder?\n❯ 1. Yes\n  2. No"),
+    classifyDeliveryChannel(`${dialog()}\n> draft text`),
+    "other-prompt",
+  );
+  assert.equal(
+    classifyDeliveryChannel(
+      "Do you trust the files in this folder?\n❯ 1. Yes\n  2. No",
+    ),
     "trust",
   );
   assert.equal(
-    classifyPane(
+    classifyDeliveryChannel(
       "WARNING: Claude Code running in Bypass Permissions mode\n❯ 1. No, exit\n  2. Yes, I accept",
     ),
     "other-prompt",
   );
-  assert.equal(classifyPane("Welcome back\n"), "none");
+  assert.equal(classifyDeliveryChannel("Welcome back\n"), "none");
 });
 
 function fakeClock() {
@@ -220,9 +230,9 @@ test("channel confirmation sends one Enter and never answers other prompts", asy
     return queue.length > 1 ? queue.shift() : queue[0];
   };
   const results = await confirmChannelPrompts({ tmux, ...fakeClock() }, 5000, [
-    { role: "a", pane: "%1" },
-    { role: "b", pane: "%2" },
-    { role: "c", pane: "%3" },
+    { role: "a", pane: "%1", channel },
+    { role: "b", pane: "%2", channel },
+    { role: "c", pane: "%3", channel },
   ]);
   assert.deepEqual(sent, [["send-keys", "-t", "%1", "Enter"]]);
   const byRole = Object.fromEntries(results.map((r) => [r.role, r]));
@@ -256,7 +266,7 @@ test("a missing runner starts with the registry operator and is verified", async
   const ports = runnerPorts([stopped, running({ identity: { pid: 5151 } })]);
   const result = await reconcileRunner(ports, "/root", registry, false, "game");
   assert.deepEqual(result, {
-    game: "game",
+    app: "game",
     pid: 5151,
     operator: "ok",
     action: "started",
@@ -381,7 +391,7 @@ test("start refuses a harness mismatch before touching sessions or runners", asy
   };
   await assert.rejects(
     main(ports, ["--root", "/", "--harness", "claude"]),
-    /game-handoff/,
+    /complete a handoff/i,
   );
   assert.deepEqual(touched, []);
 });
@@ -392,6 +402,11 @@ test("start reports one line per role and runner and exits nonzero when blocked"
     ...runnerPorts([running()]),
     loadLayout: () => ({ root: "/", config: { games: { game: {} } } }),
     readRegistry: () => registry,
+    readFile: () =>
+      JSON.stringify({
+        deliveryStartup: { game: "coordinator" },
+        deliverySshAgent: "desktop",
+      }),
     tmux: () => dialog(),
     output: (text) => lines.push(...text.split("\n")),
     sessions: async ({ output }, args) => {
@@ -420,7 +435,7 @@ test("start reports one line per role and runner and exits nonzero when blocked"
   const code = await main(ports, ["--root", "/"]);
   assert.equal(code, 1);
   assert.deepEqual(lines, [
-    "role game-coordinator  claude  live  preserved",
+    "role games-workspace  claude  live  preserved",
     "role game/art  -  blocked  -  blocked: game/art: Live pane identity is ambiguous; preserve it",
     "role game/tech  claude  live  preserved",
     "runner game  pid 4242  operator ok  kept",
@@ -457,6 +472,6 @@ test("start reports one line per role and runner and exits nonzero when blocked"
       },
       externalDelivery,
     ),
-    /unknown app in deliveryStartup: gaem/,
+    /unknown app in deliveryStartup: gaem/i,
   );
 });
