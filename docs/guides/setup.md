@@ -121,7 +121,7 @@ For Claude, that helper writes the per-conversation MCP configuration to ignored
 configuration are local runtime state.
 
 ```bash
-./node_modules/.bin/app-coordinator plan --role games-workspace
+./node_modules/.bin/workspace-kit plan --role games-workspace
 node "$CK" --root "$COORDINATOR_ROOT" harness ready --role games-workspace
 node "$DK" --root "$COORDINATOR_ROOT" check-config
 ```
@@ -196,9 +196,9 @@ leave workspace grants empty for that role.
 ```bash
 GAME_ID=example-game
 node "$DK" --root "$COORDINATOR_ROOT" check-config
-./node_modules/.bin/app-coordinator plan --role "$GAME_ID/art" \
+./node_modules/.bin/workspace-kit plan --role "$GAME_ID/art" \
   --role "$GAME_ID/gameplay" --role "$GAME_ID/tech"
-./node_modules/.bin/app-coordinator brief --role "$GAME_ID/art" \
+./node_modules/.bin/workspace-kit brief --role "$GAME_ID/art" \
   --role "$GAME_ID/gameplay" --role "$GAME_ID/tech" --held
 node "$DK" --root "$COORDINATOR_ROOT" status --app "$GAME_ID"
 ```

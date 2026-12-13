@@ -5,7 +5,7 @@
 games-workspace coordinates Ada the Navigator, Archie, Chibi and four shared
 kits. It holds our role catalog, game policies, delivery schedules and
 workspace configuration. The reusable launcher and orchestration package
-live in [App Coordinator](https://github.com/andornaut/app-coordinator).
+live in [Workspace Kit](https://github.com/andornaut/workspace-kit).
 For a single app, Coordination Kit and Delivery Kit can be used independently
 or together.
 

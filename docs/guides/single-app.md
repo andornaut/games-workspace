@@ -6,7 +6,7 @@ installed CLI file paths.
 
 Choose Coordination Kit for work and agent collaboration, Delivery Kit for
 delivery lanes, or both to share delivery ownership, events and reviews.
-These setups work in a single Git checkout. App Coordinator adds oversight
+These setups work in a single Git checkout. Workspace Kit adds oversight
 when apps share owners or policies.
 
 ## Install the tools

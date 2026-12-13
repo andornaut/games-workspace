@@ -2,12 +2,12 @@
 // Existing residents use this workspace-relative adapter path.
 import { realpathSync } from "node:fs";
 import { isAbsolute } from "node:path";
-import { withCoordinatorAdmission } from "@andornaut/app-coordinator/owner";
+import { withCoordinatorAdmission } from "@andornaut/workspace-kit/owner";
 
 export {
   runSelectedAppResident,
   runSelectedDeliveryAdapter,
-} from "@andornaut/app-coordinator/delivery";
+} from "@andornaut/workspace-kit/delivery";
 
 function coordinatorRoot(root) {
   if (!root || !isAbsolute(root))

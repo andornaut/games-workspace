@@ -15,7 +15,7 @@ The games-workspace sets `resources.memoryMiB` to `4096` in each game's `deliver
 
 ### Delivery control
 
-The registry-bound bus owner with the app's `delivery:operate` permission sets its desired state. Use the configured app ID, the owner's exact role key, `enabled` or `paused` and a non-empty reason. App Coordinator manages [authority transfers](#sessions-and-handoffs).
+The registry-bound bus owner with the app's `delivery:operate` permission sets its desired state. Use the configured app ID, the owner's exact role key, `enabled` or `paused` and a non-empty reason. Workspace Kit manages [authority transfers](#sessions-and-handoffs).
 
 ```bash
 COORDINATOR_ROOT="$(pwd -P)"
@@ -128,9 +128,9 @@ A recovered wake prompts collection, and the recipient records handling separate
 
 ### Review evidence
 
-- On the admitted successor, the trusted App Coordinator owner invokes
+- On the admitted successor, the trusted Workspace Kit owner invokes
   `runSelectedStatus(root, owner, argv, reply)` from
-  `@andornaut/app-coordinator/owner` for `review show` and exact message metadata via
+  `@andornaut/workspace-kit/owner` for `review show` and exact message metadata via
   `msg status`. Pass the command and its options as an array without a root
   override. Collect original bodies through the recipient's admitted inbox
   using `runSelectedInbox`. Follow the existing handling and retention rules.
@@ -233,7 +233,7 @@ The coordination-kit registry resolves each role through its optional harness ov
 ### Start the workspace
 
 Use the Node version in `.nvmrc`. From the games-workspace checkout,
-`npm start` uses the pinned App Coordinator launcher. Rerun it after a reboot,
+`npm start` uses the pinned Workspace Kit launcher. Rerun it after a reboot,
 a crash or a partial start to preserve live roles and start missing ones.
 
 ```bash
@@ -242,13 +242,13 @@ npm start -- --role games-workspace --role art-kit
 npm start -- --harness claude
 ```
 
-Set `deliveryStartup.<app>` in [app-coordinator.json](../../app-coordinator.json)
+Set `deliveryStartup.<app>` in [workspace-kit.json](../../workspace-kit.json)
 to `external` when another service or operator starts the runner. Startup then
 resumes the role without inspecting or changing that runner. Use `coordinator`
 to manage runner startup here. Startup manages only apps explicitly set to
 `coordinator` that have a registered bus owner.
 
-- The pinned App Coordinator resumes each role on its registered harness. Live panes are preserved, only missing or dead slots start, and blocked slots are reported without changes.
+- The pinned Workspace Kit resumes each role on its registered harness. Live panes are preserved, only missing or dead slots start, and blocked slots are reported without changes.
 - `--role ROLE` (repeatable) limits the roles, and limits runners to games whose bus owner is selected. `--harness claude|codex` only asserts the registry: start refuses when any selected role resolves to another harness. A harness change goes through the [game-handoff](../../skills/game-handoff/SKILL.md) skill.
 - On each Claude slot it launches, start confirms only the exact "Loading development channels" prompt (option 1 highlighted, `server:delivery-kit-monitor` listed, no draft text) within 60 seconds. A directory-trust prompt or any other prompt is reported for the user to answer.
 - Each game's runner operator is the registry's `operations.<game>.busOwner`. A missing runner starts with that role's registered conversation ID in `CLAUDE_CODE_SESSION_ID` or `CODEX_THREAD_ID`, with the other unset. Workspace metadata sets `deliverySshAgent: "checkout"` to unset `SSH_AUTH_SOCK` and use the checkout's SSH configuration. `"desktop"` uses `/run/user/<uid>/gcr/ssh` and is the default when the setting is absent. A running runner whose binding or SSH environment differs is stopped with `runner stop` and started again when idle. A busy one keeps running unless `--force-rebind` is given, which signals that runner, waits for exit and starts it. Each start must report running, the runner lock held and a supported coordinator CLI.
@@ -261,8 +261,8 @@ Start reads only the operator and agent socket variables from a runner's environ
 Run from the primary games-workspace checkout or pass its path with `--root`. Select each role explicitly.
 
 ```bash
-./node_modules/.bin/app-coordinator plan --role games-workspace --role art-kit
-./node_modules/.bin/app-coordinator brief --role games-workspace
+./node_modules/.bin/workspace-kit plan --role games-workspace --role art-kit
+./node_modules/.bin/workspace-kit brief --role games-workspace
 ```
 
 - `plan` reports sorted exact-ID slots, catalog and tool checks and local blockers. `check` also exits nonzero for blockers. Optional role tools are reported separately from launch requirements.
@@ -280,7 +280,7 @@ Every Claude ↔ Codex handoff starts one fresh root conversation for each selec
 
 1. For a prepared handoff, record the handoff ID, scope, current registry revision, and each role's source ID and previous destination ID in its handoff evidence. Record every fresh ID before launch or registry mutation. For Codex, create an empty persistent root thread in the existing native project and role root using the [native creation transaction](../../skills/game-create/contracts.md#native-identity-transaction). For Claude, reserve a fresh UUID and use the [new-session launch path](../../skills/game-create/contracts.md#claude-path).
 2. Use the installed `updateRegistry` API to replace only the selected roles' inactive `conversations[TARGET]` IDs in one revision-checked update. Verify that each destination differs from its source and previous destination, is unique across the registry, and leaves the effective source binding, worktree and hold unchanged. On a revision conflict, re-read and reconcile the exact scope and source bindings before proceeding.
-3. Plan the selected roles with `./node_modules/.bin/app-coordinator plan --role ROLE --harness TARGET --held`. If an old destination occupies the canonical pane, verify its recorded identity and idle exit before clearing the slot. Preserve any live turn, pending prompt or draft and report that blocker. Launch the fresh IDs with `./node_modules/.bin/app-coordinator resume --role ROLE --harness TARGET --held --handoff-marker ID`. Add `--new` for the first Claude launch only. After ambiguity, verify the native launch before retrying and resume only the fresh ID recorded for this handoff.
+3. Plan the selected roles with `./node_modules/.bin/workspace-kit plan --role ROLE --harness TARGET --held`. If an old destination occupies the canonical pane, verify its recorded identity and idle exit before clearing the slot. Preserve any live turn, pending prompt or draft and report that blocker. Launch the fresh IDs with `./node_modules/.bin/workspace-kit resume --role ROLE --harness TARGET --held --handoff-marker ID`. Add `--new` for the first Claude launch only. After ambiguity, verify the native launch before retrying and resume only the fresh ID recorded for this handoff.
 4. Supply the exact role and handoff ID, current checkpoint location, and the instruction to stay held. The checkpoint links approved work, branches and proof, unresolved original messages, questions and holds. Obtain the fresh conversation's acceptance before switching the harness.
 
 ### Verify and complete a handoff
@@ -389,7 +389,7 @@ unresolved hold can keep the checkout at its original location.
 | Path                                | Committed | Contents                                                                                                  |
 | ----------------------------------- | --------- | --------------------------------------------------------------------------------------------------------- |
 | `README.md`                         | yes       | Project overview and documentation links                                                                  |
-| `app-coordinator.json`              | yes       | Session namespace, window names, role aliases and per-app runner startup responsibility                   |
+| `workspace-kit.json`              | yes       | Session namespace, window names, role aliases and per-app runner startup responsibility                   |
 | `coordination-kit.json`             | yes       | Workspace configuration for games, kits, shared role names and the review schedule                        |
 | `roles.json`                        | yes       | Role catalog source for the generated `docs/reference/roles.md`                                           |
 | `docs/`                             | yes       | Workspace guides, shared policy, role catalog, design and work history                                    |

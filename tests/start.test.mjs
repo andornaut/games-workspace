@@ -14,7 +14,7 @@ import {
   reconcileRunner,
   runnerEnv,
   selectRoles,
-} from "@andornaut/app-coordinator/start";
+} from "@andornaut/workspace-kit/start";
 
 const claudeId = "12345678-1234-1234-1234-123456789abc";
 const codexId = "abcdefab-1234-1234-1234-123456789abc";
@@ -452,7 +452,7 @@ test("start reports one line per role and runner and exits nonzero when blocked"
     {
       ...ports,
       readFile(file) {
-        assert.equal(file, "/app-coordinator.json");
+        assert.equal(file, "/workspace-kit.json");
         return JSON.stringify({ deliveryStartup: { game: "external" } });
       },
       dk: () => assert.fail("startup contacted an externally managed runner"),

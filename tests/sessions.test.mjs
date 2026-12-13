@@ -23,7 +23,7 @@ import {
   resumeSlot,
   runnerSocket,
   sortWindows,
-} from "@andornaut/app-coordinator/sessions";
+} from "@andornaut/workspace-kit/sessions";
 
 const id = "12345678-1234-1234-1234-123456789abc";
 const target = "abcdefab-1234-1234-1234-123456789abc";
@@ -361,7 +361,7 @@ function startupFixture(t) {
     JSON.stringify(value),
   );
   writeFileSync(
-    join(root, "app-coordinator.json"),
+    join(root, "workspace-kit.json"),
     JSON.stringify({ sessions: settings }),
   );
   symlinkSync(
@@ -451,7 +451,7 @@ test("public session planning accepts only exact runtime ownership and preserves
 
 test("workspace configuration retains exact session grouping, roots, public address and brief", async (t) => {
   const { root } = startupFixture(t);
-  for (const file of ["app-coordinator.json", "coordination-kit.json"])
+  for (const file of ["workspace-kit.json", "coordination-kit.json"])
     writeFileSync(
       join(root, file),
       readFileSync(new URL(`../${file}`, import.meta.url)),
@@ -505,7 +505,7 @@ test("workspace configuration retains exact session grouping, roots, public addr
   await main(ports, ["plan", "--root", root]);
   const names = new Map(report.slots.map((entry) => [entry.role, entry.name]));
   const workspaceSettings = JSON.parse(
-    readFileSync(join(root, "app-coordinator.json"), "utf8"),
+    readFileSync(join(root, "workspace-kit.json"), "utf8"),
   );
   assert.deepEqual(
     Object.fromEntries(names),

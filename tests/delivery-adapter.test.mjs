@@ -16,12 +16,12 @@ import { fileURLToPath } from "node:url";
 import {
   runSelectedAppResident as packagedResident,
   runSelectedDeliveryAdapter as packagedAdapter,
-} from "@andornaut/app-coordinator/delivery";
+} from "@andornaut/workspace-kit/delivery";
 import {
   coordinatorBuildSha256,
   coordinatorProfileSha256,
   runSelectedStatus,
-} from "@andornaut/app-coordinator/owner";
+} from "@andornaut/workspace-kit/owner";
 import { roleAdmissionLockIdV1 } from "@andornaut/coordination-kit/build/shared";
 import {
   runSelectedAppResident,
@@ -148,11 +148,11 @@ test("selected forwarding cannot start in an unenrolled workspace", async (t) =>
     runSelectedDeliveryAdapter(root, {}, ["--version", "--json"], () => {
       assert.fail("an unenrolled owner received a response");
     }),
-    /requires App Coordinator admission/,
+    /requires Workspace Kit admission/,
   );
   await assert.rejects(
     runSelectedAppResident(root, {}, { app: "sample" }),
-    /requires App Coordinator admission/,
+    /requires Workspace Kit admission/,
   );
 });
 
@@ -165,7 +165,7 @@ test("selected review reads require admission and refuse mutations", async (t) =
   ]) {
     await assert.rejects(
       runSelectedStatus(root, {}, args, reply),
-      /requires App Coordinator admission/,
+      /requires Workspace Kit admission/,
     );
   }
   for (const args of [
@@ -182,7 +182,7 @@ test("selected review reads require admission and refuse mutations", async (t) =
 test("an adapter with a mismatched admission build cannot reach the workspace", (t) => {
   const { root, run } = fixture(t);
   writeFileSync(
-    join(root, ".coordination-kit", "app-coordinator-admission.json"),
+    join(root, ".coordination-kit", "workspace-kit-admission.json"),
     JSON.stringify({ schema: 1, buildSha256: "0".repeat(64) }),
   );
   const result = run(["workspace", "--json"]);
@@ -197,7 +197,7 @@ test("the enrolled adapter pins the package and workspace profile and permits on
   mkdirSync(directory);
   writeFileSync(join(directory, "control.lock"), "");
   writeFileSync(join(directory, "admission.lock"), "");
-  const profile = join(root, "app-coordinator.json");
+  const profile = join(root, "workspace-kit.json");
   writeFileSync(profile, "{}");
   const buildSha256 = coordinatorBuildSha256();
   const epoch = randomUUID();
@@ -214,7 +214,7 @@ test("the enrolled adapter pins the package and workspace profile and permits on
   });
   writeFileSync(join(directory, "admission.json"), open);
   writeFileSync(
-    join(root, ".coordination-kit", "app-coordinator-admission.json"),
+    join(root, ".coordination-kit", "workspace-kit-admission.json"),
     JSON.stringify({
       schema: 1,
       directory,

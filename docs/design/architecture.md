@@ -9,7 +9,7 @@ How the games, shared kits and agent sessions fit together. For checkout and reg
 | Coordination Kit                                   | A repository needs durable work, decisions or agent handoffs.   | Task tracking, optional role bindings and messaging. The app keeps its existing build and release workflow.            |
 | Delivery Kit                                       | One or more apps need delivery lanes without an agent registry. | One lane per configured app. Each lane has its own schedule, gate commands, required CI and deployment policy.         |
 | Coordination Kit and Delivery Kit                  | An app needs collaboration and repeatable delivery.             | The delivery adapter uses registered operators and can send delivery events and scheduled reviews to Coordination Kit. |
-| Coordination Kit, Delivery Kit and App Coordinator | Several apps share roles, kits, policies or release oversight.  | A shared operator view for routing cross-app work, reconciling handoffs, applying policy and tracking delivery.        |
+| Coordination Kit, Delivery Kit and Workspace Kit | Several apps share roles, kits, policies or release oversight.  | A shared operator view for routing cross-app work, reconciling handoffs, applying policy and tracking delivery.        |
 
 The [single-app guide](../guides/single-app.md) covers either kit alone and both
 kits together. A solo maintainer can use the full single-app setup.
@@ -22,7 +22,7 @@ Game Kit and Art Kit are optional libraries for the app itself and can be used w
 | ---------------- | ------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Coordination Kit | Work, messages, decisions, holds, sessions and handoffs. Review routing, briefs, guarded notifications and slot receipts. | An operator or scheduler can call `review deliver` directly. Delivery Kit can call the same command when configured.                                                                                           |
 | Delivery Kit     | Departure schedule and requests, isolated local gates, exact-commit pushes and CI/deploy observation.                     | The app supplies gate commands and CI configuration. In this workspace GitHub Actions builds and deploys to Cloudflare. A configured runner can invoke Coordination Kit for reviews and delivery event ingest. |
-| App Coordinator  | Reusable session planning, startup, and orchestration across registered apps.                                             | Uses Coordination Kit for role and handoff operations and Delivery Kit for explicitly delegated runner startup.                                                                                                |
+| Workspace Kit  | Reusable session planning, startup, and orchestration across registered apps.                                             | Uses Coordination Kit for role and handoff operations and Delivery Kit for explicitly delegated runner startup.                                                                                                |
 | games-workspace  | Our app and role configuration, cross-game policies, review and departure schedules, and operational state.               | Uses the coordinator launcher and both kits. Game owners implement, verify and integrate changes in their own repositories.                                                                                    |
 | Game Kit         | Shared game runtime, input, layout, Phaser adapters and build integrations.                                               | Games import the pieces they need. Their owners keep product design, content and configuration in the app repository.                                                                                          |
 
@@ -50,12 +50,12 @@ keeps a stable adapter path so each runner can adopt its checked pin independent
   commands. A one-app workspace can use this interface without defining any
   shared coordinator role.
 - Put cross-game policies and workspace-specific role contracts in `games-workspace`.
-  Use App Coordinator to launch and inspect registered sessions. Keep reusable
+  Use Workspace Kit to launch and inspect registered sessions. Keep reusable
   work, handoff and delivery primitives with the kits that own them.
 
 ## Coordinator naming and migration
 
-[**App Coordinator**](https://github.com/andornaut/app-coordinator) is the
+[**Workspace Kit**](https://github.com/andornaut/workspace-kit) is the
 reusable tool. **games-workspace** is this instance for our three games. Its
 coordinator uses the public role address for commands and a stable registry
 key for existing work, checkpoints and delivery routes.
@@ -66,7 +66,7 @@ label changes, publishing a role address and moving the live checkout.
 ## Current game workspace
 
 ```text
-                           App Coordinator
+                           games-workspace
           routing, scheduled reviews, shared policy, status audit
                                     |
          +----------------- coordination-kit -----------------+
@@ -97,6 +97,7 @@ label changes, publishing a role address and moving the live checkout.
 | game-kit          | [game-kit](https://github.com/andornaut/game-kit)                   | Shared TypeScript runtime, input, layout and Phaser adapters   |
 | delivery-kit      | [delivery-kit](https://github.com/andornaut/delivery-kit)           | Scheduled and ad hoc delivery, with optional review triggers   |
 | coordination-kit  | [coordination-kit](https://github.com/andornaut/coordination-kit)   | Role registry, coordination store, messaging, harness adapters |
+| workspace-kit     | [workspace-kit](https://github.com/andornaut/workspace-kit)         | Session planning, startup and orchestration across apps        |
 
 Games consume kits as dev dependencies pinned to GitHub release tarballs.
 
