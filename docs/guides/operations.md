@@ -153,6 +153,7 @@ inventory available for reconciliation, including work outside the route.
 ### Review evidence
 
 - Inspect exact message metadata with `msg status ID`. Each recipient collects its original bodies with `msg inbox --include-body` from its bound session. Follow the existing handling and retention rules.
+- For historical work recorded as done, accept a documented shipped outcome, published revision or owner readback with a delivery basis. Verify eligible records together using their existing evidence. Use exact source, release or deployment receipts for new work. Report closed evidence gaps only in a delivery audit.
 - The review records durable questions and each owner's latest answer reference without answer text. Keep these separate from local markers and exact native prompt visibility. Codex history and coarse state can leave the live prompt unknown. Verify the exact prompt with its owner or report the missing evidence and preserve its guard.
 - Native queue reads are separate from the durable inbox. Check worker lineage under the actual parent. The slot's verified observations, previously verified observations and persisted archive-read progress describe different coverage. Report partial lineage, unavailable worker queues and refused acknowledgments under their owning parent, with a reason and next boundary.
 - Read [the review reference](https://github.com/andornaut/coordination-kit/blob/v14.1.0/docs/reference/review.md) for recorded fields and observation limits.
