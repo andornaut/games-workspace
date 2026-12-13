@@ -11,7 +11,7 @@
   },
   "devDependencies": {
     "@andornaut/app-coordinator": "https://github.com/andornaut/app-coordinator/releases/download/v0.2.0/app-coordinator-0.2.0.tgz",
-    "@andornaut/coordination-kit": "https://github.com/andornaut/coordination-kit/releases/download/v13.3.1/coordination-kit-13.3.1.tgz",
+    "@andornaut/coordination-kit": "https://github.com/andornaut/coordination-kit/releases/download/v13.3.2/coordination-kit-13.3.2.tgz",
     "@andornaut/delivery-kit": "https://github.com/andornaut/delivery-kit/releases/download/v11.6.2/delivery-kit-11.6.2.tgz",
     "husky": "^9.1.7",
     "lint-staged": "^17.6.0",
