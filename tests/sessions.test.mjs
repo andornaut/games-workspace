@@ -164,7 +164,7 @@ test("alphabetical insertion swaps only known windows and leaves unknown windows
 
 test("--new is limited to resuming Claude slots", async (t) => {
   await assert.rejects(main({}, ["plan", "--new"]), /only with resume/);
-  const { root } = startupFixture(t);
+  const { root } = startupFixture(t, { linkDependencies: false });
   await assert.rejects(
     main(
       {
@@ -185,9 +185,18 @@ test("--new is limited to resuming Claude slots", async (t) => {
       harness: "claude",
     }),
   );
-  const cli = join(root, "node_modules/@andornaut/coordination-kit/dist");
-  mkdirSync(cli, { recursive: true });
-  writeFileSync(join(cli, "cli.js"), "");
+  const kit = join(root, "node_modules/@andornaut/coordination-kit");
+  mkdirSync(join(kit, "dist"), { recursive: true });
+  writeFileSync(
+    join(kit, "package.json"),
+    readFileSync(
+      new URL(
+        "../node_modules/@andornaut/coordination-kit/package.json",
+        import.meta.url,
+      ),
+    ),
+  );
+  writeFileSync(join(kit, "dist", "cli.js"), "", { flag: "wx" });
   const launches = [];
   await main(
     {
@@ -322,7 +331,7 @@ test("missing shared slot joins canonical session and repeated live observation 
   assert.equal(calls.length, before);
 });
 
-function startupFixture(t) {
+function startupFixture(t, { linkDependencies = true } = {}) {
   const dir = mkdtempSync(join(tmpdir(), "session-startup-"));
   t.after(() => rmSync(dir, { recursive: true }));
   const root = join(dir, "repo");
@@ -364,11 +373,12 @@ function startupFixture(t) {
     join(root, "workspace-kit.json"),
     JSON.stringify({ sessions: settings }),
   );
-  symlinkSync(
-    fileURLToPath(new URL("../node_modules", import.meta.url)),
-    join(root, "node_modules"),
-    "dir",
-  );
+  if (linkDependencies)
+    symlinkSync(
+      fileURLToPath(new URL("../node_modules", import.meta.url)),
+      join(root, "node_modules"),
+      "dir",
+    );
   return { root, registry: value };
 }
 
