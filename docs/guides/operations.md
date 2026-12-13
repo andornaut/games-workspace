@@ -277,6 +277,11 @@ Start reads only the operator and agent socket variables from a runner's environ
 
 Run from the primary games-workspace checkout or pass its path with `--root`. Select each role explicitly.
 
+`workspace-kit.json` sets `sessions.claudeRemoteControlTitlePrefix` to
+`games-workspace`. A launcher that supports the setting passes an explicit
+title such as `games-workspace: ada-tech` on the next authorized Claude resume.
+The local session name still uses the role window name in `claude-games`.
+
 ```bash
 ./node_modules/.bin/workspace-kit plan --role games-workspace --role art-kit
 ./node_modules/.bin/workspace-kit brief --role games-workspace
