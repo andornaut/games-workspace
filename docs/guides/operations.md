@@ -256,11 +256,12 @@ Each role keeps its exact conversation IDs and one shared edit worktree. Native 
 
 The coordination-kit registry resolves each role through its optional harness override, otherwise the registry default. Handoffs select explicit games and any included kit roles or the games-workspace coordinator. Unselected roles retain their existing owners.
 
-### Start the workspace
+### Start and stop the workspace
 
 Use the Node version in `.nvmrc`. From the games-workspace checkout,
 `npm start` uses the pinned Workspace Kit launcher. Rerun it after a reboot,
-a crash or a partial start to preserve live roles and start missing ones.
+a crash or a partial start to resume the same conversations. It reads each
+role's effective harness from the registry, including per-role overrides.
 
 ```bash
 npm start
@@ -283,6 +284,12 @@ to manage runner startup here. Startup manages only apps explicitly set to
 
 Start preserves incumbent runners and their gates. Registry, harness selection,
 delivery control and role holds are managed by their respective commands.
+
+Run `npm stop` before rebooting or to put the workspace idle. It pauses automatic
+agent wakes, requests a drained stop from managed runners and asks registered
+frontends to exit gracefully. Messages keep queueing, and known pending prompts
+stay open. If a lane or frontend remains active, check it and retry.
+A successful full `npm start` resumes automatic wakes on the existing bindings.
 
 ### Inspect and resume
 
