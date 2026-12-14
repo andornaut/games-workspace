@@ -52,3 +52,4 @@ Shared product and development rules that apply to every game. The canonical tex
 | gc-0064 | Repeat focus moves for held keys                              | [gc-0064.md](../work/gc-0064.md) |
 | gc-0065 | Previous goes to the page's parent                            | [gc-0065.md](../work/gc-0065.md) |
 | gc-0079 | Standardize keyboard focus outlines                           | [gc-0079.md](../work/gc-0079.md) |
+| gc-0080 | Keep each game's routine tests under ten minutes              | [gc-0080.md](../work/gc-0080.md) |

@@ -98,11 +98,13 @@ Use only the one-minute load average for admission. Ordinary containers start be
 
 ## Testing
 
-Prune existing game and shared-kit test suites to reduce runtime while preserving coverage of realistic user scenarios and plausible critical edge cases. There is no fixed case-count reduction target. Prefer shared tables and helpers over repeated test bodies, but parameterization alone is not pruning.
+For each game, the complete routine test suite must finish in under 10 minutes of wall time in both the local delivery gate and hosted CI. Measure from the start of routine test setup through the final test result, including integration tests and retries. Record runner queue time, dependency installation, lint and production build time separately. Splitting the suite across commands or jobs leaves the same end-to-end limit.
+
+Reduce expensive integration coverage substantially. Keep a small set of checks for critical wiring and user flows, and prefer cheap, data-driven tests for distinct behavior and failure modes. Run broad proofs for the changes that need them. Keep indispensable checks in the routine gate. There is no fixed case-count reduction target.
 
 Record baseline and after case counts and runtime separately, using comparable suite scope and execution settings. Report the achieved runtime and case-count changes and explicitly document accepted coverage losses in low-risk, low-churn areas.
 
-Do not delete failing tests to get green, weaken timeouts, run mass mutation campaigns or add a new test matrix to reduce runtime. Test pruning does not authorize application changes or cross-game source imports. Use existing owners and assigned workers; focused worker checks and owner combined gates remain required. Preserve independent holds, publication controls and runtime state.
+Enforce the 10-minute limit at the existing test stage once the suite has headroom in both environments. A timeout fails the gate. Do not delete failing tests to get green, weaken timeouts, run mass mutation campaigns or add a new test matrix to reduce runtime. Test pruning does not authorize application changes or cross-game source imports. Use existing owners and assigned workers; focused worker checks and owner combined gates remain required. Preserve independent holds, publication controls and runtime state.
 
 ## Procedural systems
 
