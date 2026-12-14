@@ -102,6 +102,8 @@ For each game, the complete routine test suite must finish in under 10 minutes o
 
 Reduce expensive integration coverage substantially. Keep a small set of checks for critical wiring and user flows, and prefer cheap, data-driven tests for distinct behavior and failure modes. Run broad proofs for the changes that need them. Keep indispensable checks in the routine gate. There is no fixed case-count reduction target.
 
+Routine tests check shipped artwork, inventory and relevant integrity in place. When an asset input or its producer changes, regenerate and check only the affected outputs. Use a full deterministic art rebuild as a targeted one-off check when the change warrants it.
+
 Record baseline and after case counts and runtime separately, using comparable suite scope and execution settings. Report the achieved runtime and case-count changes and explicitly document accepted coverage losses in low-risk, low-churn areas.
 
 Enforce the 10-minute limit at the existing test stage once the suite has headroom in both environments. A timeout fails the gate. Do not delete failing tests to get green, weaken timeouts, run mass mutation campaigns or add a new test matrix to reduce runtime. Test pruning does not authorize application changes or cross-game source imports. Use existing owners and assigned workers; focused worker checks and owner combined gates remain required. Preserve independent holds, publication controls and runtime state.
