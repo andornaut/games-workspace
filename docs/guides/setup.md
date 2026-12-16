@@ -7,18 +7,15 @@ registry, authority and backups when recovering an existing workspace. Use
 ## Initialize a new coordinator
 
 Use the primary games-workspace checkout. Its committed [coordination-kit.json](../../coordination-kit.json)
-describes the existing workspace. For an independent workspace, supply your own config with
-game and kit paths relative to the coordinator checkout. You can start with just the
-coordinator by using the following config, then register games and kits as they are added.
-For an existing workspace, keep its stored keys when restoring the registry.
+describes the existing workspace. For a fresh workspace, use app and kit paths relative
+to the coordinator checkout. Start with the coordinator, then register apps and kits
+as they are added. Coordination Kit puts app state in `.coordination-kit/apps/`.
 
 ```json
 {
   "schema": 1,
   "timezone": "America/Toronto",
   "wakeMinutes": [],
-  "appStateRoot": "var",
-  "appStateDir": "games",
   "apps": {},
   "kits": {},
   "sharedRoles": ["games-workspace"]
@@ -62,9 +59,8 @@ conversations. Verify the returned project and conversation IDs, working directo
 parentage. Reconcile ambiguous creation before retrying. The session helper resumes existing
 IDs. Verify the managed Codex control socket or effective Claude Remote Control separately.
 
-Use the Coordination Kit registry SDK with a draft following the installed
-[registry schema](https://github.com/andornaut/coordination-kit/blob/v16.0.1/docs/reference/registry.md).
-See the [minimal registry seed](https://github.com/andornaut/coordination-kit/blob/v16.0.1/docs/reference/configuration.md#registry-seed-example).
+Use the Coordination Kit registry SDK with a draft following the
+[registry creation guide](https://github.com/andornaut/coordination-kit/blob/v17.0.2/docs/reference/registry.md#create-and-extend-a-registry).
 Use the verified coordinator project ID for `host.nativeProjectId` and set `host.root` to
 `"."`. Give each role its verified native conversation binding and worktree path relative
 to the games-workspace checkout. Use `held` ownership and phase for roles awaiting activation, a
@@ -89,7 +85,7 @@ JS
 
 Configure scheduled reviews once you have a registered host game and an approved review
 minute in `coordination-kit.json`. Use ignored `.coordination-kit/route.json` and the
-[schema-2 route contract](https://github.com/andornaut/coordination-kit/blob/v16.0.1/docs/reference/review.md#review-route).
+[schema-2 route contract](https://github.com/andornaut/coordination-kit/blob/v17.0.2/docs/reference/review.md#review-route).
 The host game's committed `reports.recipient` selects the registered coordinator. This example
 uses the game added in the next section.
 
@@ -97,8 +93,8 @@ uses the game added in the next section.
 {
   "schema": 2,
   "state": "held",
-  "host": "example-game",
-  "targets": ["example-game/art", "example-game/gameplay", "example-game/tech"]
+  "host": "example-app",
+  "targets": ["example-app/art", "example-app/gameplay", "example-app/tech"]
 }
 ```
 
@@ -158,7 +154,7 @@ location, pins, roles and approvals.
    worktree.
 3. Add the game ID, display name, relative path and three qualified role keys to the coordinator's
    tracked `coordination-kit.json`. Art, Gameplay and Tech already have shared role contracts. Add
-   the exact IDs and paths such as `../example-game/.worktrees/art` to `.coordination-kit/registry.json` as
+   the exact IDs and paths such as `../example-app/.worktrees/art` to `.coordination-kit/registry.json` as
    held, and add the game's initial Tech bus owner. Append the new role keys to the existing
    review route's targets while preserving its host, state and existing targets. If the
    workspace has no route, follow [coordinator setup](#initialize-a-new-coordinator) once a
@@ -172,14 +168,14 @@ location, pins, roles and approvals.
    replies and effective harness capability. Initialize desired delivery control as paused
    from the active registered Tech session before requesting runner startup.
 
-For example, add this object as `apps.example-game` in the coordinator's `coordination-kit.json`.
+For example, add this object as `apps.example-app` in the coordinator's `coordination-kit.json`.
 The sibling checkout uses the same game ID in registration and Delivery Kit commands.
 
 ```json
 {
   "name": "Example Game",
-  "path": "../example-game",
-  "roles": ["example-game/art", "example-game/gameplay", "example-game/tech"]
+  "path": "../example-app",
+  "roles": ["example-app/art", "example-app/gameplay", "example-app/tech"]
 }
 ```
 
@@ -188,13 +184,13 @@ Delivery Kit uses this binding for attribution and accepts routine commands
 from the trusted local workspace.
 
 ```bash
-GAME_ID=example-game
+APP_ID=example-app
 node "$DK" --root "$COORDINATOR_ROOT" check-config
-./node_modules/.bin/workspace-kit plan --role "$GAME_ID/art" \
-  --role "$GAME_ID/gameplay" --role "$GAME_ID/tech"
-./node_modules/.bin/workspace-kit brief --role "$GAME_ID/art" \
-  --role "$GAME_ID/gameplay" --role "$GAME_ID/tech" --held
-node "$DK" --root "$COORDINATOR_ROOT" status --app "$GAME_ID"
+./node_modules/.bin/workspace-kit plan --role "$APP_ID/art" \
+  --role "$APP_ID/gameplay" --role "$APP_ID/tech"
+./node_modules/.bin/workspace-kit brief --role "$APP_ID/art" \
+  --role "$APP_ID/gameplay" --role "$APP_ID/tech" --held
+node "$DK" --root "$COORDINATOR_ROOT" status --app "$APP_ID"
 ```
 
 After the approved Tech activation and before runner startup, have the

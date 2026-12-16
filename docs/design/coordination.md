@@ -43,3 +43,4 @@ The [role catalog](../../roles.json), startup orientation, shared tooling adopti
 | gc-0082 | Simplify workspace code and getting-started guides                      | [gc-0082.md](../work/gc-0082.md) |
 | gc-0083 | Retire spent handoff proofs and transaction scratch                    | [gc-0083.md](../work/gc-0083.md) |
 | gc-0084 | Update source Docker Engine and ShellCheck pins                         | [gc-0084.md](../work/gc-0084.md) |
+| gc-0085 | Migrate workspace metadata to canonical app and role names             | [gc-0085.md](../work/gc-0085.md) |
