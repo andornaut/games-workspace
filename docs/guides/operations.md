@@ -198,9 +198,12 @@ Keep `var/handoffs/` at or below 1 GB across all owners. Use it for compact rece
 references to exact revisions, outcomes and durable decisions. Keep design decisions in
 their owning records. Use a [verified reference](../design/game-policies.md#resource-cleanup)
 when the consumer can use one. Run `npm run handoffs:check` from the coordinator checkout at existing
-reviews. The check reports allocated bytes by owner and returns a failure when storage exceeds
-the ceiling or cannot be measured. Resolve overages through owner cleanup. This is a storage
-check and adds no delivery gate.
+reviews. The check reports handoff usage by owner, the largest work evidence folders,
+and separate transaction usage and cleanup candidates. It returns a failure when handoffs
+exceed 1 GB or the directories cannot be measured. It flags cleanup when measured
+handoffs and transactions together reach 8 GB. Apply the same threshold to total
+coordination storage, including locations outside this check. Resolve growth through
+owner cleanup. This check adds no delivery gate.
 
 Apply [resource cleanup](../design/game-policies.md#resource-cleanup) at shipment and transaction
 closure, even below the storage threshold. Keep full queue, status and history exports in transaction
@@ -249,6 +252,11 @@ At handoff closure, record consumption and any continuing dependency on the work
 Remove one-off dependency installs and package caches when the check and its current
 consumers finish. The source pin, lockfile and compact check outcome carry forward to
 shipment. An existing shared gate cache follows its own operational lifecycle.
+Worker checks own their scratch and remove it after the result is routed and the last
+consumer finishes. A work item can continue through integration and delivery after
+its check scratch is removed. Keep the work ID, source revision and check or deploy
+result in the existing record. A receipt that still points to disposable output
+should point to that record once the consumer is finished.
 Once the work is shipped or otherwise closed and the last consumer is done, remove the exact
 attempt directory and any released legacy payloads in place. Close the link with a compact outcome
 in the existing work, message or operation record. Every build input belongs in

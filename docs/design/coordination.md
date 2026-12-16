@@ -41,3 +41,4 @@ The [role catalog](../../roles.json), startup orientation, shared tooling adopti
 | gc-0078 | Review ownership of workspace, kit and game files                      | [gc-0078.md](../work/gc-0078.md) |
 | gc-0081 | Simplify coordination and delivery                                     | [gc-0081.md](../work/gc-0081.md) |
 | gc-0082 | Simplify workspace code and getting-started guides                      | [gc-0082.md](../work/gc-0082.md) |
+| gc-0083 | Retire spent handoff proofs and transaction scratch                    | [gc-0083.md](../work/gc-0083.md) |
