@@ -40,7 +40,7 @@ node "$DK" --root "$COORDINATOR_ROOT" request --app ID --id REQUEST_ID
 
 The request captures current `main`. The runner refuses it if `main` changes before departure.
 
-`var/games/<g>/bus/delivery-control.json` persists desired state separately from the runner's observed state. Tech readiness and blockers remain separate from desired control. Status reports desired and observed control, runner identity, drain state and blockers.
+`var/apps/<app>/bus/delivery-control.json` persists desired state separately from the runner's observed state. Tech readiness and blockers remain separate from desired control. Status reports desired and observed control, runner identity, drain state and blockers.
 
 Pausing blocks new scheduled and requested departures. Already admitted gates, CI watches and deployments finish, and scheduled reviews continue. Missing or invalid control fails closed until explicitly initialized or repaired.
 
@@ -160,7 +160,8 @@ routine results. Treat delivery failures, unexpected skips, unresolved work
 and decisions as action items. On versions that also send routine completion
 notices, acknowledge each exact original against the existing receipt.
 Inspect a stored brief with `review show --app ID --slot ISO_TIMESTAMP` using
-the review host's app ID.
+the review host's app ID. Coordination Kit stores scheduled review records in
+`.coordination-kit/reviews/`.
 
 Lead with user decisions, fresh failures, overdue handoffs and the next action
 for each owner. Group repeated visibility limits by cause. Keep the full
@@ -448,7 +449,7 @@ unresolved hold can keep the checkout at its original location.
 | Path                                | Committed | Contents                                                                                                  |
 | ----------------------------------- | --------- | --------------------------------------------------------------------------------------------------------- |
 | `README.md`                         | yes       | Project overview and documentation links                                                                  |
-| `workspace-kit.json`              | yes       | Session namespace, window names, role aliases and per-app runner startup responsibility                   |
+| `workspace-kit.json`              | yes       | Session namespace, window names and per-app runner startup responsibility                   |
 | `coordination-kit.json`             | yes       | Workspace configuration for games, kits, shared role names and the review schedule                        |
 | `roles.json`                        | yes       | Role catalog and startup brief inputs                                                                    |
 | `docs/`                             | yes       | Workspace runbooks, shared policy, design and work history                                                |
@@ -460,7 +461,7 @@ unresolved hold can keep the checkout at its original location.
 | `node_modules/`                     | no        | The installed delivery-kit and coordination-kit                                                           |
 | `.worktrees/`                       | no        | Worktrees for changes to this repository                                                                  |
 | `.coordination-kit/`                | no        | Native bindings, review route, live checkpoints, channel config and coordination journal.                 |
-| `var/`                              | no        | Historical evidence and each game's runner state (`games/<game>/bus/`).                                   |
+| `var/`                              | no        | Historical evidence and each game's runner state (`apps/<app>/bus/`).                                   |
 | `.claude/`                          | no        | Harness-local files and the `skills` link to `skills/`                                                    |
 | `.agents/`                          | no        | Harness-local files and the `skills` link to `skills/`                                                    |
 

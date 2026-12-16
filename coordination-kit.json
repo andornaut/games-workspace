@@ -20,7 +20,7 @@
     }
   },
   "sharedRoles": [
-    "game-coordinator",
+    "games-workspace",
     "art-kit",
     "delivery-kit",
     "game-kit",
@@ -56,6 +56,5 @@
         "ada-the-navigator/tech"
       ]
     }
-  },
-  "appStateDir": "games"
+  }
 }

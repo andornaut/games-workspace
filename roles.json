@@ -324,7 +324,6 @@
     "chibis-way-home/tech": "tech",
     "ada-the-navigator/art": "art",
     "ada-the-navigator/gameplay": "gameplay",
-    "ada-the-navigator/tech": "tech",
-    "game-coordinator": "games-workspace"
+    "ada-the-navigator/tech": "tech"
   }
 }

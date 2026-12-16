@@ -164,9 +164,10 @@ workspace/
       coordination/                authoritative journal and role records
       work-protocol.json           optional pointer to external state
       handoffs/archies-dog-walks/tech/current.md  Tech checkpoint
+      reviews/                     scheduled review records
       session-frontends/           generated Claude channel configuration
     var/                             ignored delivery and historical evidence
-      games/archies-dog-walks/bus/  runner state and delivery control
+      apps/archies-dog-walks/bus/   runner state and delivery control
       handoffs/                    retained evidence and checkpoint history
       transactions/                disposable handoff attempts by repository and work ID
   archies-dog-walks/
@@ -185,11 +186,12 @@ workspace/
 | Each repository, ignored `.worktrees/`                                                            | Role and task checkouts. Commits belong to the owning repository.                                                |
 | Coordinator `.coordination-kit/registry.json` and `.coordination-kit/route.json`                  | Native role bindings, ownership and scheduled review routing.                                                    |
 | Coordinator `.coordination-kit/coordination/` and `.coordination-kit/coordination-authority.json` | The canonical journal, committed role records and verified authority selection.                                  |
-| Coordinator `var/games/<game>/bus/`                                                               | Delivery control, resident state, logs and ingest cursors.                                                       |
+| Coordinator `var/apps/<app>/bus/`                                                               | Delivery control, resident state, logs and ingest cursors.                                                       |
 | Coordinator `.coordination-kit/handoffs/` and `.coordination-kit/session-frontends/`              | Live checkpoints and generated per-conversation Claude channel configuration.                                    |
 | Coordinator `var/handoffs/`                                                                       | Review receipts, retained evidence and checkpoint history.                                                       |
 | Coordinator `var/transactions/<repository>/<work-id>/<attempt>/`                                  | Generated handoff data removed after closure and the last consumer.                                              |
 | Configured external state root, or `.coordination-kit/` when unset                                | Wake and channel state and artifacts.                                                                            |
+| Coordinator `.coordination-kit/reviews/`                                                         | Scheduled review records.                                                                                       |
 | Coordinator `var/reviews/` and `var/scratch/`                                                     | Retained review evidence and temporary output as needed.                                                         |
 | Outside the coordinator checkout                                                                  | Independent backups and restore evidence.                                                                        |
 | GitHub releases                                                                                   | Exact kit archives pinned in consumer lockfiles and verified by checksum.                                        |
