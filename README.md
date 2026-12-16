@@ -46,7 +46,7 @@ npm start
 `npm start` resumes the registered harness sessions and starts missing delegated
 runners. Use `npm stop` to stop the workspace and pause automatic wakes until a
 successful restart. To set up a different workspace, follow
-[Workspace Kit's getting-started instructions](https://github.com/andornaut/workspace-kit#install-in-a-workspace).
+[Workspace Kit's getting-started guide](https://github.com/andornaut/workspace-kit/blob/main/docs/guides/getting-started.md).
 
 Use `games-workspace` as the coordinator's public role and slash-qualified
 addresses such as `ada-the-navigator/tech` for game roles. The
