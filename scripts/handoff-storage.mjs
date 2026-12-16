@@ -1,11 +1,12 @@
 import { execFileSync } from "node:child_process";
-import { lstatSync } from "node:fs";
-import { relative } from "node:path";
-import { fileURLToPath } from "node:url";
+import { lstatSync, readFileSync, realpathSync } from "node:fs";
+import { isAbsolute, relative } from "node:path";
+import { fileURLToPath, pathToFileURL } from "node:url";
 
 const limitBytes = 1_000_000_000;
 const cleanupThresholdBytes = 8_000_000_000;
 const varDirectory = new URL("../var/", import.meta.url);
+const coordinationDirectory = new URL("../.coordination-kit/", import.meta.url);
 
 function storageRows(directory, depth) {
   const root = fileURLToPath(directory);
@@ -49,6 +50,27 @@ function largest(rows, pattern, limit = rows.length) {
     .slice(0, limit);
 }
 
+function externalStateDirectory() {
+  let settings;
+  try {
+    settings = JSON.parse(readFileSync(new URL("work-protocol.json", coordinationDirectory), "utf8"));
+  } catch (error) {
+    if (error.code === "ENOENT") return null;
+    throw error;
+  }
+  if (typeof settings?.stateRoot !== "string" || !isAbsolute(settings.stateRoot)) {
+    throw new Error("Coordination Kit stateRoot must be an absolute directory");
+  }
+  return pathToFileURL(realpathSync(settings.stateRoot));
+}
+
+function summarize(rows) {
+  return {
+    allocatedBytes: rows.find(({ directory }) => directory === "").allocatedBytes,
+    largestDirectories: largest(rows, /^[^/]+$/, 10),
+  };
+}
+
 const rows = storageRows(new URL("handoffs", varDirectory), 5);
 const { allocatedBytes } = rows.find(({ directory }) => directory === "");
 const owners = largest(rows, /^(?:games-workspace|game-coordinator|(?:games|kits)\/[^/]+)$/);
@@ -61,15 +83,23 @@ const transactions = {
   largestDirectories: largest(transactionRows, /^[^/]+\/[^/]+$/, 10),
 };
 
-const workspaceRows = storageRows(varDirectory, 1);
-const workspaceStorage = {
-  allocatedBytes: workspaceRows.find(({ directory }) => directory === "").allocatedBytes,
-  largestDirectories: largest(workspaceRows, /^[^/]+$/, 10),
-};
+const workspaceStorage = summarize(storageRows(varDirectory, 1));
+const coordinationStorage = summarize(storageRows(coordinationDirectory, 1));
+const externalDirectory = externalStateDirectory();
+const externalRows = externalDirectory ? storageRows(externalDirectory, 2) : [];
+const externalStorage = externalDirectory
+  ? {
+      ...summarize(externalRows),
+      evidenceOwners: largest(externalRows, /^evidence\/[^/]+$/, 10),
+    }
+  : null;
+const totalMeasuredBytes =
+  workspaceStorage.allocatedBytes +
+  coordinationStorage.allocatedBytes +
+  (externalStorage?.allocatedBytes ?? 0);
 
 const overBytes = Math.max(0, allocatedBytes - limitBytes);
-const cleanupRequired =
-  overBytes > 0 || workspaceStorage.allocatedBytes >= cleanupThresholdBytes;
+const cleanupRequired = overBytes > 0 || totalMeasuredBytes >= cleanupThresholdBytes;
 console.log(
   JSON.stringify(
     {
@@ -81,6 +111,9 @@ console.log(
       evidence,
       transactions,
       workspaceStorage,
+      coordinationStorage,
+      externalStorage,
+      totalMeasuredBytes,
     },
     null,
     2,

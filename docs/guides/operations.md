@@ -198,11 +198,11 @@ Keep `var/handoffs/` at or below 1 GB across all owners. Use it for compact rece
 references to exact revisions, outcomes and durable decisions. Keep design decisions in
 their owning records. Use a [verified reference](../design/game-policies.md#resource-cleanup)
 when the consumer can use one. Run `npm run handoffs:check` from the coordinator checkout at existing
-reviews. The check reports handoff usage by owner, the largest work evidence folders,
-the largest transaction attempts, and total local `var/` usage. It returns a failure
-when handoffs exceed 1 GB or the directories cannot be measured. It flags cleanup when
-`var/` reaches 8 GB. Include the configured external state root and other locations in
-total coordination storage and count each location once. Route the largest spent
+reviews. It reports handoff usage by owner, the largest work evidence and transaction
+folders, and evidence by owner in the configured external state root. It counts
+`var/`, `.coordination-kit/` and that external root toward the 8 GB cleanup threshold.
+Include any additional storage locations once. The check returns a failure when
+handoffs exceed 1 GB or the directories cannot be measured. Route the largest spent
 directories to their owners during the same review, even when storage is below the
 threshold. This check adds no delivery gate.
 
