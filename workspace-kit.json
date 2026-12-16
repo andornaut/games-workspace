@@ -16,7 +16,8 @@
       "coordination-kit": "coordination-kit",
       "delivery-kit": "delivery-kit",
       "game-kit": "game-kit",
-      "games-workspace": "games-workspace"
+      "games-workspace": "games-workspace",
+      "workspace-kit": "workspace-kit"
     },
     "claudeChannel": "delivery-kit-monitor"
   },

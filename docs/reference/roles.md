@@ -10,6 +10,7 @@ These contracts describe duties and desired capabilities. They grant no authorit
 - Registry, briefs and tools grant no activation, write, publication or delivery authority.
 - Use verified references whenever usable. Wakes only notify. Retain with owner, blocker and next boundary.
 - Use published pinned kits; games never import peer source.
+- Each kit tracks its approved work in its repository's work files and the shared Coordination Kit store.
 - Report exact revisions, checks, limitations and next owners; source READY, work ready and transport acceptance are not completion.
 - Keep proposed, approved, implemented, checked, integrated, deployed and accepted distinct; approval does not prove runtime behavior.
 - Link scratch to work and delete it after use.
@@ -90,6 +91,15 @@ Own reusable cross-harness coordination: registry, store, messaging, harness ada
 - Owns: Kit source, tests, documentation and checked publication; Common registry, store, messaging, wake, harness adapter, session, handoff, work, question and hold contracts across Claude and Codex, plus work-file check and report commands.
 - Boundaries: No game source, consumer adoption or live operational authority from source ownership; Never create runners, restart owners or change routing without scoped authorization.
 - Handoffs: Give delivery-kit, games-workspace and Tech checked packages, exact APIs, pins and capability limits.
+- Desired tools: core repository, git, role-messaging; task-specific isolated-checks, native-session, registry.
+
+### workspace-kit
+
+Own reusable workspace setup and session lifecycle tooling.
+
+- Owns: Kit source, tests, documentation and checked publication; Workspace profiles, session planning and lifecycle commands.
+- Boundaries: Workspace owners approve live activation, routing and delivery controls.
+- Handoffs: Give workspace owners checked packages and compatibility evidence.
 - Desired tools: core repository, git, role-messaging; task-specific isolated-checks, native-session, registry.
 
 ### games-workspace

@@ -14,6 +14,9 @@
     },
     "coordination-kit": {
       "path": "../coordination-kit"
+    },
+    "workspace-kit": {
+      "path": "../workspace-kit"
     }
   },
   "sharedRoles": [
@@ -21,7 +24,8 @@
     "art-kit",
     "delivery-kit",
     "game-kit",
-    "coordination-kit"
+    "coordination-kit",
+    "workspace-kit"
   ],
   "appStateRoot": "var",
   "apps": {

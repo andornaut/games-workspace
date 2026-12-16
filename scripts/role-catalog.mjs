@@ -10,6 +10,7 @@ const types = [
   "game-kit",
   "delivery-kit",
   "coordination-kit",
+  "workspace-kit",
   "games-workspace",
 ];
 const roleDocsPath = "docs/reference/roles.md";
