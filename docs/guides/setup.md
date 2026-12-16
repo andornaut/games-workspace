@@ -149,6 +149,9 @@ location, pins, roles and approvals.
    Use the registered coordinator’s stored role key in `reports.recipient` and
    `reports.workerParents`. Use existing shared checks and actual required CI names. Pick an approved unused departure minute, keep
    `deploy.mode: "none"` until separately approved and leave other schedules intact.
+   When enabling hosted delivery, use the ordered `gate.steps` array for type
+   checking and a small boot smoke suite. Keep any check that hosted CI does not
+   cover. See [delivery](operations.md#delivery) for the pre-push boundary.
 2. Create distinct role branches and ignored `.worktrees/art`, `.worktrees/gameplay` and
    `.worktrees/tech`. Verify the native project and each persistent root conversation before
    registering. The native conversations use the game root. Work happens in each role's
