@@ -60,7 +60,7 @@ parentage. Reconcile ambiguous creation before retrying. The session helper resu
 IDs. Verify the managed Codex control socket or effective Claude Remote Control separately.
 
 Use the Coordination Kit registry SDK with a draft following the
-[registry creation guide](https://github.com/andornaut/coordination-kit/blob/v17.0.2/docs/reference/registry.md#create-and-extend-a-registry).
+[registry creation guide](https://github.com/andornaut/coordination-kit/blob/v18.0.0/docs/reference/registry.md#create-and-extend-a-registry).
 Use the verified coordinator project ID for `host.nativeProjectId` and set `host.root` to
 `"."`. Give each role its verified native conversation binding and worktree path relative
 to the games-workspace checkout. Use `held` ownership and phase for roles awaiting activation, a
@@ -84,16 +84,18 @@ JS
 ```
 
 Configure scheduled reviews once you have a registered host game and an approved review
-minute in `coordination-kit.json`. Use ignored `.coordination-kit/route.json` and the
-[schema-2 route contract](https://github.com/andornaut/coordination-kit/blob/v17.0.2/docs/reference/review.md#review-route).
-The host game's committed `reports.recipient` selects the registered coordinator. This example
-uses the game added in the next section.
+minute in `coordination-kit.json`. Set the host app and registered recipient in ignored
+`.coordination-kit/route.json` using the
+[review route contract](https://github.com/andornaut/coordination-kit/blob/v18.0.0/docs/reference/review.md#review-route).
+Use the same recipient in the host app's `reports.recipient`. This example uses the game added
+in the next section.
 
 ```json
 {
-  "schema": 2,
+  "schema": 3,
   "state": "held",
   "host": "example-app",
+  "recipient": "games-workspace",
   "targets": ["example-app/art", "example-app/gameplay", "example-app/tech"]
 }
 ```
@@ -127,9 +129,8 @@ receipt in the primary checkout. An optional `.coordination-kit/work-protocol.js
 location for wake and channel files and artifacts. Preserve the existing journal, receipt,
 state-root pointer, and independent backups when recovering a workspace.
 
-See the [store layout](https://github.com/andornaut/coordination-kit/blob/v11.0.0/docs/reference/store.md#location-and-settings)
-and the [upgrade guide](https://github.com/andornaut/coordination-kit/blob/v11.0.0/docs/guides/upgrading.md#coordination-kit-80)
-for a workspace that reports `file-authority-legacy-state`.
+See the [store layout](https://github.com/andornaut/coordination-kit/blob/v18.0.0/docs/reference/store.md#location-and-settings)
+for the state directory and external storage settings.
 
 ## Add a game
 
@@ -140,7 +141,7 @@ location, pins, roles and approvals.
 
 1. Create or prepare the game repository on `main`. Commit its source, checks and kit pins,
    a lockfile and schema-1 `delivery-kit.json`. See the
-   [Delivery Kit configuration reference](https://github.com/andornaut/delivery-kit/blob/v12.2.0/docs/reference/configuration.md)
+   [Delivery Kit configuration reference](https://github.com/andornaut/delivery-kit/blob/v13.0.0/docs/reference/configuration.md)
    for the shape. Set the display name in the coordinator's app entry.
    Use the registered coordinator’s stored role key in `reports.recipient` and
    `reports.workerParents`. Use existing shared checks and actual required CI names. Pick an approved unused departure minute, keep

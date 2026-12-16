@@ -99,9 +99,9 @@ Use `@andornaut/coordination-kit/build/registry` for registry SDK imports and
 helpers. Coordination Kit and Delivery Kit provide `dist/cli.js`. Use the
 installed `workspace-kit` executable for session operations.
 
-Every message is committed to the selected coordination store before any native wake. This workspace uses the file authority under `.coordination-kit/coordination/`. `msg send` is the only payload path for role-to-role coordination. Native session messages and channel notifications direct recipients to `coordination-kit msg inbox`. Earlier releases used the short alias in notifications.
+Every message is committed to the selected coordination store before any native wake. This workspace uses the file authority under `.coordination-kit/coordination/`. `msg send` is the payload path for role-to-role coordination. Native session messages and channel notifications direct recipients to `coordination-kit msg inbox`.
 
-Routine durable messages require no separate sender-identity decision. Confirm the scope and authority for the requested action and preserve any already open prompt. Coordination Kit 12.5 supports role-addressed message operations. With an older installed CLI, retain originals that its reconciliation guard refuses. The registry fence still governs native session operations and exact recipient wakes. `harness select` rotates the binding. Verified Codex children can perform [documented linked work operations](https://github.com/andornaut/coordination-kit/blob/v12.4.0/docs/reference/store.md#codex-workers) from their own conversations. `--worker NAME` is an unverified label.
+Routine durable messages require no separate sender-identity decision. Confirm the scope and authority for the requested action and preserve open prompts. Use registered role keys for message operations. The registry governs native session operations and exact recipient wakes. `harness select` rotates the binding. Verified Codex children can perform [linked work operations](https://github.com/andornaut/coordination-kit/blob/v18.0.0/docs/reference/store.md#codex-workers) from their own conversations. `--worker NAME` is an unverified label.
 
 Use the shared CLI and root prefix shown below with these arguments.
 
@@ -117,7 +117,7 @@ Use the shared CLI and root prefix shown below with these arguments.
 | History   | `msg history [--role ROLE] [--since ISO_TIMESTAMP] [--limit N] [--include-body]`                           | Read message events in order. Original bodies use the same visibility rules as exact lookup.                                                                     |
 | Diagnose  | `harness doctor --role ROLE`                                                                               | Inspect the selected role's harness capabilities, including the Claude channel command and loaded version.                                                       |
 
-The recipient collects an original through `msg inbox` or with its own authenticated exact close or retention. Exact collection leaves other unread originals and their wakes intact. A wake leaves message state unchanged. Use [the transfer contract](https://github.com/andornaut/coordination-kit/blob/v11.0.0/docs/reference/store.md#transferring-an-unresolved-message) for required target links and cross-role acceptance.
+The recipient collects an original through `msg inbox` or with its own authenticated exact close or retention. Exact collection leaves other unread originals and their wakes intact. A wake leaves message state unchanged. Use [the transfer contract](https://github.com/andornaut/coordination-kit/blob/v18.0.0/docs/reference/store.md#transferring-an-unresolved-message) for required target links and cross-role acceptance.
 
 Pull your inbox once after startup or activation, on a Coordination Kit notice,
 on an explicit operator request, or during the scheduled review. If a supported
@@ -173,7 +173,7 @@ inventory available for reconciliation, including work outside the route.
 - Review gaps in closed work in batches. Start with existing work evidence, then check published source and delivery receipts for the work ID. Use an ordinary Outcome note for useful historical context. For new work, record the integrated revision and use the existing CI, release, or runner receipt for that revision. Report closed evidence gaps in delivery audits.
 - The review records durable questions and each owner's latest answer reference without answer text. Keep these separate from local markers and exact native prompt visibility. Codex history and coarse state can leave the live prompt unknown. Verify the exact prompt with its owner or report the missing evidence and preserve its guard.
 - Native queue reads are separate from the durable inbox. Check worker lineage under the actual parent. The slot's verified observations, previously verified observations and persisted archive-read progress describe different coverage. Report partial lineage, unavailable worker queues and refused acknowledgments under their owning parent, with a reason and next boundary.
-- Read [the review reference](https://github.com/andornaut/coordination-kit/blob/v14.1.0/docs/reference/review.md) for recorded fields and observation limits.
+- Read [the review reference](https://github.com/andornaut/coordination-kit/blob/v18.0.0/docs/reference/review.md) for recorded fields and observation limits.
 
 ### Review pass
 
@@ -446,24 +446,24 @@ unresolved hold can keep the checkout at its original location.
 
 ## This repository
 
-| Path                                | Committed | Contents                                                                                                  |
-| ----------------------------------- | --------- | --------------------------------------------------------------------------------------------------------- |
-| `README.md`                         | yes       | Project overview and documentation links                                                                  |
-| `workspace-kit.json`              | yes       | Session namespace, window names and per-app runner startup responsibility                   |
-| `coordination-kit.json`             | yes       | Workspace configuration for games, kits, shared role names and the review schedule                        |
-| `roles.json`                        | yes       | Role catalog and startup brief inputs                                                                    |
-| `docs/`                             | yes       | Workspace runbooks, shared policy, design and work history                                                |
-| `scripts/`                          | yes       | Handoff storage check                                                                                    |
-| `skills/`                           | yes       | Coordinator-local skills for game creation, handoff, session recovery and status                          |
-| `tests/container/`                  | yes       | Isolated source check wrappers                                                                           |
-| `Makefile`                          | yes       | `make check` and `make lint` entry points                                                                 |
-| `package.json`, `package-lock.json` | yes       | The pinned delivery-kit and coordination-kit releases                                                     |
-| `node_modules/`                     | no        | The installed delivery-kit and coordination-kit                                                           |
-| `.worktrees/`                       | no        | Worktrees for changes to this repository                                                                  |
-| `.coordination-kit/`                | no        | Native bindings, review route, live checkpoints, channel config and coordination journal.                 |
-| `var/`                              | no        | Historical evidence and each game's runner state (`apps/<app>/bus/`).                                   |
-| `.claude/`                          | no        | Harness-local files and the `skills` link to `skills/`                                                    |
-| `.agents/`                          | no        | Harness-local files and the `skills` link to `skills/`                                                    |
+| Path                                | Committed | Contents                                                                                  |
+| ----------------------------------- | --------- | ----------------------------------------------------------------------------------------- |
+| `README.md`                         | yes       | Project overview and documentation links                                                  |
+| `workspace-kit.json`                | yes       | Session namespace, window names and per-app runner startup responsibility                 |
+| `coordination-kit.json`             | yes       | Workspace configuration for games, kits, shared role names and the review schedule        |
+| `roles.json`                        | yes       | Role catalog and startup brief inputs                                                     |
+| `docs/`                             | yes       | Workspace runbooks, shared policy, design and work history                                |
+| `scripts/`                          | yes       | Handoff storage check                                                                     |
+| `skills/`                           | yes       | Coordinator-local skills for game creation, handoff, session recovery and status          |
+| `tests/container/`                  | yes       | Isolated source check wrappers                                                            |
+| `Makefile`                          | yes       | `make check` and `make lint` entry points                                                 |
+| `package.json`, `package-lock.json` | yes       | The pinned delivery-kit and coordination-kit releases                                     |
+| `node_modules/`                     | no        | The installed delivery-kit and coordination-kit                                           |
+| `.worktrees/`                       | no        | Worktrees for changes to this repository                                                  |
+| `.coordination-kit/`                | no        | Native bindings, review route, live checkpoints, channel config and coordination journal. |
+| `var/`                              | no        | Historical evidence and each game's runner state (`apps/<app>/bus/`).                     |
+| `.claude/`                          | no        | Harness-local files and the `skills` link to `skills/`                                    |
+| `.agents/`                          | no        | Harness-local files and the `skills` link to `skills/`                                    |
 
 See [where state lives](../design/architecture.md#where-state-lives) for runtime state and backup locations.
 
