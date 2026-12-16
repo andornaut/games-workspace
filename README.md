@@ -26,16 +26,34 @@ to automate delivery. The delivery guide also covers using both in the same
 checkout. Add Workspace Kit when you want managed agent sessions. Game Kit and
 Art Kit are optional game development libraries.
 
-## Start the workspace
+<a id="start-the-workspace"></a>
 
-From the configured checkout, use `npm start` to resume the selected harness
-and start any missing delegated runners. Use `npm stop` to stop the workspace
-and pause automatic wakes until a successful restart. Use the
-[setup runbook](docs/guides/setup.md) to restore this instance or add a game.
+## Get started
+
+Games Workspace expects the game and kit checkouts at the relative paths in
+[`coordination-kit.json`](coordination-kit.json). Use the
+[setup runbook](docs/guides/setup.md) to configure this instance, restore its
+registry or add a game.
+
+From the configured checkout, use the Node version in `.nvmrc`. Install the
+pinned dependencies before the first start.
+
+```sh
+npm ci --ignore-scripts
+npm start
+```
+
+`npm start` resumes the registered harness sessions and starts missing delegated
+runners. Use `npm stop` to stop the workspace and pause automatic wakes until a
+successful restart. To set up a different workspace, follow
+[Workspace Kit's getting-started instructions](https://github.com/andornaut/workspace-kit#install-in-a-workspace).
 
 Use `games-workspace` as the coordinator's public role and slash-qualified
 addresses such as `ada-the-navigator/tech` for game roles. The
-[role catalog](docs/reference/roles.md) defines who owns each operation.
+[role catalog](roles.json) defines the responsibilities and startup guidance.
+Art and Gameplay own their designs and handoffs. Tech integrates and checks
+game changes. Kit owners maintain and publish their kits. Games Workspace owns
+shared policy, routing and review.
 
 <a id="delivery-control"></a>
 
@@ -54,7 +72,7 @@ and :20 for Chibi. The shared review runs at :30. All times are America/Toronto.
 
 ## Workspace records
 
-- <a id="roles"></a>[Role contracts](docs/reference/roles.md) and [cross-game policies](docs/design/game-policies.md)
+- <a id="roles"></a>[Role catalog](roles.json) and [cross-game policies](docs/design/game-policies.md)
 - [Coordination work records](docs/work/README.md)
 - <a id="conventions"></a>[Conventions](docs/guides/operations.md#conventions) and <a id="task-branch-cleanup"></a>[task branch cleanup](docs/guides/operations.md#task-branch-cleanup)
 - <a id="this-repository"></a>[Repository layout](docs/guides/operations.md#this-repository) and <a id="source-checks"></a>[source checks](docs/guides/operations.md#source-checks)

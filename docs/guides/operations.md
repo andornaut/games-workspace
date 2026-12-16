@@ -56,7 +56,7 @@ runner a Delivery Kit version that supports both Coordination Kit versions.
 Read the running versions with `status --app ID` before switching the shared
 Coordination Kit install. The operator CLI and resident can run different pins.
 
-1. The [operational owner](../reference/roles.md) verifies the game-local
+1. The [operational owner](../design/architecture.md#ownership-and-authority) verifies the game-local
    package against its checked pin and compares the installed and running
    versions with `status --app ID`. Validate the layout with `check-config`.
    If an installed unit runs the app, verify its executable and arguments.
@@ -441,11 +441,11 @@ unresolved hold can keep the checkout at its original location.
 | `README.md`                         | yes       | Project overview and documentation links                                                                  |
 | `workspace-kit.json`              | yes       | Session namespace, window names, role aliases and per-app runner startup responsibility                   |
 | `coordination-kit.json`             | yes       | Workspace configuration for games, kits, shared role names and the review schedule                        |
-| `roles.json`                        | yes       | Role catalog source for the generated `docs/reference/roles.md`                                           |
-| `docs/`                             | yes       | Workspace guides, shared policy, role catalog, design and work history                                    |
-| `scripts/`                          | yes       | Role catalog generation, handoff storage checks and the stable workspace delivery adapter                |
+| `roles.json`                        | yes       | Role catalog and startup brief inputs                                                                    |
+| `docs/`                             | yes       | Workspace runbooks, shared policy, design and work history                                                |
+| `scripts/`                          | yes       | Handoff storage check                                                                                    |
 | `skills/`                           | yes       | Coordinator-local skills for game creation, handoff, session recovery and status                          |
-| `tests/`                            | yes       | Role catalog, session and start tests. `container/` holds the isolated check wrappers                     |
+| `tests/container/`                  | yes       | Isolated source check wrappers                                                                           |
 | `Makefile`                          | yes       | `make check` and `make lint` entry points                                                                 |
 | `package.json`, `package-lock.json` | yes       | The pinned delivery-kit and coordination-kit releases                                                     |
 | `node_modules/`                     | no        | The installed delivery-kit and coordination-kit                                                           |
@@ -459,9 +459,10 @@ See [where state lives](../design/architecture.md#where-state-lives) for runtime
 
 ### Source checks
 
-Run `make check` locally and in CI for ShellCheck, Markdown lint, role catalog
-drift and the role and session tests.
+Run `make check` locally and in CI for ShellCheck and Markdown lint. The Node
+container installs the pinned dependencies with lifecycle scripts disabled.
+Husky runs lint-staged with Prettier on the host.
 
-The Node container installs dependencies from the lockfile in a temporary
-working copy with lifecycle scripts disabled. It runs Markdownlint and `npm test`
-using that installation. Husky runs lint-staged with Prettier on the host.
+On the configured workspace, use `workspace-kit check` to inspect registered
+session slots and `delivery-kit check-config` to validate the delivery layout.
+Use the installed binaries in `node_modules/.bin` from the primary checkout.

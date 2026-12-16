@@ -1,6 +1,6 @@
 # Coordination
 
-The role catalog, startup orientation, shared tooling adoption and the work protocol. The roles are described in [docs/reference/roles.md](../reference/roles.md) and the components in [docs/design/architecture.md](architecture.md).
+The [role catalog](../../roles.json), startup orientation, shared tooling adoption and work protocol. See the [architecture](architecture.md) for the component boundaries.
 
 ## Work items
 
@@ -40,3 +40,4 @@ The role catalog, startup orientation, shared tooling adoption and the work prot
 | gc-0077 | Stop and restart the workspace without a handoff                       | [gc-0077.md](../work/gc-0077.md) |
 | gc-0078 | Review ownership of workspace, kit and game files                      | [gc-0078.md](../work/gc-0078.md) |
 | gc-0081 | Simplify coordination and delivery                                     | [gc-0081.md](../work/gc-0081.md) |
+| gc-0082 | Simplify workspace code and getting-started guides                      | [gc-0082.md](../work/gc-0082.md) |

@@ -89,7 +89,8 @@ Every game has three permanent roles, Art, Gameplay and Tech. Each registered ki
 
 Substantive work goes to short-lived workers, each in its own worktree and branch. The parent role reviews and integrates their results.
 
-The [role catalog](../reference/roles.md), generated from `roles.json`, is the authoritative list of roles, scopes and boundaries.
+The [role catalog](../../roles.json) defines roles, scopes and boundaries.
+Workspace Kit uses it to build startup briefs.
 
 ## coordination-kit: how roles talk and keep records
 
@@ -136,8 +137,8 @@ The games-workspace coordinator uses the hourly :30 review to reconcile messages
 
 ## Where state lives
 
-Games Workspace tracks this instance's configuration, kit pins, role catalog,
-shared policy and tests that exercise the installed kits together. Workspace Kit
+Games Workspace tracks this instance's configuration, kit pins, role catalog
+and shared policy. Workspace Kit
 owns the reusable session launcher, recovery, role-brief rendering and adapter
 code. Coordination Kit owns the store and messaging implementation. Delivery
 Kit owns the delivery engine and generic workflow templates.
