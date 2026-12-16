@@ -14,7 +14,7 @@ workspace's installation and registration steps, see [Workspace setup](../guides
 | Managed agent sessions and recovery, even for one app | Coordination Kit + Workspace Kit |
 | Managed sessions and delivery lanes from one workspace | All three kits |
 
-Start with the [single-app guide](../guides/single-app.md) or group apps that
+Start with the [kit setup links](../../README.md#choose-a-setup) or group apps that
 share operators and policies in one workspace. Each app keeps its own Git
 repository, implementation language and build. The kit CLIs use Node.js.
 Game Kit and Art Kit are optional game development libraries.
