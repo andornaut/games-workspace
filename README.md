@@ -2,22 +2,59 @@
 
 [![Source checks](https://github.com/andornaut/games-workspace/actions/workflows/source.yml/badge.svg)](https://github.com/andornaut/games-workspace/actions/workflows/source.yml)
 
-Games Workspace coordinates Ada the Navigator, Archie and Chibi. This repository
-holds their shared roles, policies and schedules. Coordination Kit records work
-and decisions, Delivery Kit runs the delivery lanes, and
-[Workspace Kit](https://github.com/andornaut/workspace-kit) manages agent sessions
-and starts delegated runners.
+Games Workspace coordinates [Ada the Navigator](https://github.com/andornaut/ada-the-navigator),
+[Archie](https://github.com/andornaut/archies-dog-walks) and
+[Chibi](https://github.com/andornaut/chibis-way-home). It defines their shared roles,
+policies and release schedules. Each game owns its source, design, build and CI workflow.
 
-Use `games-workspace` as the public coordinator role in commands, alongside
-app roles such as `ada-the-navigator/tech`. Existing records keep their stable
-stored identities.
+<a id="choose-a-setup"></a>
+<a id="projects"></a>
 
-- [Choose kits for your setup](docs/design/architecture.md#choose-a-setup) and follow the [single-app guide](docs/guides/single-app.md) or [Games Workspace setup](docs/guides/setup.md).
-- [Documentation index](docs/README.md)
-- <a id="projects"></a>[Projects](docs/design/architecture.md#projects), <a id="roles"></a>[role catalog](docs/reference/roles.md) and [architecture](docs/design/architecture.md)
-- <a id="delivery"></a>[Delivery](docs/guides/operations.md#delivery) and <a id="delivery-control"></a>[delivery controls](docs/guides/operations.md#delivery-control)
-- <a id="role-messaging"></a>[Role messaging](docs/guides/operations.md#role-messaging) and <a id="monitoring"></a>[scheduled review procedure](docs/guides/operations.md#monitoring)
-- Bring the workspace up with `npm start` ([start the workspace](docs/guides/operations.md#start-the-workspace)). A harness change goes through the game-handoff skill.
-- <a id="sessions-and-handoffs"></a>[Sessions and handoffs](docs/guides/operations.md#sessions-and-handoffs) and <a id="inspect-and-resume"></a>[inspect and resume](docs/guides/operations.md#inspect-and-resume)
-- [Cross-game policies](docs/design/game-policies.md), <a id="conventions"></a>[conventions](docs/guides/operations.md#conventions) and <a id="task-branch-cleanup"></a>[task branch cleanup](docs/guides/operations.md#task-branch-cleanup)
+## Projects and kits
+
+| Project | Use it for |
+| --- | --- |
+| [Coordination Kit](https://github.com/andornaut/coordination-kit) | Tracking work, decisions, messages and handoffs, from a single repository to a shared workspace. |
+| [Delivery Kit](https://github.com/andornaut/delivery-kit) | Running scheduled and one-off delivery, gating exact commits and tracking CI and deployment. |
+| [Workspace Kit](https://github.com/andornaut/workspace-kit) | Starting, stopping and recovering registered agent sessions and delegated delivery runners. |
+| [Game Kit](https://github.com/andornaut/game-kit) | Sharing game runtime, input, UI and layout code. |
+| [Art Kit](https://github.com/andornaut/art-kit) | Producing and validating game assets at build time. |
+
+For one app, start with [standalone Coordination Kit](https://github.com/andornaut/coordination-kit/blob/main/docs/guides/standalone.md)
+to track work, or [Delivery Kit's single-app guide](https://github.com/andornaut/delivery-kit/blob/main/docs/guides/single-app.md)
+to automate delivery. The delivery guide also covers using both in the same
+checkout. Add Workspace Kit when you want managed agent sessions. Game Kit and
+Art Kit are optional game development libraries.
+
+## Start the workspace
+
+From the configured checkout, use `npm start` to resume the selected harness
+and start any missing delegated runners. Use `npm stop` to stop the workspace
+and pause automatic wakes until a successful restart. Use the
+[setup runbook](docs/guides/setup.md) to restore this instance or add a game.
+
+Use `games-workspace` as the coordinator's public role and slash-qualified
+addresses such as `ada-the-navigator/tech` for game roles. The
+[role catalog](docs/reference/roles.md) defines who owns each operation.
+
+<a id="delivery-control"></a>
+
+## Delivery
+
+Tech lands checked changes on local `main`. Each game's resident runner gates
+and pushes the exact admitted commit. GitHub Actions builds and deploys it to
+Cloudflare. Hourly departures run at :00 for Ada the Navigator, :10 for Archie
+and :20 for Chibi. The shared review runs at :30. All times are America/Toronto.
+
+- [Delivery and controls](docs/guides/operations.md#delivery)
+- <a id="role-messaging"></a>[Role messaging](docs/guides/operations.md#role-messaging)
+- <a id="monitoring"></a>[Scheduled reviews](docs/guides/operations.md#monitoring)
+- <a id="sessions-and-handoffs"></a>[Sessions and handoffs](docs/guides/operations.md#sessions-and-handoffs)
+- <a id="inspect-and-resume"></a>[Inspect and resume](docs/guides/operations.md#inspect-and-resume)
+
+## Workspace records
+
+- <a id="roles"></a>[Role contracts](docs/reference/roles.md) and [cross-game policies](docs/design/game-policies.md)
+- [Coordination work records](docs/work/README.md)
+- <a id="conventions"></a>[Conventions](docs/guides/operations.md#conventions) and <a id="task-branch-cleanup"></a>[task branch cleanup](docs/guides/operations.md#task-branch-cleanup)
 - <a id="this-repository"></a>[Repository layout](docs/guides/operations.md#this-repository) and <a id="source-checks"></a>[source checks](docs/guides/operations.md#source-checks)
