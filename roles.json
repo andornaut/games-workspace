@@ -40,6 +40,11 @@
       "stage": "Remaining acceptance",
       "owner": "Art reviews artifacts; Tech verifies interactions; item owner records evidence and finish",
       "evidence": "A worker's work ready is a handoff; scoped proof closes exact clauses, and visual acceptance can remain open after delivery."
+    },
+    {
+      "stage": "Retire transaction scratch",
+      "owner": "The role that allocated it",
+      "evidence": "At the last consumer's handoff or check completion, keep the work ID, source revision and outcome in the existing record, then remove the spent checkout, dependencies and proof files."
     }
   ],
   "tools": {
@@ -282,6 +287,7 @@
       "handoffs": [
         "Route dependencies and record handling evidence",
         "Track pickup of the hourly review wake: one per recipient with unread originals (Claude wake file or Codex control socket), withheld by holds, not pending questions",
+        "Run npm run handoffs:check during the hourly review and route spent handoff, transaction and other local scratch to its owner for removal",
         "Give runners Tech-approved revisions and route failures to Tech"
       ],
       "tools": {

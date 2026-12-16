@@ -199,11 +199,12 @@ references to exact revisions, outcomes and durable decisions. Keep design decis
 their owning records. Use a [verified reference](../design/game-policies.md#resource-cleanup)
 when the consumer can use one. Run `npm run handoffs:check` from the coordinator checkout at existing
 reviews. The check reports handoff usage by owner, the largest work evidence folders,
-and separate transaction usage and cleanup candidates. It returns a failure when handoffs
-exceed 1 GB or the directories cannot be measured. It flags cleanup when measured
-handoffs and transactions together reach 8 GB. Apply the same threshold to total
-coordination storage, including locations outside this check. Resolve growth through
-owner cleanup. This check adds no delivery gate.
+the largest transaction attempts, and total local `var/` usage. It returns a failure
+when handoffs exceed 1 GB or the directories cannot be measured. It flags cleanup when
+`var/` reaches 8 GB. Include the configured external state root and other locations in
+total coordination storage and count each location once. Route the largest spent
+directories to their owners during the same review, even when storage is below the
+threshold. This check adds no delivery gate.
 
 Apply [resource cleanup](../design/game-policies.md#resource-cleanup) at shipment and transaction
 closure, even below the storage threshold. Keep full queue, status and history exports in transaction
