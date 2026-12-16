@@ -169,6 +169,7 @@ workspace/
     var/                             ignored delivery and historical evidence
       apps/archies-dog-walks/bus/   runner state and delivery control
       handoffs/                    retained evidence and checkpoint history
+        apps/archies-dog-walks/     app handoff evidence
       transactions/                disposable handoff attempts by repository and work ID
   archies-dog-walks/
     delivery-kit.json                tracked game delivery configuration

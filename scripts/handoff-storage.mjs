@@ -73,8 +73,8 @@ function summarize(rows) {
 
 const rows = storageRows(new URL("handoffs", varDirectory), 5);
 const { allocatedBytes } = rows.find(({ directory }) => directory === "");
-const owners = largest(rows, /^(?:games-workspace|(?:games|kits)\/[^/]+)$/);
-const evidence = largest(rows, /^games\/[^/]+\/[^/]+\/evidence\/[^/]+$/, 10);
+const owners = largest(rows, /^(?:games-workspace|(?:apps|kits)\/[^/]+)$/);
+const evidence = largest(rows, /^apps\/[^/]+\/[^/]+\/evidence\/[^/]+$/, 10);
 
 const transactionRows = storageRows(new URL("transactions", varDirectory), 2);
 const transactions = {
