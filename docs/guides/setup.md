@@ -4,6 +4,20 @@ Use this runbook for a new coordinator checkout or an approved game addition. Re
 registry, authority and backups when recovering an existing workspace. Use
 [game-sessions](../../skills/game-sessions/SKILL.md) for existing native identities.
 
+## Choose the configuration by job
+
+| Job                                                               | Owner            | Where to configure it                                                                                           |
+| ----------------------------------------------------------------- | ---------------- | --------------------------------------------------------------------------------------------------------------- |
+| Register apps and roles, coordinate work, or set candidate review | Coordination Kit | `coordination-kit.json`                                                                                         |
+| Launch, stop, or resume agent sessions                            | Workspace Kit    | `workspace-kit.json` for session settings. Role identities come from Coordination Kit.                          |
+| Build, check, or deploy an app                                    | Delivery Kit     | `delivery-kit.json` in the app checkout. A coordinated workspace selects its bridge in `delivery-adapter.json`. |
+| Declare or rebuild art assets                                     | Art Kit          | The app's asset declarations and build entry points.                                                            |
+| Configure game runtime features                                   | Game Kit         | The consuming game's TypeScript and build config.                                                               |
+
+Use the registered role key when targeting an agent and the app ID when
+targeting delivery. In a shared workspace, pass the coordinator checkout
+explicitly when invoking commands from another repository.
+
 ## Initialize a new coordinator
 
 Use the primary games-workspace checkout. Its committed [coordination-kit.json](../../coordination-kit.json)
