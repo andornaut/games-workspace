@@ -14,7 +14,7 @@ Bring the workspace up with `npm start` from the games-workspace checkout, or `n
 ## Identity and scope
 
 - Every role's window lives in `claude-games` or `codex-games`. A game role uses the first word of the game's name plus the role (`ada-tech`, `archie-art`). The coordinator window is `games-workspace` and other shared roles use their registered names.
-- Native cwd is the game root (game roles) or the games-workspace root (shared roles). Edit scope is `.worktrees/art|gameplay|tech` (games) or `.worktrees/coordinator` (kits). Keep their branches and WIP.
+- Existing roles keep their native cwd at the game root (game roles) or the games-workspace root (shared roles); game-create starts new game roles in their worktrees. Edit scope is `.worktrees/art|gameplay|tech` (games) or `.worktrees/coordinator` (kits). Keep their branches and WIP.
 
 ## Resume existing sessions
 
@@ -37,4 +37,4 @@ An explicit same-harness replacement request authorizes changing the ID, nothing
 
 Apply the [coordination storage rule](../../docs/guides/operations.md#coordination-storage). Retain a compact recovery outcome and links to active work or verified current dependencies. Remove generated recovery payloads after their consumers finish.
 
-Report each role restored, pending or blocked, with its verification limits. Never claim scheduled review coverage from frontend presence alone.
+Report each role restored, pending or blocked, with its verification limits.

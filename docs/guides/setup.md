@@ -115,7 +115,7 @@ wake and channel files and artifacts. There is no external state root: a
 `.coordination-kit/work-protocol.json` pointer is refused with `external-state-root`. Preserve the
 existing journal, receipt and independent backups when recovering a workspace.
 
-See the [store layout](https://github.com/andornaut/coordination-kit/blob/v20.0.0/docs/reference/store.md#location)
+See the [store layout](https://github.com/andornaut/coordination-kit/blob/v20.1.0/docs/reference/store.md#location)
 for the state directory.
 
 ## Add a game
@@ -139,8 +139,8 @@ location, pins, roles and approvals.
    cover. See [delivery](operations.md#delivery) for the pre-push boundary.
 2. Create distinct role branches and ignored `.worktrees/art`, `.worktrees/gameplay` and
    `.worktrees/tech`. Verify the native project and each persistent root conversation before
-   registering. The native conversations use the game root. Work happens in each role's
-   worktree.
+   registering. Each native conversation starts in its role's worktree, and its first `join`
+   records that checkout as the role's worktree.
 3. Add the game ID, display name, relative path, the role names `art`, `gameplay` and `tech`
    and `"defaultRole": "tech"` to the coordinator's tracked `coordination-kit.json`, and a window
    for each role to `sessions.windows` in `workspace-kit.json`. Art, Gameplay and Tech already

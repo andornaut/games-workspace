@@ -11,7 +11,7 @@ The [development and delivery policy](../design/game-policies.md#development-and
 3. A delivery captures local `main`, runs the app's configured pre-push gate in an isolated container and pushes that exact commit by fast-forward. GitHub Actions builds the admitted commit and deploys its artifact to Cloudflare after the required checks pass. The runner tracks CI and deployment for that same commit. When the range changes only paths under `docs/` and the runner has no pending deployment, it skips the gate and deployment, pushes the exact commit and watches required CI.
 4. Failures are fixed forward with a new change on `main`. Failed trees are never retried unchanged, and nothing is reverted.
 
-The games-workspace sets `resources.memoryMiB` to `4096` in each game's `delivery-kit.json`. Local container launchers use the same 4 GiB ceiling. See [resource admission](../design/game-policies.md#resource-admission).
+Each game's `delivery-kit.json` uses the `standard-ci` profile, which sets `resources.memoryMiB` to `4096`. Local container launchers use the same 4 GiB ceiling. See [resource admission](../design/game-policies.md#resource-admission).
 
 Set local tasks in the app's ordered `gate.steps` array. For hosted delivery,
 use the lockfile install, type checking and a small boot smoke suite as the
@@ -88,7 +88,7 @@ affected resident, and use the idle and drained boundary above.
 
 ## Role messaging
 
-All roles, in Claude and Codex, use the coordination-kit CLI installed in the primary games-workspace checkout and pass that checkout's absolute root, including from a game or kit worktree. Invoke it as `node <root>/node_modules/@andornaut/coordination-kit/dist/cli.js --root <root> ...`, never through `npx`. Follow the [communication and recipient guards](../design/game-policies.md#communication).
+All roles, in Claude and Codex, use the coordination-kit CLI installed in the primary games-workspace checkout and pass that checkout's absolute root, including from a game or kit worktree. Invoke it as `node <root>/node_modules/@andornaut/coordination-kit/dist/cli.js --root <root> ...`, never through `npx`. The procedures below abbreviate that invocation as `ck`. Follow the [communication and recipient guards](../design/game-policies.md#communication).
 
 Use `@andornaut/coordination-kit/build/registry` for registry SDK imports and
 `@andornaut/delivery-kit/build/source-identity` for Delivery Kit source identity
@@ -112,7 +112,7 @@ Use the shared CLI and root prefix shown below with these arguments.
 | History   | `msg history [ADDRESS] [--since ISO_TIMESTAMP] [--limit N]`                                               | Read message event metadata in order. Bodies are never included.                                                                                        |
 | Diagnose  | `role check [ADDRESS...]`                                                                                 | Check each role's binding, its conversation on its harness and the Codex control socket. Exit 1 unless all pass.                                        |
 
-The recipient collects an original through `msg inbox` or with its own exact close. Exact collection leaves other unread originals and their wakes intact. A wake leaves message state unchanged. Use [the transfer contract](https://github.com/andornaut/coordination-kit/blob/v20.0.0/docs/reference/store.md#transferring-an-unresolved-message) for required target links and cross-role acceptance.
+The recipient collects an original through `msg inbox` or with its own exact close. Exact collection leaves other unread originals and their wakes intact. A wake leaves message state unchanged. Use [the transfer contract](https://github.com/andornaut/coordination-kit/blob/v20.1.0/docs/reference/store.md#transferring-an-unresolved-message) for required target links and cross-role acceptance.
 
 Pull your inbox once after startup or activation, on a Coordination Kit notice,
 or on an explicit operator request. If a supported check shows unread originals,
@@ -132,13 +132,12 @@ with the same `--key`, and escalate repeated delays by original ID and owner.
 
 Use `role check ADDRESS` to check the binding and managed endpoint without sending. Session startup, harness readiness and wakes use the managed socket unless an override is set. Invalid overrides report a blocker. Verify native question clearance in the presenting session.
 
-Set `COORDINATOR_ROLE` to the coordinator’s public role name from the session
-plan. Send the note, then read and close it in the recipient session.
+Send a note to the coordinator, then read and close it in the recipient session.
 
 ```bash
 COORDINATOR_ROOT=/absolute/path/to/games-workspace
 CK="$COORDINATOR_ROOT/node_modules/@andornaut/coordination-kit/dist/cli.js"
-node "$CK" --root "$COORDINATOR_ROOT" msg send --to "${COORDINATOR_ROLE:?Set the coordinator public role name}" \
+node "$CK" --root "$COORDINATOR_ROOT" msg send --to games-workspace \
   --key ck-0017-review --body-file /absolute/path/to/message.md --link work=ck-0017
 node "$CK" --root "$COORDINATOR_ROOT" msg peek ID
 node "$CK" --root "$COORDINATOR_ROOT" msg inbox
@@ -228,8 +227,7 @@ outcome. Use a temporary checkout or archive only for the check that consumes it
 Retire that copy when the check finishes and the exact reference can serve subsequent
 consumers. Keep the runner's verified deployment inputs while its attempt can still
 retry. After successful delivery or verified abandonment, retain the compact outcome
-and retire unused derived output under the existing owner boundary. Track the runner
-change for a single immutable retry payload in [gc-0052](../work/gc-0052.md).
+and retire unused derived output under the existing owner boundary.
 
 Use `var/transactions/<repository>/<work-id>/<attempt>/` in the coordinator checkout for
 disposable handoff data. For a transaction without a work file, use its exact original message or
@@ -262,7 +260,7 @@ Use lowercase conversation titles. Shared roles use dash-separated names such as
 `games-workspace` and `delivery-kit`. Game roles use the full registry role key
 with a forward slash, such as `ada-the-navigator/tech`.
 
-Each role keeps its exact conversation IDs and one shared edit worktree. Native cwd stays at the game root, or the games-workspace checkout for shared roles. Every role's window belongs in `codex-games` or `claude-games`. A game role's window is the first word of the game's `coordination-kit.json` name plus the role (`ada-tech`, `archie-art`, `chibi-gameplay`). The coordinator uses `games-workspace`. Kit windows use their registered role names. Windows are alphabetical. Moving windows preserves processes and does not activate a role.
+Each role keeps its exact conversation IDs and one shared edit worktree. Existing roles keep their native cwd at the game root, or the games-workspace checkout for shared roles. [game-create](../../skills/game-create/SKILL.md) starts each new game role in its worktree. Every role's window belongs in `codex-games` or `claude-games`. A game role's window is the first word of the game's `coordination-kit.json` name plus the role (`ada-tech`, `archie-art`, `chibi-gameplay`). The coordinator uses `games-workspace`. Kit windows use their registered role names. Windows are alphabetical. Moving windows preserves processes and does not activate a role.
 
 The coordination-kit registry records each role's effective harness: the harness it first joined from, changed only by `handoff complete`. Handoffs select explicit games and any included kit roles or the games-workspace coordinator. Unselected roles retain their existing owners.
 
@@ -346,7 +344,7 @@ Every Claude ↔ Codex handoff starts one fresh root conversation for each selec
 3. Obtain each target's exact marker/role/ID acceptance before completing the handoff. Reconcile matching existing acceptance on retries instead of repeating activation. Delivery acceptance alone is not handling.
 4. The coordinator runs `ck handoff complete ID`, which makes the target harness effective for every role in the handoff, releases the handoff holds and wakes each role once. `handoff-target-unbound` means a role has no target conversation yet; run `join` in its destination first. Then the target runs `ck role check ADDRESS`. Preserve delivery controls and cadence.
 5. If the coordinator moves, after activation address COMPLETE to the exact outgoing conversation, using its verified idle pane when needed. Include the handoff IDs, registry revision and a shared exit receipt path under the handoff checkpoint. The role address now routes to the incoming coordinator, and the outgoing conversation has lost permission to send as the role. The outgoing coordinator replies in the shared receipt. Preserve pending questions and drafts if a conversation is guarded.
-6. Exit held source frontends through their supported idle exit. Record the source roles exited, any blocked exits and owned MCP cleanup. If the coordinator moves, its source writes that evidence before exiting last. The bound coordinator independently checks each selected source frontend for an actual exit before marking the handoff completed. Keep scheduled review coverage pending until actual receipt at the next genuine review. Preserve runners, their gate containers and unrelated services.
+6. Exit held source frontends through their supported idle exit. Record the source roles exited, any blocked exits and owned MCP cleanup. If the coordinator moves, its source writes that evidence before exiting last. The bound coordinator independently checks each selected source frontend for an actual exit before marking the handoff completed. Preserve runners, their gate containers and unrelated services.
 
 If the target lacks quota, leave explicitly prepared targets idle and keep routing unchanged. If a source session has ended, any bound session or the operator marks its role ready with `ck handoff ready ADDRESS`, recorded as the caller; see the [recovery prepare](../../skills/game-handoff/SKILL.md#recovery-prepare-source-cannot-act). A handoff never starts tests, builds or releases merely to move ownership.
 
@@ -447,6 +445,7 @@ unresolved hold can keep the checkout at its original location.
 | `scripts/`                          | yes       | Handoff storage check                                                                               |
 | `skills/`                           | yes       | Coordinator-local skills for game creation, handoff, session recovery and status                    |
 | `tests/container/`                  | yes       | Isolated source check wrappers                                                                      |
+| `.github/`                          | yes       | Source check and AI attribution workflows, Dependabot configuration                                 |
 | `Makefile`                          | yes       | `make check` and `make lint` entry points                                                           |
 | `package.json`, `package-lock.json` | yes       | The pinned Coordination Kit, Delivery Kit and Workspace Kit releases                                |
 | `node_modules/`                     | no        | The installed kits                                                                                  |
@@ -455,8 +454,9 @@ unresolved hold can keep the checkout at its original location.
 | `.delivery-kit/`                    | no        | Root runner state and each game's bus (`apps/<app>/bus/`)                                           |
 | `.workspace-kit/`                   | no        | Workspace Kit locks, generated briefs and Claude frontend launch configuration                      |
 | `var/`                              | no        | Historical evidence, handoff receipts and transaction scratch                                       |
-| `.claude/`                          | no        | Harness-local files and the `skills` link to `skills/`                                              |
-| `.agents/`                          | no        | Harness-local files and the `skills` link to `skills/`                                              |
+| `.claude/`                          | no        | Harness-local files, a link per project skill in `skills/` and Coordination Kit's managed skills    |
+| `.codex/`                           | no        | Codex skill links to `.claude/skills/`                                                              |
+| `.agents/`                          | no        | Codex discovery links to `skills/`                                                                  |
 
 See [where state lives](../design/architecture.md#where-state-lives) for runtime state and backup locations.
 

@@ -12,7 +12,7 @@ workspace's installation and registration steps, see [Workspace setup](../guides
 | Scheduled or ad hoc delivery for one or more apps | Coordination Kit + Delivery Kit |
 | Managed agent sessions, recovery and delivery     | All three kits                  |
 
-Start with the [kit setup links](../../README.md#choose-a-setup) or group apps that
+Start with the [kit setup links](../../README.md#projects-and-kits) or group apps that
 share operators and policies in one workspace. Each app keeps its own Git
 repository, implementation language and build. The kit CLIs use Node.js.
 Game Kit and Art Kit are optional game development libraries.
@@ -51,13 +51,6 @@ key for existing work, checkpoints and delivery recipients.
 The [rename runbook](../guides/operations.md#rename-the-coordinator) covers
 label changes, renaming the coordinator app and moving the live checkout.
 
-## Current game workspace
-
-Workspace Kit starts registered roles and the workspace's root Delivery Kit
-runner. Agents use the shared Coordination Kit inbox. One root runner delivers
-every game. GitHub Actions
-builds and deploys each admitted game commit to Cloudflare.
-
 ## Projects
 
 | Project           | Repository                                                          | Purpose                                                        |
@@ -81,7 +74,7 @@ Every game has three permanent roles, Art, Gameplay and Tech. Each registered ki
 - Art and Gameplay design and build within their scope on their own branches.
 - Tech owns the game's `main`, integrates reviewed work and supplies checked source and pins. Tech is each game's default role and receives its delivery messages. The coordinator takes over delivery operations only after a verified transfer.
 - Kit roles own their kit's source, interfaces, checks and releases.
-- The games-workspace coordinator owns shared policy, routing, the registry, the scheduled reviews and the status audit. It coordinates; it does not implement game or kit work.
+- The games-workspace coordinator owns shared policy, routing, the registry, monitoring and the status audit. It coordinates; it does not implement game or kit work.
 
 Substantive work goes to short-lived workers, each in its own worktree and branch. The parent role reviews and integrates their results.
 
@@ -107,7 +100,8 @@ and the [retention policy](game-policies.md#message-retention) for closure.
 
 One root runner runs the Delivery Kit installed at the games-workspace root.
 For each game it gates and pushes the exact local `main` commit, watches hosted
-CI and deployment, and sends delivery messages through Coordination Kit. The
+CI and deployment, and sends delivery messages through Coordination Kit.
+GitHub Actions builds and deploys each admitted commit to Cloudflare. The
 [delivery workflow](../guides/operations.md#delivery) owns the schedule,
 documentation-only path and recovery procedure.
 
