@@ -11,7 +11,7 @@ Use the prepare, send and complete phases for the selected roles or the full wor
 
 Status: `ck handoff show [ID]`, `dk G status --app G`.
 
-Launch every session, including the incoming workspace coordinator, through `npm start` or the installed Workspace Kit CLI, never by hand: a hand-started frontend lacks the delivery-kit channel and receives no wakes. Name each destination conversation after its role. Use `games-workspace` for the coordinator, the role slug for kits, and the full slash-qualified role key such as `ada-the-navigator/tech` for game roles. Use its exact registered role key for messages and the handoff scope.
+Launch every session, including the incoming workspace coordinator, through `npm start` or the installed Workspace Kit CLI, never by hand: a hand-started frontend lacks the delivery-kit channel and receives no wakes. Every launch uses Remote Control (`sessions.remoteControl: true` in `workspace-kit.json`; Claude gets `--remote-control <window>`, Codex attaches to the Remote Control app-server socket) and runs in tmux session `claude-games` or `codex-games`, in the role's window from `sessions.windows`. Before recording acceptance, verify each destination pane's session, window, `--remote-control` flag and live Remote Control connection. A slot missing any of them is not launched; fix and relaunch it. Name each destination conversation after its role. Use `games-workspace` for the coordinator, the role slug for kits, and the full slash-qualified role key such as `ada-the-navigator/tech` for game roles. Use its exact registered role key for messages and the handoff scope.
 
 ## prepare (source)
 

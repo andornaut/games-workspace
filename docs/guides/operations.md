@@ -315,10 +315,11 @@ A successful full `npm start` resumes automatic wakes on the existing bindings.
 
 Run from the primary games-workspace checkout or pass its path with `--root`. Use `--role` to narrow the check.
 
-`workspace-kit.json` sets `sessions.claudeRemoteControlTitlePrefix` to
-`games-workspace`. A launcher that supports the setting passes an explicit
-title such as `games-workspace: ada-tech` on the next authorized Claude resume.
-The local session name still uses the role window name in `claude-games`.
+`workspace-kit.json` sets `sessions.remoteControl` to `true` and no title
+prefix, so each Claude Remote Control title is the role's window name, such as
+`ada-tech`. The Claude app groups game roles under their game folder and the
+kits and coordinator under `games-workspace`. A changed title applies on the
+next authorized Claude resume.
 
 ```bash
 ./node_modules/.bin/workspace-kit check --role games-workspace --role art-kit

@@ -1,7 +1,7 @@
 {
   "sessions": {
     "namespace": "games",
-    "claudeRemoteControlTitlePrefix": "games-workspace",
+    "remoteControl": true,
     "windows": {
       "ada-the-navigator/art": "ada-art",
       "ada-the-navigator/gameplay": "ada-gameplay",
