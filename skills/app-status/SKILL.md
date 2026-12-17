@@ -23,7 +23,7 @@ and completions unless the user gives a different window.
   work awaiting approval or execution, and landed or deployed work awaiting
   verification, acceptance or closure. Give each a short plain-language
   description and the next action or blocker. List open unmatched requests in
-  a separate subsection by owner or repository.
+  a separate subsection by owner or app.
 - Keep completed work in the milestone summary. For a delivery audit, distinguish
   verified or assumed shipment, closure without shipment, and missing evidence.
   Identify any unavailable source even when the command returned a partial report.

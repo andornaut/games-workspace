@@ -7,8 +7,8 @@ Use [Workspace setup](setup.md) to initialize the coordinator and register games
 The [development and delivery policy](../design/game-policies.md#development-and-delivery) defines integration and release eligibility. The [work lifecycle](../design/game-policies.md#work-lifecycle) records progress, evidence and acceptance.
 
 1. Art and Gameplay hand Tech an exact branch and commit. Tech reviews it and merges it into the game's local `main` once its tests pass. Kit owners integrate their approved work the same way. The integrating owner handles [task branch cleanup](#task-branch-cleanup) as part of landing.
-2. Each game uses at most one resident delivery-kit runner. Hourly departures follow the America/Toronto schedule of Ada the Navigator at :00, Archie at :10 and Chibi at :20. The operational owner can submit a user-authorized ad hoc departure to the same runner. Each game's delivery control enables or pauses both kinds of departure.
-3. A departure captures local `main`, runs the app's configured pre-push gate in an isolated container and pushes that exact commit by fast-forward. GitHub Actions builds the admitted commit and deploys its artifact to Cloudflare after the required checks pass. The runner tracks CI and deployment for that same commit. When the range changes only paths under `docs/` and the runner has no pending deployment, it skips the gate and deployment, pushes the exact commit and watches required CI.
+2. One root Delivery Kit runner schedules every game. Hourly deliveries run in the system time zone (America/Toronto): Ada the Navigator at :00, Archie at :10 and Chibi at :20. The operational owner can submit a user-authorized ad hoc delivery to the same runner. Each game's delivery control enables or pauses both kinds of delivery.
+3. A delivery captures local `main`, runs the app's configured pre-push gate in an isolated container and pushes that exact commit by fast-forward. GitHub Actions builds the admitted commit and deploys its artifact to Cloudflare after the required checks pass. The runner tracks CI and deployment for that same commit. When the range changes only paths under `docs/` and the runner has no pending deployment, it skips the gate and deployment, pushes the exact commit and watches required CI.
 4. Failures are fixed forward with a new change on `main`. Failed trees are never retried unchanged, and nothing is reverted.
 
 The games-workspace sets `resources.memoryMiB` to `4096` in each game's `delivery-kit.json`. Local container launchers use the same 4 GiB ceiling. See [resource admission](../design/game-policies.md#resource-admission).
@@ -22,61 +22,57 @@ artifact for the admitted commit.
 
 ### Delivery control
 
-The configured active bus owner is responsible for the app's desired state. Use the configured app ID, `enabled` or `paused` and a non-empty reason. Delivery Kit accepts routine operations from the local workspace and uses the configured owner for attribution when no requester is supplied. Workspace Kit manages [authority transfers](#sessions-and-handoffs).
+The app's operational owner sets its desired state with `pause` or `resume` and a non-empty reason. Delivery Kit accepts routine operations from the local workspace and records no requester; attribute a change in the reason or the caller's own records. Workspace Kit manages [authority transfers](#sessions-and-handoffs).
 
 ```bash
 COORDINATOR_ROOT="$(pwd -P)"
 DK="$COORDINATOR_ROOT/node_modules/@andornaut/delivery-kit/dist/cli.js"
-node "$DK" --root "$COORDINATOR_ROOT" control --app ID --state STATE \
-  --reason 'TEXT'
-node "$DK" --root "$COORDINATOR_ROOT" status --app ID
+node "$DK" --root "$COORDINATOR_ROOT" pause APP --reason 'TEXT'
+node "$DK" --root "$COORDINATOR_ROOT" resume APP --reason 'TEXT'
+node "$DK" --root "$COORDINATOR_ROOT" status APP
 ```
 
-The operational owner uses the existing runner request command for a user-authorized ad hoc release.
+The operational owner uses `deliver` for a user-authorized ad hoc release. Reusing a key returns the existing receipt.
 
 ```bash
-node "$DK" --root "$COORDINATOR_ROOT" request --app ID --id REQUEST_ID
+node "$DK" --root "$COORDINATOR_ROOT" deliver APP --key KEY
 ```
 
-The request captures current `main`. The runner refuses it if `main` changes before departure.
+The request captures current `main`. The runner refuses it if `main` changes before delivery.
 
-`var/apps/<app>/bus/delivery-control.json` persists desired state separately from the runner's observed state. Tech readiness and blockers remain separate from desired control. Status reports desired and observed control, runner identity, drain state and blockers.
+`.delivery-kit/apps/<app>/bus/delivery-control.json` persists desired state separately from the runner's observed state. Tech readiness and blockers remain separate from desired control. Status reports desired and observed control, runner identity, drain state and blockers.
 
-Pausing blocks new scheduled and requested departures. Already admitted gates, CI watches and deployments finish, and scheduled reviews continue. Missing or invalid control fails closed until explicitly initialized or repaired.
+Pausing blocks new scheduled and requested deliveries. Already admitted gates, CI watches and deployments finish. Missing or invalid control fails closed until explicitly initialized or repaired.
 
 ### Update a runner
 
-The launcher starts the Delivery Kit CLI installed in the game checkout. Tech
-provides the checked game-local package pin and lockfile. The coordinator
-checkout's pin supplies its operator CLI. `npm start` preserves existing
-residents. Use this procedure for intentional runner replacement.
+One root runner runs the Delivery Kit installed at the games-workspace root for
+every game whose checkout holds `delivery-kit.json`. Games do not pin Delivery
+Kit. `npm start` keeps a verified running runner. Use this procedure for
+intentional runner replacement.
 
-Before upgrading Coordination Kit across a major version, give every game
-runner a Delivery Kit version that supports both Coordination Kit versions.
-Read the running versions with `status --app ID` before switching the shared
-Coordination Kit install. The operator CLI and resident can run different pins.
+Delivery Kit requires one Coordination Kit major version (Delivery Kit 15
+requires Coordination Kit 20) installed at the same root. Change both pins
+together with the runner stopped.
 
-1. The [operational owner](../design/architecture.md#ownership-and-authority) verifies the game-local
-   package against its checked pin and compares the installed and running
-   versions with `status --app ID`. Validate the layout with `check-config`.
-   If an installed unit runs the app, verify its executable and arguments.
-2. For an app-only change, wait until that runner is idle and drained. Verify
-   that it has exited and both locks are free before starting its replacement.
-   For a shared adapter path change, stop every affected resident at that
-   boundary before updating `delivery-adapter.json`. Then start the replacements
-   one at a time. Each resident expects the path selected at its startup.
-3. Use `status --app ID` to compare resident and installed provenance and check
-   the singleton locks and supported coordinator CLI. Verify the start receipt
-   matches the running PID. Preserve the desired delivery control, review route
-   and schedule. After a shared change, verify the next normal departures and
-   the first genuine scheduled review.
+1. The [operational owner](../design/architecture.md#ownership-and-authority) verifies the installed
+   package against the root pin and compares the installed and running
+   versions with `status`. Validate every game's configuration with `check`.
+2. Wait until every game is idle and drained, then run `stop`, which waits for
+   the drain and verifies that both root locks are free. Start the replacement
+   with `npm start`.
+3. Use `status` to compare resident and installed provenance and check the
+   root runner locks. Verify that each game's `runner.log` reports
+   `messaging on` with the expected recipients, `outbox_pending` returns to 0
+   and `outbox_parked` stays at 0. Preserve the desired delivery control and
+   schedule, and verify the next normal deliveries.
 
 ### Diagnose a stalled remote-head check
 
-If a departure stays in checking before the attempt is captured, inspect the
+If a delivery stays in checking before the attempt is captured, inspect the
 existing Git and SSH children first. Reproduce the read with a short deadline,
 using the same checkout, remote and SSH configuration as the resident.
-With `deliverySshAgent: "checkout"`, clear an inherited agent socket.
+With `delivery.sshAgent: "checkout"`, clear an inherited agent socket.
 
 ```bash
 env -u SSH_AUTH_SOCK timeout 8s git -C "$APP_CHECKOUT" \
@@ -86,7 +82,7 @@ env -u SSH_AUTH_SOCK timeout 8s git -C "$APP_CHECKOUT" \
 A successful shell lookup with a different socket only verifies that shell's
 authentication path. Exit 124 means the probe timed out. The read-only probe
 leaves the existing attempt and delivery control in place. A Delivery Kit
-remote-head timeout can release the departure lock after a fetch failure.
+remote-head timeout can release `departure.lock` after a fetch failure.
 Verify that the configured authentication path responds before replacing an
 affected resident, and use the idle and drained boundary above.
 
@@ -101,43 +97,40 @@ installed `workspace-kit` executable for session operations.
 
 Every message is committed to the selected coordination store before any native wake. This workspace uses the file authority under `.coordination-kit/coordination/`. `msg send` is the payload path for role-to-role coordination. Native session messages and channel notifications direct recipients to `coordination-kit msg inbox`.
 
-Routine durable messages require no separate sender-identity decision. Confirm the scope and authority for the requested action and preserve open prompts. Use registered role keys for message operations. The registry governs native session operations and exact recipient wakes. `harness select` rotates the binding. Verified Codex children can perform [linked work operations](https://github.com/andornaut/coordination-kit/blob/v18.0.0/docs/reference/store.md#codex-workers) from their own conversations. `--worker NAME` is an unverified label.
+Routine durable messages require no separate sender-identity decision. Confirm the scope and authority for the requested action and preserve open prompts. Address one role as `APP/ROLE`. `APP` alone means every role of the app for holds, lists and status; `msg send --to` and `join` need `APP/ROLE` or `APP --default-role` (Tech for games). The registry governs native session operations and exact recipient wakes. `handoff complete` switches a role's harness. Identity comes from the session binding only; a plain shell writes as `coordination-kit/operator`; Codex child threads and Claude subagents act as their parent role.
 
 Use the shared CLI and root prefix shown below with these arguments.
 
-| Operation | Arguments                                                                                                  | Result                                                                                                                                                           |
-| --------- | ---------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Send      | `msg send [UUID] --to ROLE --body-file FILE [--intent queue\|unblock] [--link KIND=REF]...`                | Store the message, then attempt at most one guarded wake. Reuse the positional UUID if a verified retry is needed. `--link` takes values such as `work=ck-0017`. |
-| Read      | `msg inbox [--include-body] [--all]`                                                                       | Collect your open inbox and record delivery. `--all` includes closed history.                                                                                    |
-| Preview   | `msg inbox --peek`                                                                                         | Read metadata for your unread originals and wakes without recording delivery.                                                                                    |
-| Close     | `msg done ID [--work WORK_ID] [--superseded-by ID] [--evidence REF]...`                                    | Close your own message as `handled`, or `superseded` with `--superseded-by`, in one write.                                                                       |
-| Transfer  | `msg transfer ID --to work:REPO:WORK_ID\|question:ID\|message:ID --evidence REF [--acceptance MESSAGE_ID]` | Close a collected original and record its live destination and owner in one write.                                                                               |
-| Retain    | `msg retain ID --reason TEXT --next-boundary TEXT [--owner ROLE]`                                          | Keep your own message open with an owner, reason and next boundary. Retain again or close later.                                                                 |
-| Inspect   | `msg status ID [--include-body]`                                                                           | Read the exact message state and, with a qualified binding, the original body.                                                                                   |
-| History   | `msg history [--role ROLE] [--since ISO_TIMESTAMP] [--limit N] [--include-body]`                           | Read message events in order. Original bodies use the same visibility rules as exact lookup.                                                                     |
-| Diagnose  | `harness doctor --role ROLE`                                                                               | Inspect the selected role's harness capabilities, including the Claude channel command and loaded version.                                                       |
+| Operation | Arguments                                                                                                 | Result                                                                                                                                                  |
+| --------- | --------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Send      | `msg send --to ADDRESS [--key KEY] --body-file FILE [--link KIND=REF]...`                                 | Store the message, then attempt at most one guarded wake. Reuse `--key` for a retry; a repeat returns the first message. `--link` takes `work=ck-0017`. |
+| Read      | `msg inbox [--all]`                                                                                       | Collect your open messages with bodies and record delivery. `--all` adds closed history.                                                                |
+| Preview   | `msg peek`                                                                                                | List your open messages without recording delivery.                                                                                                     |
+| Close     | `msg close ID [--work WORK_ID] [--superseded-by ID] [--evidence REF]...`                                  | Close your own message as `handled`, or `superseded` with `--superseded-by`, in one write.                                                              |
+| Transfer  | `msg transfer ID --to work:APP:WORK_ID\|question:ID\|message:ID --evidence REF [--acceptance MESSAGE_ID]` | Close a collected original and record its live destination and owner in one write.                                                                      |
+| Inspect   | `msg peek ID`                                                                                             | Read one message with its body and its delivery and wake diagnostics, recording nothing.                                                                |
+| History   | `msg history [ADDRESS] [--since ISO_TIMESTAMP] [--limit N]`                                               | Read message event metadata in order. Bodies are never included.                                                                                        |
+| Diagnose  | `role check [ADDRESS...]`                                                                                 | Check each role's binding, its conversation on its harness and the Codex control socket. Exit 1 unless all pass.                                        |
 
-The recipient collects an original through `msg inbox` or with its own authenticated exact close or retention. Exact collection leaves other unread originals and their wakes intact. A wake leaves message state unchanged. Use [the transfer contract](https://github.com/andornaut/coordination-kit/blob/v18.0.0/docs/reference/store.md#transferring-an-unresolved-message) for required target links and cross-role acceptance.
+The recipient collects an original through `msg inbox` or with its own exact close. Exact collection leaves other unread originals and their wakes intact. A wake leaves message state unchanged. Use [the transfer contract](https://github.com/andornaut/coordination-kit/blob/v20.0.0/docs/reference/store.md#transferring-an-unresolved-message) for required target links and cross-role acceptance.
 
 Pull your inbox once after startup or activation, on a Coordination Kit notice,
-on an explicit operator request, or during the scheduled review. If a supported
-check shows unread originals, pull once at the next safe boundary.
+or on an explicit operator request. If a supported check shows unread originals,
+pull once at the next safe boundary.
 
-Send role messages from the role's registered conversation so the CLI can
-resolve its native identity. If the runtime omits that context, pass your own
-verified binding with `--native-id ID` and check `senderVerification` in the
-send receipt. A role address alone can label a message without verifying its
-sender. An unregistered conversation can still queue an unbound request.
+Send role messages from the role's registered conversation; the CLI records the
+sender as `verified`. A plain shell sends as `coordination-kit/operator`, or as
+`--from ADDRESS` for a registered role, recorded as `declared`. An unregistered
+conversation is refused `caller-unbound`.
 
-Inspect the exact original with `msg status ID` when a send is ambiguous or a
+Inspect the exact original with `msg peek ID` when a send is ambiguous or a
 wake is coalesced, guarded, or delayed. Report the original ID and message state
 alongside the wake outcome, any blocker reference, and the next safe action. A
 coalesced wake relies on an existing notice, so leave an unread original for the
-recipient's next eligible pull or the scheduled review. Reconcile the original
-before retrying, reuse its ID for a verified retry, and escalate repeated delays
-by original ID and owner.
+recipient's next eligible pull. Reconcile the original before retrying, resend
+with the same `--key`, and escalate repeated delays by original ID and owner.
 
-Use `harness doctor --role ROLE` to check the route and managed endpoint without sending. Session startup, harness readiness and wakes use the managed socket unless an override is set. Invalid overrides report a blocker. Verify native question clearance in the presenting session.
+Use `role check ADDRESS` to check the binding and managed endpoint without sending. Session startup, harness readiness and wakes use the managed socket unless an override is set. Invalid overrides report a blocker. Verify native question clearance in the presenting session.
 
 Set `COORDINATOR_ROLE` to the coordinator’s public role name from the session
 plan. Send the note, then read and close it in the recipient session.
@@ -146,10 +139,10 @@ plan. Send the note, then read and close it in the recipient session.
 COORDINATOR_ROOT=/absolute/path/to/games-workspace
 CK="$COORDINATOR_ROOT/node_modules/@andornaut/coordination-kit/dist/cli.js"
 node "$CK" --root "$COORDINATOR_ROOT" msg send --to "${COORDINATOR_ROLE:?Set the coordinator public role name}" \
-  --body-file /absolute/path/to/message.md --link work=ck-0017
-node "$CK" --root "$COORDINATOR_ROOT" msg status ID
-node "$CK" --root "$COORDINATOR_ROOT" msg inbox --include-body
-node "$CK" --root "$COORDINATOR_ROOT" msg done ID --work ck-0017
+  --key ck-0017-review --body-file /absolute/path/to/message.md --link work=ck-0017
+node "$CK" --root "$COORDINATOR_ROOT" msg peek ID
+node "$CK" --root "$COORDINATOR_ROOT" msg inbox
+node "$CK" --root "$COORDINATOR_ROOT" msg close ID --work ck-0017
 ```
 
 ## Monitoring
@@ -159,29 +152,27 @@ Use Delivery Kit status and the exact CI or deployment receipt for
 routine results. Treat delivery failures, unexpected skips, unresolved work
 and decisions as action items. On versions that also send routine completion
 notices, acknowledge each exact original against the existing receipt.
-Inspect an existing review brief with `review show --app ID --slot ISO_TIMESTAMP` using
-the review host's app ID. Coordination Kit stores historical review records in
-`.coordination-kit/reviews/`.
+Historical review briefs remain readable as messages with `msg peek ID` and
+`msg history`.
 
 Lead with user decisions, fresh failures, overdue handoffs and the next action
 for each owner. Group repeated visibility limits by cause. Keep the full
-inventory available for reconciliation, including work outside the route.
+inventory available for reconciliation.
 
 ### Review evidence
 
-- Inspect exact message metadata with `msg status ID`. Each recipient collects its original bodies with `msg inbox --include-body` from its bound session. Follow the existing handling and retention rules.
+- Inspect an exact message with `msg peek ID`. Each recipient collects its original bodies with `msg inbox` from its bound session. Follow the existing handling rules.
 - Review gaps in closed work in batches. Start with existing work evidence, then check published source and delivery receipts for the work ID. Use an ordinary Outcome note for useful historical context. For new work, record the integrated revision and use the existing CI, release, or runner receipt for that revision. Report closed evidence gaps in delivery audits.
 - The review records durable questions and each owner's latest answer reference without answer text. Keep these separate from local markers and exact native prompt visibility. Codex history and coarse state can leave the live prompt unknown. Verify the exact prompt with its owner or report the missing evidence and preserve its guard.
 - Native queue reads are separate from the durable inbox. Check worker lineage under the actual parent. The slot's verified observations, previously verified observations and persisted archive-read progress describe different coverage. Report partial lineage, unavailable worker queues and refused acknowledgments under their owning parent, with a reason and next boundary.
-- Read [the review reference](https://github.com/andornaut/coordination-kit/blob/v18.0.0/docs/reference/review.md) for recorded fields and observation limits.
 
 ### Review pass
 
-1. Inventory open messages and ready handoffs for every registered game, kit and coordinator role, including roles outside the route. Include verified workers through supported queue reads and parent evidence. An idle session can still have a backlog.
-2. Work from exact originals and owner dispositions. Prioritize user replies and dependency unblockers, then process independent work. Verify each retained item’s reason, owner and next boundary.
-3. Use the existing owner pull or handoff for unread, unconfirmed or ambiguous cases. Send new confirmed unblockers with `msg send --intent unblock`. Existing wake deduplication and recipient guards apply. Reconcile ambiguity before any retry and preserve guarded originals.
+1. Inventory open messages and ready handoffs for every registered game, kit and coordinator role. Include verified workers through supported queue reads and parent evidence. An idle session can still have a backlog.
+2. Work from exact originals and owner dispositions. Prioritize user replies and dependency unblockers, then process independent work.
+3. Use the existing owner pull or handoff for unread, unconfirmed or ambiguous cases. Send new confirmed unblockers with `msg send`. Existing wake deduplication and recipient guards apply. Reconcile ambiguity before any retry and preserve guarded originals.
 4. Surface pending user decisions through their owning session's structured prompt. Preserve unanswered questions, source holds and independent work. Never answer or cancel another owner's question, interrupt or restart its turn, or treat silence as a decision. Route release failures and cross-role dependencies to the role that can resolve them.
-5. Escalate retained items past their stated next boundary in one packet per owner. Include each exact ID, blocker and next action. Reuse that packet while those facts are unchanged. Ask owners to close finished or stalled jobs after preserving diagnostics. Retain protected live resources and unresolved ownership.
+5. Escalate open items and watchdog wake failure reports in one packet per owner. Include each exact ID, blocker and next action. Reuse that packet while those facts are unchanged. Ask owners to close finished or stalled jobs after preserving diagnostics. Retain protected live resources and unresolved ownership.
 6. Close the input notice after handling it. Link existing dispositions on the original messages, work records or accepted successors. Record a new receipt only for a result the existing records cannot express.
 7. Report current counts from Coordination Kit and name each unresolved item's owner and next boundary. Include unavailable scopes. Claim a fully drained backlog only when no open messages remain and visibility is complete.
 
@@ -199,10 +190,9 @@ Keep `var/handoffs/` at or below 1 GB across all owners. Store app handoff recei
 `var/handoffs/apps/<app-id>/` and link exact revisions, outcomes and durable decisions. Keep
 design decisions in their owning records. Use a [verified reference](../design/game-policies.md#resource-cleanup)
 when the consumer can use one. Run `npm run handoffs:check` from the coordinator checkout at existing
-reviews. It reports handoff usage by owner, the largest work evidence and transaction
-folders, and evidence by owner in the configured external state root. It counts
-`var/`, `.coordination-kit/` and that external root toward the 8 GB cleanup threshold.
-Include any additional storage locations once. The check returns a failure when
+reviews. It reports handoff usage by owner and the largest work evidence and transaction
+folders. It counts `var/` and `.coordination-kit/` toward the 8 GB cleanup threshold.
+Include `.delivery-kit/`, `.workspace-kit/` and any additional storage locations once. The check returns a failure when
 handoffs exceed 1 GB or the directories cannot be measured. Route the largest spent
 directories to their owners during the same review, even when storage is below the
 threshold. This check adds no delivery gate.
@@ -220,12 +210,12 @@ records. A folder name or historical reference alone is insufficient. Verify any
 owner. Remove closed derived payloads and unassociated files with no verified current use, including
 copies under old handoff names. Preserve unique unshipped work, unresolved questions and active holds.
 
-Use `store history prune` to preview eligibility and peak allocated
+Use `store prune` to preview eligibility and peak allocated
 space without creating files. Pass `--account-path` for each bookkeeping location outside the
 Kit's managed roots, including any existing external backup and restore locations. Check that
 the plan preserves live work, unresolved originals, decisions, holds, runner cursors and current
-deduplication keys. Apply at a verified idle and drained boundary with the same paths,
-`--plan-sha256` from the preview and the existing approval reference. If interrupted, retry the
+deduplication keys. Apply at a verified idle and drained boundary with
+`store prune --apply --plan-sha256 SHA256` and the same paths. If interrupted, retry the
 exact plan using the same paths. Check the selected journal and keep the compact result.
 
 #### Transaction scratch
@@ -274,46 +264,47 @@ with a forward slash, such as `ada-the-navigator/tech`.
 
 Each role keeps its exact conversation IDs and one shared edit worktree. Native cwd stays at the game root, or the games-workspace checkout for shared roles. Every role's window belongs in `codex-games` or `claude-games`. A game role's window is the first word of the game's `coordination-kit.json` name plus the role (`ada-tech`, `archie-art`, `chibi-gameplay`). The coordinator uses `games-workspace`. Kit windows use their registered role names. Windows are alphabetical. Moving windows preserves processes and does not activate a role.
 
-The coordination-kit registry resolves each role through its optional harness override, otherwise the registry default. Handoffs select explicit games and any included kit roles or the games-workspace coordinator. Unselected roles retain their existing owners.
+The coordination-kit registry records each role's effective harness: the harness it first joined from, changed only by `handoff complete`. Handoffs select explicit games and any included kit roles or the games-workspace coordinator. Unselected roles retain their existing owners.
 
 ### Start and stop the workspace
 
 Use the Node version in `.nvmrc`. From the games-workspace checkout,
-`npm start` uses the pinned Workspace Kit launcher. Rerun it after a reboot,
+`npm start` runs the pinned `workspace-kit start`. Rerun it after a reboot,
 a crash or a partial start to resume the same conversations. It reads each
-role's effective harness from the registry, including per-role overrides.
+role's effective harness with `coordination-kit role list`.
 
 ```bash
 npm start
-npm start -- --role games-workspace --role art-kit
+npm start -- games-workspace art-kit
 npm start -- --harness claude
 ```
 
-Set `deliveryStartup.<app>` in [workspace-kit.json](../../workspace-kit.json)
-to `external` when another service or operator starts the runner. Startup then
-resumes the role without inspecting or changing that runner. Use `coordinator`
-to manage runner startup here. Startup manages only apps explicitly set to
-`coordinator` that have a registered bus owner.
+[workspace-kit.json](../../workspace-kit.json) sets `delivery.managed` to
+`true`: a full `npm start` starts the root Delivery Kit runner when it is
+missing and `npm stop` stops it after it drains. Set it to `false` when another
+service or operator starts the runner. `delivery.notify` sends every game's
+delivery messages to `games-workspace` as well as the game's Tech.
 
-- The pinned Workspace Kit resumes each role on its registered harness. Live panes are preserved, only missing or dead slots start, and blocked slots are reported without changes.
-- `--role ROLE` (repeatable) limits the roles, and limits runners to games whose bus owner is selected. `--harness claude|codex` only asserts the registry: start refuses when any selected role resolves to another harness. A harness change goes through the [game-handoff](../../skills/game-handoff/SKILL.md) skill.
-- On each Claude slot it launches, start confirms only the exact "Loading development channels" prompt (option 1 highlighted, `server:delivery-kit-monitor` listed, no draft text) within 60 seconds. A directory-trust prompt or any other prompt is reported for the user to answer.
-- Delivery Kit uses each app's configured active `operations.<app>.busOwner` for runner attribution. Workspace Kit starts missing runners with both native session variables unset. Each start verifies the Delivery Kit receipt, running PID, both singleton locks and supported coordinator CLI.
-- Workspace metadata sets `deliverySshAgent: "checkout"` to use the checkout's SSH configuration with `SSH_AUTH_SOCK` unset. `"desktop"` uses `/run/user/<uid>/gcr/ssh`. `"inherit"` keeps the caller's socket and is the default.
-- The output has one line per role (harness, slot state, action) and per runner (PID, action). It exits nonzero when any role or runner is blocked.
+- Workspace Kit starts each role on its registered harness. Live panes are preserved, only missing or exited sessions start, and blocked sessions are reported without changes. Before each launch it runs `coordination-kit role check ADDRESS`; a role that fails it is blocked. A role with no conversation is `unbound` and skipped.
+- Positional addresses limit the roles: `APP` selects every role of a game and `APP/ROLE` one role. A start with addresses leaves the runner and the wake pause alone. `--harness claude|codex` only asserts the registry: start refuses when any selected role resolves to another harness. A harness change goes through the [game-handoff](../../skills/game-handoff/SKILL.md) skill.
+- On each Claude session it launches, start confirms only the exact "Loading development channels" prompt (option 1 highlighted, `server:coordination-kit` listed, no draft text) within 60 seconds. A directory-trust prompt or any other prompt is reported for the user to answer.
+- Workspace Kit runs the root Delivery Kit as `start --root ROOT` with one `--notify` per `delivery.notify` entry and no Delivery Kit or Coordination Kit environment variables. It keeps a verified running runner and reports it as `kept`, `started` or `blocked`.
+- `delivery.sshAgent: "checkout"` runs the runner with `SSH_AUTH_SOCK` unset, so the checkout's SSH configuration applies. `"desktop"` uses `/run/user/<uid>/gcr/ssh`. `"inherit"` keeps the caller's socket and is the default.
+- `start` and `stop` print one JSON report with `sessions`, `runner` and `wakes`. They exit 1 when an entry is blocked, 2 for a usage error and 3 for a refusal such as an unknown address.
 
-Start preserves incumbent runners and their gates. Registry, harness selection,
+Start preserves an incumbent runner and its gates. Registry, harness selection,
 delivery control and role holds are managed by their respective commands.
 
 Run `npm stop` before rebooting or to put the workspace idle. It pauses automatic
-agent wakes, requests a drained stop from managed runners and asks registered
+agent wakes, requests a drained stop from the managed runner and asks registered
 frontends to exit gracefully. Messages keep queueing, and known pending prompts
-stay open. If a lane or frontend remains active, check it and retry.
+stay open. `npm stop -- ADDRESS` exits only the selected sessions and leaves wakes
+and the runner alone. If the runner or a frontend remains active, check it and retry.
 A successful full `npm start` resumes automatic wakes on the existing bindings.
 
 ### Inspect and resume
 
-Run from the primary games-workspace checkout or pass its path with `--root`. Use `--role` to narrow the check.
+Run from the primary games-workspace checkout or pass its path with `--root`. Pass addresses to narrow a command.
 
 `workspace-kit.json` sets `sessions.remoteControl` to `true` and no title
 prefix, so each Claude Remote Control title is the role's window name, such as
@@ -322,38 +313,42 @@ kits and coordinator under `games-workspace`. A changed title applies on the
 next authorized Claude resume.
 
 ```bash
-./node_modules/.bin/workspace-kit check --role games-workspace --role art-kit
-./node_modules/.bin/workspace-kit brief --role games-workspace
+./node_modules/.bin/workspace-kit check
+./node_modules/.bin/workspace-kit status games-workspace art-kit
+./node_modules/.bin/workspace-kit brief games-workspace
 ```
 
-- `check` reports registered slots and local blockers. It exits nonzero when it reports a blocker.
+- `check` covers configuration only: `workspace-kit.json` with its role catalog, the kits installed at the root and their peer ranges, a window for each registered role and the notify addresses. It also runs `coordination-kit check` and `delivery-kit check`. It exits 1 when it lists problems.
+- `status` covers runtime only: each session's pane and conversation, `coordination-kit role check`, the wake pause and the runner. It always exits 0.
 - By default, `brief` writes the generated orientation artifact without delivery. Include it once in a new role's initial HOLD request after its registry entry is verified, or in an existing handoff activation packet.
-- `brief --dispatch --role ROLE` completes previously unsent startup orientation after exact native identity verification for the live effective owner. It sends the brief with `msg send` under the caller's registry binding, which stores it and wakes the recipient. `--held` remains artifact-only. Do not use it for initial HOLD or handoff activation packets.
-- `resume` preserves live panes and resumes only eligible missing/dead slots. A fresh resume briefly waits for the exact launched identity and sends one orientation with `msg send`. On timeout it reports the guarded `brief --dispatch` follow-up. An ambiguous send reports the original ID to inspect before retrying. `--held` suppresses standalone orientation for held preparation, including newly registered roles. Include the artifact once in the HOLD or activation packet. Another harness also needs `--harness TARGET`, asserting caller-verified source HOLD.
-- `resume --new` starts Claude slots with `claude --session-id ID`, creating the conversation for a newly registered ID. Later launches resume it. It refuses Codex slots.
+- `brief --send ADDRESS` completes previously unsent startup orientation after `coordination-kit role check` verifies the live session. It sends the brief with `msg send --key`, so a retry returns the stored original. `--no-brief` remains artifact-only. Do not use `--send` for initial HOLD or handoff activation packets.
+- `start ADDRESS` preserves live panes and launches only missing or exited sessions. A fresh launch briefly waits for the exact launched identity and sends one orientation with `msg send --key`. On timeout it reports the `brief --send` follow-up. `--no-brief` skips the role check, sends no orientation, leaves the runner alone and leaves wakes paused for held preparation. Include the artifact once in the HOLD or activation packet. Another harness also needs `--harness TARGET` with `--no-brief`.
+- `start --new` starts Claude sessions with `claude --session-id ID`, creating the conversation for its registered ID. Later launches resume it.
 - `--handoff-marker TEXT` preserves the original marker separately from the bounded role marker.
 
-Local inspection does not prove native project identity, pending-question state, quota or an effective Remote Control connection. The helper never selects ownership, activates work, stops frontends or changes a runner/daemon.
+Local inspection does not prove native project identity, pending-question state, quota or an effective Remote Control connection. `check`, `status` and `brief` never select ownership, activate work, stop frontends or change the runner.
 
 ### Prepare fresh handoff destinations
 
 Every Claude ↔ Codex handoff starts one fresh root conversation for each selected role. The checkpoint and durable work records supply its context. The outgoing sessions remain held until the new sessions activate. After verified source exit, future transfers have no dependency on either harness's old conversation history.
 
-1. For a prepared handoff, record the handoff ID, scope, current registry revision, and each role's source ID and previous destination ID in its handoff evidence. Record every fresh ID before launch or registry mutation. For Codex, create an empty persistent root thread in the existing native project and role root using the [native creation transaction](../../skills/game-create/contracts.md#native-identity-transaction). For Claude, reserve a fresh UUID and use the [new-session launch path](../../skills/game-create/contracts.md#claude-path).
-2. Use the installed `updateRegistry` API to replace only the selected roles' inactive `conversations[TARGET]` IDs in one revision-checked update. Verify that each destination differs from its source and previous destination, is unique across the registry, and leaves the effective source binding, worktree and hold unchanged. On a revision conflict, re-read and reconcile the exact scope and source bindings before proceeding.
-3. Check the selected roles with `./node_modules/.bin/workspace-kit check --role ROLE --harness TARGET --held`. If an old destination occupies the canonical pane, verify its recorded identity and idle exit before clearing the slot. Preserve any live turn, pending prompt or draft and report that blocker. Launch the fresh IDs with `./node_modules/.bin/workspace-kit resume --role ROLE --harness TARGET --held --handoff-marker ID`. Add `--new` for the first Claude launch only. After ambiguity, verify the native launch before retrying and resume only the fresh ID recorded for this handoff.
+<!-- CLEANUP (added 2026-12-17): drop the manual Codex launch in step 2 once Workspace Kit's `start --new` launches Codex targets that have no registered conversation. -->
+
+1. For a prepared handoff, record the handoff ID, scope and each role's source ID in its handoff evidence. Inspect the selected roles with `./node_modules/.bin/workspace-kit status ADDRESS`. If an old destination occupies the canonical pane, verify its recorded identity and idle exit before clearing the pane. Preserve any live turn, pending prompt or draft and report that blocker.
+2. Launch one fresh target conversation per role. For Claude, run `./node_modules/.bin/workspace-kit start ADDRESS --harness claude --no-brief --new`; it reports the new conversation as unregistered. For Codex, launch Codex by hand in the role's tmux window and working directory with Remote Control, because Workspace Kit cannot yet launch an unregistered Codex target.
+3. In each fresh destination conversation, run `ck join ADDRESS` while the handoff is open. It registers the conversation as the role's target-harness binding and starts no session; the role stays on its source harness until `handoff complete`. A destination already bound to another role is refused `caller-bound`. Record the registered ID. After `handoff complete`, exit each hand-started Codex destination at an idle boundary and relaunch it with `./node_modules/.bin/workspace-kit start ADDRESS`, which resumes the registered conversation with its wake channel.
 4. Supply the exact role and handoff ID, current checkpoint location, and the instruction to stay held. The checkpoint links approved work, branches and proof, unresolved original messages, questions and holds. Obtain the fresh conversation's acceptance before switching the harness.
 
 ### Verify and complete a handoff
 
 1. Verify native identities, source HOLDs, checkpoints, owned jobs and pending questions. Commit unfinished work to named branches and preserve all independent holds. Keep current checkpoints concise. Archive superseded state unchanged in sibling history before removing obsolete receipts.
 2. Use the fresh destination IDs recorded for this handoff. A retry may reuse the matching live panes or resume these exact IDs. Verify effective Remote Control separately from launch flags and actual receipt. Leave directory-trust prompts to the user, including when No or exit is the default.
-3. Obtain each target's exact marker/role/ID acceptance before selecting its harness. Reconcile matching existing acceptance on retries instead of repeating activation. Delivery acceptance alone is not handling.
-4. The currently bound coordinator applies scoped `coordination-kit harness select` with a fresh expected registry revision, then the target validates configuration and scoped readiness. If the coordinator moves, its source applies selection and its target registers after selection. Verify that the route host's resident uses the effective target adapter and socket. Preserve delivery controls, route and cadence.
+3. Obtain each target's exact marker/role/ID acceptance before completing the handoff. Reconcile matching existing acceptance on retries instead of repeating activation. Delivery acceptance alone is not handling.
+4. The coordinator runs `ck handoff complete ID`, which makes the target harness effective for every role in the handoff, releases the handoff holds and wakes each role once. `handoff-target-unbound` means a role has no target conversation yet; run `join` in its destination first. Then the target runs `ck role check ADDRESS`. Preserve delivery controls and cadence.
 5. If the coordinator moves, after activation address COMPLETE to the exact outgoing conversation, using its verified idle pane when needed. Include the handoff IDs, registry revision and a shared exit receipt path under the handoff checkpoint. The role address now routes to the incoming coordinator, and the outgoing conversation has lost permission to send as the role. The outgoing coordinator replies in the shared receipt. Preserve pending questions and drafts if a conversation is guarded.
 6. Exit held source frontends through their supported idle exit. Record the source roles exited, any blocked exits and owned MCP cleanup. If the coordinator moves, its source writes that evidence before exiting last. The bound coordinator independently checks each selected source frontend for an actual exit before marking the handoff completed. Keep scheduled review coverage pending until actual receipt at the next genuine review. Preserve runners, their gate containers and unrelated services.
 
-If the target lacks quota, leave explicitly prepared targets idle and keep routing unchanged. If the source cannot act, the target coordinator may run the [recovery prepare](../../skills/game-handoff/SKILL.md#recovery-prepare-source-cannot-act) with the user's approval. A handoff never starts tests, builds or releases merely to move ownership.
+If the target lacks quota, leave explicitly prepared targets idle and keep routing unchanged. If a source session has ended, any bound session or the operator marks its role ready with `ck handoff ready ADDRESS`, recorded as the caller; see the [recovery prepare](../../skills/game-handoff/SKILL.md#recovery-prepare-source-cannot-act). A handoff never starts tests, builds or releases merely to move ownership.
 
 ## Rename the coordinator
 
@@ -361,37 +356,35 @@ For a display-name change, update the conversation and project labels, tmux
 window, skills and documentation. Keep the registry ID and checkout path
 stable. A display-name change needs no outage.
 
-For a public role rename, first qualify the released Coordination Kit, App
-Coordinator and Delivery Kit together. Check that the launcher still finds the
-same conversation and that delivery reports and reviews resolve their existing
-stored role keys. At the maintenance boundary, publish the address through
-Coordination Kit with the current registry revision.
+To rename the coordinator, rename its app; `coordinator` follows.
 
-```bash
-node "$CK" --root "$COORDINATOR_ROOT" role rename "$CURRENT_ROLE" "$NEW_ROLE" \
-  --apply --expect-revision "$REGISTRY_REVISION"
-```
+1. Finish or cancel any open handoff of the coordinator.
+2. From the coordinator's session or a plain shell, run `ck rename OLD NEW`. It
+   renames the app in `coordination-kit.json`, sets `coordinator`, records
+   `"renamed": {"OLD": "NEW"}`, renames the registry key with its bindings and
+   moves `.coordination-kit/handoffs/OLD/`.
+3. Commit `coordination-kit.json`.
+4. Run `ck join` in the coordinator's session.
 
-Check the new address in the launcher, inbox and pending decisions. Confirm
-that public commands reject the old address. Keep the stored work and report
-references and verify the next scheduled review and delivery events.
+History recorded under the old name reads under the new one. Update scripts,
+briefs and other kits' configuration that name the old ID.
 
 For a repository and checkout rename, prepare everything before opening one
 maintenance window:
 
 1. Confirm the destination names and paths. Inventory the registered roles,
-   active workers, runner owners, launch roots, Git remote, review and delivery
-   routes, and any absolute references to the checkout. Record the current
-   registry revision, journal head, runner controls and ingest cursors.
+   active workers, launch roots, Git remote, delivery recipients and any
+   absolute references to the checkout. Record the current registry revision,
+   journal head and runner controls.
    Use the current owner or operator's confirmation for custody. Carry forward
    old records and unresolved work while checking today's processes and writes.
-2. Rehearse the checkout move on a disposable copy using the exact supported
-   Coordination Kit rebind procedure. Verify access to the same journal,
-   original messages, work, holds, pending decisions and handoffs. Keep
-   external state in place. If the public address changes too, rehearse both
+2. Rehearse the checkout move on a disposable copy. Verify access to the same
+   journal, original messages, work, holds, pending decisions and handoffs.
+   Kit state in `.coordination-kit/`, `.delivery-kit/` and `.workspace-kit/`
+   moves with the checkout. If the public address changes too, rehearse both
    operations together. Qualify the reversal before booking the outage.
 3. At the window, quiesce the affected writers, preserve pending prompts and
-   drafts, and drain the affected runners through their supported lifecycle.
+   drafts, and drain and stop the root runner through its supported lifecycle.
    Verify that the old processes and locks are gone. Leave unrelated
    applications and shared infrastructure running.
    When an approved pause affects a shared Codex endpoint, use the ephemeral
@@ -399,17 +392,15 @@ maintenance window:
    Remote Control and continuing local access for unrelated sessions. Restore
    Remote Control if the move cannot begin, and verify it is connected before
    closing the window.
-4. Move and rebind the checkout with writers stopped through destination
-   verification. If a check fails before the new binding is published, restore
-   the original checkout and cancel the prepared move using the rehearsed
-   procedure. After publication, keep writers fenced and recover at the new
+4. Move the checkout with writers stopped through destination verification.
+   If a check fails, restore the original checkout using the rehearsed
+   procedure. After the move, keep writers fenced and recover at the new
    checkout.
 5. Rename the GitHub repository if in scope and update the remote and absolute
-   launch references. Start the same registered roles and runner lanes using
-   the verified paths. Check pending records, session identities, runner
-   singleton locks, schedules and delivery controls. Verify the next genuine
-   review and departure before removing temporary aliases and relocation
-   material.
+   launch references. Start the same registered roles and the root runner
+   using the verified paths. Check pending records, session identities, runner
+   singleton locks, schedules and delivery controls. Verify the next delivery
+   before removing temporary aliases and relocation material.
 
 Keep unrelated kit releases and delivery repairs on their own schedules.
 
@@ -447,24 +438,25 @@ unresolved hold can keep the checkout at its original location.
 
 ## This repository
 
-| Path                                | Committed | Contents                                                                                  |
-| ----------------------------------- | --------- | ----------------------------------------------------------------------------------------- |
-| `README.md`                         | yes       | Project overview and documentation links                                                  |
-| `workspace-kit.json`                | yes       | Session namespace, window names and per-app runner startup responsibility                 |
-| `coordination-kit.json`             | yes       | Workspace configuration for games, kits, shared role names and the review schedule        |
-| `roles.json`                        | yes       | Role catalog and startup brief inputs                                                     |
-| `docs/`                             | yes       | Workspace runbooks, shared policy, design and work history                                |
-| `scripts/`                          | yes       | Handoff storage check                                                                     |
-| `skills/`                           | yes       | Coordinator-local skills for game creation, handoff, session recovery and status          |
-| `tests/container/`                  | yes       | Isolated source check wrappers                                                            |
-| `Makefile`                          | yes       | `make check` and `make lint` entry points                                                 |
-| `package.json`, `package-lock.json` | yes       | The pinned delivery-kit and coordination-kit releases                                     |
-| `node_modules/`                     | no        | The installed delivery-kit and coordination-kit                                           |
-| `.worktrees/`                       | no        | Worktrees for changes to this repository                                                  |
-| `.coordination-kit/`                | no        | Native bindings, review route, live checkpoints, channel config and coordination journal. |
-| `var/`                              | no        | Historical evidence and each game's runner state (`apps/<app>/bus/`).                     |
-| `.claude/`                          | no        | Harness-local files and the `skills` link to `skills/`                                    |
-| `.agents/`                          | no        | Harness-local files and the `skills` link to `skills/`                                    |
+| Path                                | Committed | Contents                                                                                            |
+| ----------------------------------- | --------- | --------------------------------------------------------------------------------------------------- |
+| `README.md`                         | yes       | Project overview and documentation links                                                            |
+| `workspace-kit.json`                | yes       | Session namespace, window names, delivery runner management and the role catalog for startup briefs |
+| `coordination-kit.json`             | yes       | Workspace configuration: games, kits, the workspace app, roles and the coordinator                  |
+| `docs/`                             | yes       | Workspace runbooks, shared policy, design and work history                                          |
+| `scripts/`                          | yes       | Handoff storage check                                                                               |
+| `skills/`                           | yes       | Coordinator-local skills for game creation, handoff, session recovery and status                    |
+| `tests/container/`                  | yes       | Isolated source check wrappers                                                                      |
+| `Makefile`                          | yes       | `make check` and `make lint` entry points                                                           |
+| `package.json`, `package-lock.json` | yes       | The pinned Coordination Kit, Delivery Kit and Workspace Kit releases                                |
+| `node_modules/`                     | no        | The installed kits                                                                                  |
+| `.worktrees/`                       | no        | Worktrees for changes to this repository                                                            |
+| `.coordination-kit/`                | no        | Native bindings, live checkpoints, wake and channel state, artifacts and the coordination journal   |
+| `.delivery-kit/`                    | no        | Root runner state and each game's bus (`apps/<app>/bus/`)                                           |
+| `.workspace-kit/`                   | no        | Workspace Kit locks, generated briefs and Claude frontend launch configuration                      |
+| `var/`                              | no        | Historical evidence, handoff receipts and transaction scratch                                       |
+| `.claude/`                          | no        | Harness-local files and the `skills` link to `skills/`                                              |
+| `.agents/`                          | no        | Harness-local files and the `skills` link to `skills/`                                              |
 
 See [where state lives](../design/architecture.md#where-state-lives) for runtime state and backup locations.
 
@@ -474,6 +466,7 @@ Run `make check` locally and in CI for ShellCheck and Markdown lint. The Node
 container installs the pinned dependencies with lifecycle scripts disabled.
 Husky runs lint-staged with Prettier on the host.
 
-On the configured workspace, use `workspace-kit check` to inspect registered
-session slots and `delivery-kit check-config` to validate the delivery layout.
+On the configured workspace, use `workspace-kit check` to validate the
+configuration and kit installs, which also runs `coordination-kit check` and
+`delivery-kit check`, and `workspace-kit status` to inspect sessions.
 Use the installed binaries in `node_modules/.bin` from the primary checkout.

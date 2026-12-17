@@ -6,13 +6,11 @@ workspace's installation and registration steps, see [Workspace setup](../guides
 
 ## Choose a setup
 
-| Need                                                      | Minimum setup                    |
-| --------------------------------------------------------- | -------------------------------- |
-| Durable work, decisions, messages and handoffs            | Coordination Kit                 |
-| Scheduled or ad hoc delivery for one or more apps         | Delivery Kit                     |
-| Delivery tied to registered operators, events and reviews | Coordination Kit + Delivery Kit  |
-| Managed agent sessions and recovery, even for one app     | Coordination Kit + Workspace Kit |
-| Managed sessions and delivery lanes from one workspace    | All three kits                   |
+| Need                                              | Minimum setup                   |
+| ------------------------------------------------- | ------------------------------- |
+| Durable work, decisions, messages and handoffs    | Coordination Kit                |
+| Scheduled or ad hoc delivery for one or more apps | Coordination Kit + Delivery Kit |
+| Managed agent sessions, recovery and delivery     | All three kits                  |
 
 Start with the [kit setup links](../../README.md#choose-a-setup) or group apps that
 share operators and policies in one workspace. Each app keeps its own Git
@@ -21,46 +19,43 @@ Game Kit and Art Kit are optional game development libraries.
 
 ## Responsibility boundaries
 
-| Component        | Owns                                                                                                                                       |
-| ---------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
-| Coordination Kit | The role registry and durable records for work, messages, decisions, holds and handoffs. It builds review briefs and routes notifications. |
-| Delivery Kit     | Lane schedules, delivery requests, isolated gates, exact-commit pushes and observation of CI and deployment.                               |
-| Workspace Kit    | Planning, starting and recovering registered agent sessions. It starts Delivery Kit runners for explicitly delegated lanes.                |
-| Games Workspace  | The three games' role configuration, shared policy, schedules and operational coordination.                                                |
-| App repository   | Product design, source, gate commands and the CI workflow that builds its release artifact.                                                |
+| Component        | Owns                                                                                                                                                                          |
+| ---------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Coordination Kit | The role registry and durable records for work, messages, decisions, holds and handoffs. It sends wakes and wake failure reports.                                             |
+| Delivery Kit     | One root runner per workspace: schedules, delivery requests, isolated gates, exact-commit pushes, observation of CI and deployment, and delivery messages.                    |
+| Workspace Kit    | Starting, stopping and recovering registered agent sessions and their startup briefs. It starts and stops the workspace's Delivery Kit runner when `delivery.managed` is set. |
+| Games Workspace  | The three games' role configuration, shared policy, schedules and operational coordination.                                                                                   |
+| App repository   | Product design, source, gate commands and the CI workflow that builds its release artifact.                                                                                   |
 
 ### Interface rules
 
-- Standalone Delivery Kit gets its lanes from `delivery-workspace.json`.
-  Every lane uses its app's `delivery-kit.json` for checks and delivery.
-- A coordinated installation selects an adapter in `delivery-adapter.json`.
-  The adapter reads the Coordination Kit registry, checks the configured
-  active bus owner and hold state, and forwards events and reviews. Routine
-  local calls rely on the trusted workspace. One app can use Delivery Kit's
-  adapter with a single registered operator.
-- Games Workspace selects Workspace Kit's packaged adapter. It checks the
-  workspace's admission state and delegates to Delivery Kit's adapter. A
-  selector change affects every resident using the path. Follow the
+- Delivery Kit reads the apps from `coordination-kit role list`. Every app
+  whose checkout holds `delivery-kit.json` is a delivery app, and one root
+  runner schedules them all. Each `delivery-kit.json` names its `app` and
+  `name`. Delivery Kit is installed only at the workspace root.
+- The runner sends each delivery event as a Coordination Kit message from
+  `delivery-kit` to the app's default role (Tech) and to each `--notify`
+  address. Routine local calls rely on the trusted workspace.
+- Workspace Kit uses only the Coordination Kit and Delivery Kit CLIs. It reads
+  roles and bindings with `role list`, guards each launch with `role check` and
+  runs the root Delivery Kit. Follow the
   [runner replacement procedure](../guides/operations.md#update-a-runner).
-- Give each review route one caller. Use an operator invocation, an existing
-  scheduler or a configured Delivery Kit lane. Coordination Kit owns the review
-  regardless of the caller.
 
 ## Coordinator naming and migration
 
 [**Workspace Kit**](https://github.com/andornaut/workspace-kit) is the
 reusable tool. **games-workspace** is this instance for our three games. Its
 coordinator uses the public role address for commands and a stable registry
-key for existing work, checkpoints and delivery routes.
+key for existing work, checkpoints and delivery recipients.
 
 The [rename runbook](../guides/operations.md#rename-the-coordinator) covers
-label changes, publishing a role address and moving the live checkout.
+label changes, renaming the coordinator app and moving the live checkout.
 
 ## Current game workspace
 
-Workspace Kit starts registered roles and any delegated Delivery Kit lanes.
-Agents use the shared Coordination Kit inbox. Each game has one resident
-runner. GitHub Actions
+Workspace Kit starts registered roles and the workspace's root Delivery Kit
+runner. Agents use the shared Coordination Kit inbox. One root runner delivers
+every game. GitHub Actions
 builds and deploys each admitted game commit to Cloudflare.
 
 ## Projects
@@ -72,25 +67,27 @@ builds and deploys each admitted game commit to Cloudflare.
 | Ada the Navigator | [ada-the-navigator](https://github.com/andornaut/ada-the-navigator) | Game                                                           |
 | art-kit           | [art-kit](https://github.com/andornaut/art-kit)                     | Raster, frame, font and Aseprite export primitives             |
 | game-kit          | [game-kit](https://github.com/andornaut/game-kit)                   | Shared TypeScript runtime, input, layout and Phaser adapters   |
-| delivery-kit      | [delivery-kit](https://github.com/andornaut/delivery-kit)           | Scheduled and ad hoc delivery, with optional review triggers   |
+| delivery-kit      | [delivery-kit](https://github.com/andornaut/delivery-kit)           | Scheduled and ad hoc delivery                                  |
 | coordination-kit  | [coordination-kit](https://github.com/andornaut/coordination-kit)   | Role registry, coordination store, messaging, harness adapters |
 | workspace-kit     | [workspace-kit](https://github.com/andornaut/workspace-kit)         | Session planning, startup and orchestration across apps        |
 
 Games consume kits as dev dependencies pinned to GitHub release tarballs.
+Delivery Kit is pinned only at the games-workspace root.
 
 ## Roles and sessions
 
 Every game has three permanent roles, Art, Gameplay and Tech. Each registered kit has one role, and the workspace has one coordinator. Each role is a long-running agent session (Claude or Codex) with its own Git worktree in the owning repository's ignored `.worktrees/` directory.
 
 - Art and Gameplay design and build within their scope on their own branches.
-- Tech owns the game's `main`, integrates reviewed work and supplies checked source and pins. The active bus owner is named in the registry. The coordinator takes over bus operations only after a verified transfer.
+- Tech owns the game's `main`, integrates reviewed work and supplies checked source and pins. Tech is each game's default role and receives its delivery messages. The coordinator takes over delivery operations only after a verified transfer.
 - Kit roles own their kit's source, interfaces, checks and releases.
 - The games-workspace coordinator owns shared policy, routing, the registry, the scheduled reviews and the status audit. It coordinates; it does not implement game or kit work.
 
 Substantive work goes to short-lived workers, each in its own worktree and branch. The parent role reviews and integrates their results.
 
-The [role catalog](../../roles.json) defines roles, scopes and boundaries.
-Workspace Kit uses it to build startup briefs.
+The role catalog in `briefs` of [workspace-kit.json](../../workspace-kit.json)
+defines roles, scopes and boundaries. Workspace Kit uses it to build startup
+briefs.
 
 ## coordination-kit: how roles talk and keep records
 
@@ -100,17 +97,17 @@ conversations and worktrees. The file journal owns live work and message state,
 and Coordination Kit rebuilds query indexes from it.
 
 `msg send` stores the original before attempting a guarded wake. `msg inbox`
-records delivery when the recipient collects it. The recipient then records
-handling or retains the original with an owner, reason and next boundary.
+records delivery when the recipient collects it. The recipient then closes it
+with `msg close` or `msg transfer`.
 Native prompt visibility and durable decision state are separate observations.
 Use the [operations guide](../guides/operations.md#role-messaging) for commands
 and the [retention policy](game-policies.md#message-retention) for closure.
 
 ## delivery-kit: how games ship
 
-Each resident runs the Delivery Kit installed in its game checkout. It gates and
-pushes the exact local `main` commit, watches hosted CI and deployment, and
-forwards events through the workspace adapter. The
+One root runner runs the Delivery Kit installed at the games-workspace root.
+For each game it gates and pushes the exact local `main` commit, watches hosted
+CI and deployment, and sends delivery messages through Coordination Kit. The
 [delivery workflow](../guides/operations.md#delivery) owns the schedule,
 documentation-only path and recovery procedure.
 
@@ -131,7 +128,7 @@ The games-workspace coordinator reconciles messages and handoffs on inbox notice
 ## Ownership and authority
 
 - Only the user makes decisions. Roles ask through structured prompts with a recommendation first, and an unanswered question blocks only the work that depends on it.
-- Each role writes only its own worktree and records. Only the owner writes its work, question and hold records. The games-workspace coordinator alone writes the registry.
+- Each role writes only its own worktree and records. Only the owner writes its work, question and hold records. The registry changes only through Coordination Kit `join`, handoff and `rename` commands.
 - Delivery is never paused for polish. Required red gates, game-breaking failures and explicit user pauses are the only delivery blockers.
 - Shared product rules live in [game policies](game-policies.md); game-specific specifications stay with each game.
 
@@ -139,8 +136,7 @@ The games-workspace coordinator reconciles messages and handoffs on inbox notice
 
 Games Workspace tracks this instance's configuration, kit pins, role catalog
 and shared policy. Workspace Kit
-owns the reusable session launcher, recovery, role-brief rendering and adapter
-code. Coordination Kit owns the store and messaging implementation. Delivery
+owns the reusable session launcher, recovery and role-brief rendering. Coordination Kit owns the store and messaging implementation. Delivery
 Kit owns the delivery engine and generic workflow templates.
 
 Each game tracks its own design, assets, code, tests and delivery configuration.
@@ -153,24 +149,25 @@ Game and kit paths are relative to the coordinator checkout in `coordination-kit
 ```text
 workspace/
   games-workspace/
-    coordination-kit.json, roles.json           tracked workspace and role definitions
-    package.json, package-lock.json   tracked kit pins
-    docs/, scripts/, skills/, tests/  tracked policy, tooling and checks
+    coordination-kit.json            tracked app and role configuration
+    workspace-kit.json               tracked session, delivery and role catalog settings
+    package.json, package-lock.json  tracked kit pins
+    docs/, scripts/, skills/, tests/ tracked policy, tooling and checks
     .worktrees/                      ignored task checkouts
     node_modules/                    local installation
     .coordination-kit/               ignored coordination state
-      registry.json, route.json     native bindings and review route
-      coordination-authority.json   selects the active file authority
-      coordination/                authoritative journal and role records
-      work-protocol.json           optional pointer to external state
+      registry.json                  native bindings
+      coordination-authority.json    selects the active file authority
+      coordination/                  authoritative journal and role records
+      wake/, channel/, artifacts/    wake and channel state and artifacts
       handoffs/archies-dog-walks/tech/current.md  Tech checkpoint
-      reviews/                     scheduled review records
-      session-frontends/           generated Claude channel configuration
-    var/                             ignored delivery and historical evidence
-      apps/archies-dog-walks/bus/   runner state and delivery control
-      handoffs/                    retained evidence and checkpoint history
-        apps/archies-dog-walks/     app handoff evidence
-      transactions/                disposable handoff attempts by repository and work ID
+    .delivery-kit/                   ignored root runner state
+      apps/archies-dog-walks/bus/    game runner state and delivery control
+    .workspace-kit/                  ignored briefs and Claude frontend configuration
+    var/                             ignored historical evidence
+      handoffs/                      retained evidence and checkpoint history
+        apps/archies-dog-walks/      app handoff evidence
+      transactions/                  disposable handoff attempts by repository and work ID
   archies-dog-walks/
     delivery-kit.json                tracked game delivery configuration
     package.json, package-lock.json  tracked game dependencies and pins
@@ -181,21 +178,21 @@ workspace/
     .worktrees/coordinator/          ignored checkout path for the kit role
 ```
 
-| Location                                                                                          | Contents                                                                                                         |
-| ------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------- |
-| Each repository, tracked source                                                                   | Source, tests, checked configuration, lockfiles, design, approved work specifications and public decision lines. |
-| Each repository, ignored `.worktrees/`                                                            | Role and task checkouts. Commits belong to the owning repository.                                                |
-| Coordinator `.coordination-kit/registry.json` and `.coordination-kit/route.json`                  | Native role bindings, ownership and scheduled review routing.                                                    |
-| Coordinator `.coordination-kit/coordination/` and `.coordination-kit/coordination-authority.json` | The canonical journal, committed role records and verified authority selection.                                  |
-| Coordinator `var/apps/<app>/bus/`                                                                 | Delivery control, resident state, logs and ingest cursors.                                                       |
-| Coordinator `.coordination-kit/handoffs/` and `.coordination-kit/session-frontends/`              | Live checkpoints and generated per-conversation Claude channel configuration.                                    |
-| Coordinator `var/handoffs/`                                                                       | Review receipts, retained evidence and checkpoint history.                                                       |
-| Coordinator `var/transactions/<repository>/<work-id>/<attempt>/`                                  | Generated handoff data removed after closure and the last consumer.                                              |
-| Configured external state root, or `.coordination-kit/` when unset                                | Wake and channel state and artifacts.                                                                            |
-| Coordinator `.coordination-kit/reviews/`                                                          | Scheduled review records.                                                                                        |
-| Coordinator `var/reviews/` and `var/scratch/`                                                     | Retained review evidence and temporary output as needed.                                                         |
-| Outside the coordinator checkout                                                                  | Independent backups and restore evidence.                                                                        |
-| GitHub releases                                                                                   | Exact kit archives pinned in consumer lockfiles and verified by checksum.                                        |
+| Location                                                                                          | Contents                                                                                                                                     |
+| ------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
+| Each repository, tracked source                                                                   | Source, tests, checked configuration, lockfiles, design, approved work specifications and public decision lines.                             |
+| Each repository, ignored `.worktrees/`                                                            | Role and task checkouts. Commits belong to the owning repository.                                                                            |
+| Coordinator `.coordination-kit/registry.json`                                                     | Native role bindings and effective harnesses.                                                                                                |
+| Coordinator `.coordination-kit/coordination/` and `.coordination-kit/coordination-authority.json` | The canonical journal, committed role records and verified authority selection.                                                              |
+| Coordinator `.coordination-kit/wake/`, `channel/` and `artifacts/`                                | Wake and channel state and evidence artifacts. Every Coordination Kit record stays in `.coordination-kit/`; there is no external state root. |
+| Coordinator `.coordination-kit/handoffs/`                                                         | Live checkpoints.                                                                                                                            |
+| Coordinator `.delivery-kit/` and `.delivery-kit/apps/<app>/bus/`                                  | Root runner locks and log, and each game's delivery control, runner state, outbox and logs.                                                  |
+| Coordinator `.workspace-kit/`                                                                     | Workspace Kit locks, generated briefs and Claude frontend launch configuration.                                                              |
+| Coordinator `var/handoffs/`                                                                       | Review receipts, retained evidence and checkpoint history.                                                                                   |
+| Coordinator `var/transactions/<repository>/<work-id>/<attempt>/`                                  | Generated handoff data removed after closure and the last consumer.                                                                          |
+| Coordinator `var/reviews/` and `var/scratch/`                                                     | Retained review evidence and temporary output as needed.                                                                                     |
+| Outside the coordinator checkout                                                                  | Independent backups and restore evidence.                                                                                                    |
+| GitHub releases                                                                                   | Exact kit archives pinned in consumer lockfiles and verified by checksum.                                                                    |
 
 Commit reviewable inputs. Keep live messages, questions, holds, private evidence, native IDs,
 locks, generated runtime files and secret values out of Git. Keep credential references in an

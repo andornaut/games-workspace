@@ -3,4 +3,4 @@
 .worktrees/
 node_modules/
 var/
-/.coordination-kit/
+/.*-kit/

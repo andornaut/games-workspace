@@ -1,10 +1,30 @@
 {
-  "schema": 1,
-  "timezone": "America/Toronto",
-  "wakeMinutes": [],
-  "kits": {
+  "schema": 2,
+  "coordinator": "games-workspace",
+  "apps": {
+    "ada-the-navigator": {
+      "name": "Ada the Navigator",
+      "path": "../ada-the-navigator",
+      "roles": ["art", "gameplay", "tech"],
+      "defaultRole": "tech"
+    },
+    "archies-dog-walks": {
+      "name": "Archie",
+      "path": "../archies-dog-walks",
+      "roles": ["art", "gameplay", "tech"],
+      "defaultRole": "tech"
+    },
     "art-kit": {
       "path": "../art-kit"
+    },
+    "chibis-way-home": {
+      "name": "Chibi",
+      "path": "../chibis-way-home",
+      "roles": ["art", "gameplay", "tech"],
+      "defaultRole": "tech"
+    },
+    "coordination-kit": {
+      "path": "../coordination-kit"
     },
     "delivery-kit": {
       "path": "../delivery-kit"
@@ -12,49 +32,14 @@
     "game-kit": {
       "path": "../game-kit"
     },
-    "coordination-kit": {
-      "path": "../coordination-kit"
+    "games-workspace": {
+      "path": "."
     },
     "workspace-kit": {
       "path": "../workspace-kit"
     }
   },
-  "sharedRoles": [
-    "games-workspace",
-    "art-kit",
-    "delivery-kit",
-    "game-kit",
-    "coordination-kit",
-    "workspace-kit"
-  ],
-  "appStateRoot": "var",
-  "apps": {
-    "archies-dog-walks": {
-      "name": "Archie",
-      "path": "../archies-dog-walks",
-      "roles": [
-        "archies-dog-walks/art",
-        "archies-dog-walks/gameplay",
-        "archies-dog-walks/tech"
-      ]
-    },
-    "chibis-way-home": {
-      "name": "Chibi",
-      "path": "../chibis-way-home",
-      "roles": [
-        "chibis-way-home/art",
-        "chibis-way-home/gameplay",
-        "chibis-way-home/tech"
-      ]
-    },
-    "ada-the-navigator": {
-      "name": "Ada the Navigator",
-      "path": "../ada-the-navigator",
-      "roles": [
-        "ada-the-navigator/art",
-        "ada-the-navigator/gameplay",
-        "ada-the-navigator/tech"
-      ]
-    }
+  "renamed": {
+    "game-coordinator": "games-workspace"
   }
 }

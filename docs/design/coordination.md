@@ -1,6 +1,6 @@
 # Coordination
 
-The [role catalog](../../roles.json), startup orientation, shared tooling adoption and work protocol. See the [architecture](architecture.md) for the component boundaries.
+The role catalog (`briefs` in [workspace-kit.json](../../workspace-kit.json)), startup orientation, shared tooling adoption and work protocol. See the [architecture](architecture.md) for the component boundaries.
 
 ## Work items
 

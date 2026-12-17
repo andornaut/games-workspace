@@ -5,11 +5,11 @@ description: Recover existing game Art, Gameplay and Tech sessions and the share
 
 # Game sessions
 
-For exact-ID recovery and scope checks, read `node_modules/@andornaut/coordination-kit/skills/coordination-recovery/SKILL.md`. Use `game-handoff` for harness changes.
+For exact-ID recovery and scope checks, read `node_modules/@andornaut/coordination-kit/skills/coordination-session/SKILL.md`. Use `game-handoff` for harness changes.
 
-`ck` is `node <root>/node_modules/@andornaut/coordination-kit/dist/cli.js --root <root>` and `dk G` is `DELIVERY_KIT_ROOT=<root> node <game>/node_modules/@andornaut/delivery-kit/dist/cli.js`, where `<root>` is the games-workspace checkout. Never use npx.
+`ck` is `node <root>/node_modules/@andornaut/coordination-kit/dist/cli.js --root <root>` and `dk` is `node <root>/node_modules/@andornaut/delivery-kit/dist/cli.js --root <root>`, where `<root>` is the games-workspace checkout. Never use npx.
 
-Bring the workspace up with `npm start` from the games-workspace checkout, or `npm start -- --role ROLE` for selected roles. It resumes each role on its registry harness, confirms the configured development-channel prompt and starts missing managed runners. Use the workspace launcher for registered roles and its configured runners.
+Bring the workspace up with `npm start` from the games-workspace checkout, or `npm start -- ADDRESS...` for selected roles (`APP` for every role of a game, `APP/ROLE` for one). It resumes each role on its registry harness, confirms the configured development-channel prompt and, without addresses, starts the managed root runner when it is missing. Use the workspace launcher for registered roles and the managed root runner.
 
 ## Identity and scope
 
@@ -18,20 +18,20 @@ Bring the workspace up with `npm start` from the games-workspace checkout, or `n
 
 ## Resume existing sessions
 
-1. From the games-workspace checkout run `./node_modules/.bin/workspace-kit check` for all registered roles, or repeat `--role ROLE` to narrow the read-only inventory. Use `--root` to select a checkout. A slot is `live` when the exact frontend is present, `missing` when it has no pane or process, `dead` when its exact marked pane has exited or returned to the shell, or `blocked` when the binding is missing or ambiguous. Preserve blocked slots and report their reasons.
-2. Verify the exact native ID and cwd. `npm start -- --role ROLE` resumes eligible slots and preserves incumbent runners. A selected role can start a missing managed runner when the role is its registered bus owner. Use the [runner replacement procedure](../../docs/guides/operations.md#update-a-runner) when a runner needs an intentional replacement.
+1. From the games-workspace checkout run `./node_modules/.bin/workspace-kit status` for all registered roles, or pass addresses to narrow the read-only inventory. Use `--root` to select a checkout. It reports each session's pane and conversation and `coordination-kit role check`; a role with no conversation is `unbound`. Preserve blocked sessions and report their reasons.
+2. Verify the exact native ID and cwd. `npm start -- ADDRESS` starts missing or exited sessions and leaves the runner alone. Use the [runner replacement procedure](../../docs/guides/operations.md#update-a-runner) when a runner needs an intentional replacement.
 3. On Claude, the launcher confirms only the exact "Loading development channels" prompt with option 1 selected, the role channel listed and no draft. Report any directory-trust prompt to the user.
-4. The resumed role follows the bundled session-start verification. If a recorded decision no longer has a visible form, its owner re-prompts with the same options. The record stays pending until the user explicitly answers or cancels.
+4. The resumed role runs `ck join` and follows the bundled session verification. If a recorded decision no longer has a visible form, its owner re-prompts with the same options. The record stays pending until the user explicitly answers or cancels.
 
 ## Replace a closed games-workspace session
 
 An explicit same-harness replacement request authorizes changing the ID, nothing broader.
 
 1. Verify the old ID natively. A closed conversation does not prove its frontend or jobs stopped; the old turn must be terminal or quiescent. Preserve its checkpoint, inbox and unanswered questions.
-2. Verify the user-selected replacement's native identity, then attach it to the `games-workspace` window and verify pane markers. If the old slot is still occupied, use a separate window and do not declare two active owners.
-3. Update only this role's ID for the current harness through the revision-checked registry API. Preserve unknown fields.
-4. The replacement runs `ck session start`, reconciles the old inbox with exact IDs and outcomes, and never copies old decisions as answers to new questions.
-5. Check `dk G status --app G` for each game. Verify delivery status at the next scheduled departure.
+2. Verify the user-selected replacement's native identity, then attach it to the `games-workspace` window and verify pane markers. If the old pane is still occupied, use a separate window and do not declare two active owners.
+3. From the new conversation on the same harness, run `ck join games-workspace --replace`. It takes over the role and records the replaced conversation ID.
+4. Verify with `ck role check games-workspace`. The replacement reconciles the old inbox with exact IDs and outcomes, and never copies old decisions as answers to new questions.
+5. Check `dk status`. Verify delivery status at the next scheduled delivery.
 
 ## Close out and report
 

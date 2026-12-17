@@ -1,4 +1,5 @@
 {
+  "schema": 2,
   "sessions": {
     "namespace": "games",
     "remoteControl": true,
@@ -18,13 +19,339 @@
       "game-kit": "game-kit",
       "games-workspace": "games-workspace",
       "workspace-kit": "workspace-kit"
-    },
-    "claudeChannel": "delivery-kit-monitor"
+    }
   },
-  "deliverySshAgent": "checkout",
-  "deliveryStartup": {
-    "ada-the-navigator": "coordinator",
-    "archies-dog-walks": "coordinator",
-    "chibis-way-home": "coordinator"
+  "delivery": {
+    "managed": true,
+    "notify": ["games-workspace"],
+    "sshAgent": "checkout"
+  },
+  "briefs": {
+    "protocol": [
+      "Implement only approved scope; preserve file ownership maps, WIP, unanswered questions and independent holds.",
+      "Registry, briefs and tools grant no activation, write, publication or delivery authority.",
+      "Use verified references whenever usable. Wakes only notify. Track a wait in the work item, question or hold it depends on.",
+      "Use published pinned kits; games never import peer source.",
+      "Each kit tracks its approved work in its repository's work files and the shared Coordination Kit store.",
+      "Report exact revisions, checks, limitations and next owners; source READY, work ready and transport acceptance are not completion.",
+      "Keep proposed, approved, implemented, checked, integrated, deployed and accepted distinct; approval does not prove runtime behavior.",
+      "Link scratch to work and delete it after use."
+    ],
+    "workflow": [
+      {
+        "stage": "Approved intent",
+        "owner": "User and scoped owner",
+        "evidence": "Explicit scope and preserved independent decisions and holds."
+      },
+      {
+        "stage": "Implementation",
+        "owner": "Owning role and workers",
+        "evidence": "Changes within the repository ownership map."
+      },
+      {
+        "stage": "Focused proof and review",
+        "owner": "Workers, then game Tech or kit main",
+        "evidence": "Relevant checks and a reviewed exact SHA, base and dependencies."
+      },
+      {
+        "stage": "Required full gate",
+        "owner": "Integration owner",
+        "evidence": "Combined checks on the exact integrated revision; existing runners execute game delivery gates."
+      },
+      {
+        "stage": "CI, publication and deployment",
+        "owner": "Kit owner publishes; coordinator tracks game delivery; runner executes",
+        "evidence": "Exact-revision CI and immutable publication or deployment evidence. Consumer adoption remains separate."
+      },
+      {
+        "stage": "Remaining acceptance",
+        "owner": "Art reviews artifacts; Tech verifies interactions; item owner records evidence and finish",
+        "evidence": "A worker's work ready is a handoff; scoped proof closes exact clauses, and visual acceptance can remain open after delivery."
+      },
+      {
+        "stage": "Retire transaction scratch",
+        "owner": "The role that allocated it",
+        "evidence": "At the last consumer's handoff or check completion, keep the work ID, source revision and outcome in the existing record, then remove the spent checkout, dependencies and proof files."
+      }
+    ],
+    "tools": {
+      "repository": {
+        "description": "Read and edit the selected checkout within its ownership map."
+      },
+      "git": {
+        "description": "Inspect exact revisions and preserve worktrees and uncommitted work."
+      },
+      "role-messaging": {
+        "description": "Send, read and close store messages (msg send, msg inbox, msg peek, msg close, msg transfer) through the coordinator-installed CLI."
+      },
+      "browser": {
+        "description": "Inspect actual browser behavior and collect task-relevant visual evidence."
+      },
+      "image-generation": {
+        "description": "Generate or edit authorized raster assets through the image tool."
+      },
+      "isolated-checks": {
+        "description": "Run relevant checks in isolated containers under current resource limits."
+      },
+      "native-session": {
+        "description": "Inspect exact native identity, question state and session status through supported interfaces."
+      },
+      "registry": {
+        "description": "Resolve current role routes; mutate routing only within explicitly authorized scope."
+      },
+      "delivery-observation": {
+        "description": "Inspect existing gate, CI, publication and deployment evidence without triggering departures."
+      },
+      "image-inspection": {
+        "description": "Inspect actual local images and screenshots against approved visual requirements."
+      }
+    },
+    "roles": {
+      "art": {
+        "name": "art",
+        "scope": "game",
+        "purpose": "Own the game's visual assets and asset pipeline.",
+        "owns": [
+          "Approved assets, visual specifications and asset pipeline work",
+          "Actual artifact review against cumulative requirements before READY"
+        ],
+        "boundaries": [
+          "Preserve approved details",
+          "No gameplay rules, integration or delivery authority"
+        ],
+        "handoffs": [
+          "Give Tech reviewed assets, exact revisions and disclosed deviations",
+          "Route reusable asset needs to art-kit; keep game-specific art in the game"
+        ],
+        "tools": {
+          "required": ["repository", "git", "role-messaging"],
+          "whenNeeded": [
+            "browser",
+            "image-generation",
+            "isolated-checks",
+            "image-inspection"
+          ]
+        }
+      },
+      "gameplay": {
+        "name": "gameplay",
+        "scope": "game",
+        "purpose": "Own the game's rules, tuning and player-facing copy.",
+        "owns": [
+          "Precise approved rules, values and player copy in the game's existing design documents",
+          "Proposals and unresolved decisions with explicit status for future source comparison",
+          "Exact native decision references in ignored local audit artifacts"
+        ],
+        "boundaries": [
+          "Preserve existing approvals",
+          "No asset, integration, publication or operational authority"
+        ],
+        "handoffs": [
+          "Give Tech precise approved behavior and acceptance cases",
+          "Pair design-document updates with implementation and reconcile superseded rules into a consistent current specification",
+          "Route reusable contracts to game-kit and global policy questions to games-workspace"
+        ],
+        "tools": {
+          "required": ["repository", "git", "role-messaging"],
+          "whenNeeded": ["browser", "isolated-checks"]
+        }
+      },
+      "tech": {
+        "name": "tech",
+        "scope": "game",
+        "purpose": "Own game implementation, integration and exact-revision approval.",
+        "owns": [
+          "Approved implementation and consumer kit adoption",
+          "Reviewed integration, focused proof and the exact SHA, base, dependencies and approval package"
+        ],
+        "boundaries": [
+          "Preserve Art and Gameplay ownership and independent acceptance",
+          "After confirmed operational transfer, no queue admission, runner mutation or delivery reporting authority"
+        ],
+        "handoffs": [
+          "Give games-workspace the reviewed exact-revision delivery approval and blockers",
+          "Route reusable source defects to the owning kit; verify game interactions and adoption"
+        ],
+        "tools": {
+          "required": ["repository", "git", "role-messaging"],
+          "whenNeeded": [
+            "browser",
+            "isolated-checks",
+            "delivery-observation",
+            "image-inspection"
+          ]
+        }
+      },
+      "art-kit": {
+        "name": "art-kit",
+        "scope": "shared",
+        "purpose": "Own reusable art tooling and asset contracts.",
+        "owns": [
+          "Kit source, tests, documentation and checked publication",
+          "Actual artifact review and explicit consumer-facing asset contracts"
+        ],
+        "boundaries": [
+          "No game source edits or consumer adoption authority",
+          "Publication does not prove consumer integration or visual acceptance",
+          "Consumers own their game palettes, sprites, fonts and geometry"
+        ],
+        "handoffs": [
+          "Give game Art and Tech exact published pins, artifacts and compatibility evidence"
+        ],
+        "tools": {
+          "required": ["repository", "git", "role-messaging"],
+          "whenNeeded": [
+            "browser",
+            "image-generation",
+            "isolated-checks",
+            "delivery-observation",
+            "image-inspection"
+          ]
+        }
+      },
+      "game-kit": {
+        "name": "game-kit",
+        "scope": "shared",
+        "purpose": "Own reusable gameplay and runtime contracts.",
+        "owns": [
+          "Kit source, tests, documentation and checked publication",
+          "Compatibility contracts and immutable consumer proof packages"
+        ],
+        "boundaries": [
+          "No game-specific rules, game source edits or consumer adoption authority",
+          "Publication does not prove a physical-device symptom resolved"
+        ],
+        "handoffs": [
+          "Give Gameplay and Tech exact APIs, published pins and compatibility evidence"
+        ],
+        "tools": {
+          "required": ["repository", "git", "role-messaging"],
+          "whenNeeded": [
+            "browser",
+            "isolated-checks",
+            "delivery-observation",
+            "image-inspection"
+          ]
+        }
+      },
+      "delivery-kit": {
+        "name": "delivery-kit",
+        "scope": "shared",
+        "purpose": "Own reusable game delivery for scheduled and ad hoc releases, including the runner, gate, push, CI watch and deploy.",
+        "owns": [
+          "Kit source, tests, documentation and checked publication",
+          "Runner, delivery control, request and configuration-check contracts for every game"
+        ],
+        "boundaries": [
+          "No game source, consumer adoption or live operational authority from source ownership",
+          "Never create runners, restart owners or change routing without scoped authorization"
+        ],
+        "handoffs": [
+          "Give games-workspace and Tech checked packages, exact APIs, pins and capability limits"
+        ],
+        "tools": {
+          "required": ["repository", "git", "role-messaging"],
+          "whenNeeded": [
+            "isolated-checks",
+            "native-session",
+            "registry",
+            "delivery-observation"
+          ]
+        }
+      },
+      "coordination-kit": {
+        "name": "coordination-kit",
+        "scope": "shared",
+        "purpose": "Own reusable cross-harness coordination: registry, store, messaging, harness adapters, work records.",
+        "owns": [
+          "Kit source, tests, documentation and checked publication",
+          "Common registry, store, messaging, wake, harness adapter, session, handoff, work, question and hold contracts across Claude and Codex, plus the check command"
+        ],
+        "boundaries": [
+          "No game source, consumer adoption or live operational authority from source ownership",
+          "Never create runners, restart owners or change routing without scoped authorization"
+        ],
+        "handoffs": [
+          "Give delivery-kit, games-workspace and Tech checked packages, exact APIs, pins and capability limits"
+        ],
+        "tools": {
+          "required": ["repository", "git", "role-messaging"],
+          "whenNeeded": ["isolated-checks", "native-session", "registry"]
+        }
+      },
+      "workspace-kit": {
+        "name": "workspace-kit",
+        "scope": "shared",
+        "purpose": "Own reusable workspace setup and session lifecycle tooling.",
+        "owns": [
+          "Kit source, tests, documentation and checked publication",
+          "Workspace profiles, session planning and lifecycle commands"
+        ],
+        "boundaries": [
+          "Workspace owners approve live activation, routing and delivery controls"
+        ],
+        "handoffs": [
+          "Give workspace owners checked packages and compatibility evidence"
+        ],
+        "tools": {
+          "required": ["repository", "git", "role-messaging"],
+          "whenNeeded": ["isolated-checks", "native-session", "registry"]
+        }
+      },
+      "games-workspace": {
+        "name": "games-workspace",
+        "scope": "workspace",
+        "purpose": "Coordinate roles, policy, decisions and approved delivery across the workspace. Use the public role address games-workspace for coordination commands.",
+        "owns": [
+          "Controls, routing, backlog and delivery audits",
+          "After confirmed transfer: delivery admission, authorized ad hoc requests, gate/CI/deploy and resource limits"
+        ],
+        "boundaries": [
+          "No game implementation or kit source ownership",
+          "Operational transfer requires explicit source hold, verified target acceptance and activation",
+          "Use the existing runner for every departure. No new timers or inferred question clearance"
+        ],
+        "handoffs": [
+          "Route dependencies and record handling evidence",
+          "Track pickup of the hourly review wake: one per recipient with unread originals (Claude wake file or Codex control socket), withheld by holds, not pending questions",
+          "Run npm run handoffs:check during the hourly review and route spent handoff, transaction and other local scratch to its owner for removal",
+          "Give runners Tech-approved revisions and route failures to Tech"
+        ],
+        "tools": {
+          "required": ["repository", "git", "role-messaging"],
+          "whenNeeded": [
+            "native-session",
+            "registry",
+            "delivery-observation",
+            "isolated-checks"
+          ]
+        }
+      }
+    },
+    "references": [
+      {
+        "label": "Shared policies",
+        "path": "docs/design/game-policies.md"
+      },
+      {
+        "label": "Art review",
+        "path": "docs/design/game-policies.md#art-review"
+      },
+      {
+        "label": "Work lifecycle",
+        "path": "docs/design/game-policies.md#work-lifecycle"
+      }
+    ],
+    "roleTypes": {
+      "archies-dog-walks/art": "art",
+      "archies-dog-walks/gameplay": "gameplay",
+      "archies-dog-walks/tech": "tech",
+      "chibis-way-home/art": "art",
+      "chibis-way-home/gameplay": "gameplay",
+      "chibis-way-home/tech": "tech",
+      "ada-the-navigator/art": "art",
+      "ada-the-navigator/gameplay": "gameplay",
+      "ada-the-navigator/tech": "tech"
+    }
   }
 }
