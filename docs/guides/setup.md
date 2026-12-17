@@ -23,7 +23,10 @@ explicitly when invoking commands from another repository.
 Use the primary games-workspace checkout. Its committed [coordination-kit.json](../../coordination-kit.json)
 describes the existing workspace. For a fresh workspace, use app and kit paths relative
 to the coordinator checkout. Start with the coordinator, then register apps and kits
-as they are added. Coordination Kit puts app state in `.coordination-kit/apps/`.
+as they are added. App state defaults to `.coordination-kit/apps/`. This workspace
+uses `appStateRoot: "var"`, which puts app state in `var/apps/`. See
+[workspace startup](operations.md#start-and-stop-the-workspace) for window names,
+runner ownership, and startup delegation.
 
 ```json
 {
