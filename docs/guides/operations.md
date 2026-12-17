@@ -72,7 +72,7 @@ together with the runner stopped.
 If a delivery stays in checking before the attempt is captured, inspect the
 existing Git and SSH children first. Reproduce the read with a short deadline,
 using the same checkout, remote and SSH configuration as the resident.
-With `delivery.sshAgent: "checkout"`, clear an inherited agent socket.
+The runner starts without `SSH_AUTH_SOCK`, so clear an inherited agent socket.
 
 ```bash
 env -u SSH_AUTH_SOCK timeout 8s git -C "$APP_CHECKOUT" \
@@ -260,7 +260,7 @@ Use lowercase conversation titles. Shared roles use dash-separated names such as
 `games-workspace` and `delivery-kit`. Game roles use the full registry role key
 with a forward slash, such as `ada-the-navigator/tech`.
 
-Each role keeps its exact conversation IDs and one shared edit worktree. Existing roles keep their native cwd at the game root, or the games-workspace checkout for shared roles. [game-create](../../skills/game-create/SKILL.md) starts each new game role in its worktree. Every role's window belongs in `codex-games` or `claude-games`. A game role's window is the first word of the game's `coordination-kit.json` name plus the role (`ada-tech`, `archie-art`, `chibi-gameplay`). The coordinator uses `games-workspace`. Kit windows use their registered role names. Windows are alphabetical. Moving windows preserves processes and does not activate a role.
+Each role keeps its exact conversation IDs and runs in the worktree Coordination Kit derives for it: `.worktrees/<role>` in its game's checkout, or `.worktrees/default` in the checkout of a kit or games-workspace. `ck role list` reports it. Every role's window belongs in `codex-games` or `claude-games`. Window names come from each app's `short` in `coordination-kit.json`, which defaults to the app ID: a game role's window is the short name plus the role (`ada-tech`, `archie-art`, `chibi-gameplay`), and a kit or the coordinator uses its app ID (`delivery-kit`, `games-workspace`). Windows are alphabetical. Moving windows preserves processes and does not activate a role.
 
 The coordination-kit registry records each role's effective harness: the harness it first joined from, changed only by `handoff complete`. Handoffs select explicit games and any included kit roles or the games-workspace coordinator. Unselected roles retain their existing owners.
 
@@ -287,7 +287,8 @@ delivery messages to `games-workspace` as well as the game's Tech.
 - Positional addresses limit the roles: `APP` selects every role of a game and `APP/ROLE` one role. A start with addresses leaves the runner and the wake pause alone. `--harness claude|codex` only asserts the registry: start refuses when any selected role resolves to another harness. A harness change goes through the [game-handoff](../../skills/game-handoff/SKILL.md) skill.
 - On each Claude session it launches, start confirms only the exact "Loading development channels" prompt (option 1 highlighted, `server:coordination-kit` listed, no draft text) within 60 seconds. A directory-trust prompt or any other prompt is reported for the user to answer.
 - Workspace Kit runs the root Delivery Kit as `start --root ROOT` with one `--notify` per `delivery.notify` entry and no Delivery Kit or Coordination Kit environment variables. It keeps a verified running runner and reports it as `kept`, `started` or `blocked`.
-- `delivery.sshAgent: "checkout"` runs the runner with `SSH_AUTH_SOCK` unset, so the checkout's SSH configuration applies. `"desktop"` uses `/run/user/<uid>/gcr/ssh`. `"inherit"` keeps the caller's socket and is the default.
+- The runner always starts without `SSH_AUTH_SOCK`, so its pushes use each checkout's SSH configuration.
+- Just before it launches a role, `start` creates the role's missing worktree on its local branch, or on a new branch from `main` named after the role (`default` for a kit or the coordinator). It never moves, resets or changes an existing worktree or branch, and reports the role as blocked when it cannot create one.
 - `start` and `stop` print one JSON report with `sessions`, `runner` and `wakes`. They exit 1 when an entry is blocked, 2 for a usage error and 3 for a refusal such as an unknown address.
 
 Start preserves an incumbent runner and its gates. Registry, harness selection,
@@ -304,7 +305,7 @@ A successful full `npm start` resumes automatic wakes on the existing bindings.
 
 Run from the primary games-workspace checkout or pass its path with `--root`. Pass addresses to narrow a command.
 
-`workspace-kit.json` sets `sessions.remoteControl` to `true` and no title
+`workspace-kit.json` sets `sessions.claudeRemoteControl` to `true` and no title
 prefix, so each Claude Remote Control title is the role's window name, such as
 `ada-tech`. The Claude app groups game roles under their game folder and the
 kits and coordinator under `games-workspace`. A changed title applies on the
@@ -316,11 +317,11 @@ next authorized Claude resume.
 ./node_modules/.bin/workspace-kit brief games-workspace
 ```
 
-- `check` covers configuration only: `workspace-kit.json` with its role catalog, the kits installed at the root and their peer ranges, a window for each registered role and the notify addresses. It also runs `coordination-kit check` and `delivery-kit check`. It exits 1 when it lists problems.
+- `check` covers configuration only: `workspace-kit.json`, the kits installed at the root and their peer ranges, colliding session names, missing role worktrees and the notify addresses. It also runs `coordination-kit check`, which reports a role without its brief as `brief-missing`, and `delivery-kit check`. It exits 1 when it lists problems.
 - `status` covers runtime only: each session's pane and conversation, `coordination-kit role check`, the wake pause and the runner. It always exits 0.
-- By default, `brief` writes the generated orientation artifact without delivery. Include it once in a new role's initial HOLD request after its registry entry is verified, or in an existing handoff activation packet.
-- `brief --send ADDRESS` completes previously unsent startup orientation after `coordination-kit role check` verifies the live session. It sends the brief with `msg send --key`, so a retry returns the stored original. `--no-brief` remains artifact-only. Do not use `--send` for initial HOLD or handoff activation packets.
-- `start ADDRESS` preserves live panes and launches only missing or exited sessions. A fresh launch briefly waits for the exact launched identity and sends one orientation with `msg send --key`. On timeout it reports the `brief --send` follow-up. `--no-brief` skips the role check, sends no orientation, leaves the runner alone and leaves wakes paused for held preparation. Include the artifact once in the HOLD or activation packet. Another harness also needs `--harness TARGET` with `--no-brief`.
+- By default, `brief` writes the generated orientation artifact without delivery. The artifact holds the role's live facts followed by its brief from [docs/roles/](../roles/README.md). Include it once in a new role's initial HOLD request after its registry entry is verified, or in an existing handoff activation packet.
+- `brief --send ADDRESS` completes previously unsent startup orientation after `coordination-kit role check` verifies the live session. It sends the brief with `msg send --key`, so a retry returns the stored original. `brief` without `--send` remains artifact-only. Do not use `--send` for initial HOLD or handoff activation packets.
+- `start ADDRESS` preserves live panes and launches only missing or exited sessions. A fresh launch briefly waits for the exact launched identity and sends one orientation with `msg send --key`. On timeout it reports the `brief --send` follow-up. `--held` skips the role check, sends no orientation, leaves the runner alone and leaves wakes paused for held preparation. Include the artifact once in the HOLD or activation packet. Another harness also needs `--harness TARGET` with `--held`.
 - `start --new` starts Claude sessions with `claude --session-id ID`, creating the conversation for its registered ID. Later launches resume it.
 - `--handoff-marker TEXT` preserves the original marker separately from the bounded role marker.
 
@@ -333,7 +334,7 @@ Every Claude ↔ Codex handoff starts one fresh root conversation for each selec
 <!-- CLEANUP (added 2026-12-17): drop the manual Codex launch in step 2 once Workspace Kit's `start --new` launches Codex targets that have no registered conversation. -->
 
 1. For a prepared handoff, record the handoff ID, scope and each role's source ID in its handoff evidence. Inspect the selected roles with `./node_modules/.bin/workspace-kit status ADDRESS`. If an old destination occupies the canonical pane, verify its recorded identity and idle exit before clearing the pane. Preserve any live turn, pending prompt or draft and report that blocker.
-2. Launch one fresh target conversation per role. For Claude, run `./node_modules/.bin/workspace-kit start ADDRESS --harness claude --no-brief --new`; it reports the new conversation as unregistered. For Codex, launch Codex by hand in the role's tmux window and working directory with Remote Control, because Workspace Kit cannot yet launch an unregistered Codex target.
+2. Launch one fresh target conversation per role. For Claude, run `./node_modules/.bin/workspace-kit start ADDRESS --harness claude --held --new`; it reports the new conversation as unregistered. For Codex, launch Codex by hand in the role's tmux window and working directory with Remote Control, because Workspace Kit cannot yet launch an unregistered Codex target.
 3. In each fresh destination conversation, run `ck join ADDRESS` while the handoff is open. It registers the conversation as the role's target-harness binding and starts no session; the role stays on its source harness until `handoff complete`. A destination already bound to another role is refused `caller-bound`. Record the registered ID. After `handoff complete`, exit each hand-started Codex destination at an idle boundary and relaunch it with `./node_modules/.bin/workspace-kit start ADDRESS`, which resumes the registered conversation with its wake channel.
 4. Supply the exact role and handoff ID, current checkpoint location, and the instruction to stay held. The checkpoint links approved work, branches and proof, unresolved original messages, questions and holds. Obtain the fresh conversation's acceptance before switching the harness.
 
@@ -441,7 +442,7 @@ unresolved hold can keep the checkout at its original location.
 | Path                                | Committed | Contents                                                                                            |
 | ----------------------------------- | --------- | --------------------------------------------------------------------------------------------------- |
 | `README.md`                         | yes       | Project overview and documentation links                                                            |
-| `workspace-kit.json`                | yes       | Session namespace, window names and delivery runner management |
+| `workspace-kit.json`                | yes       | Session namespace, Claude Remote Control and delivery runner management |
 | `coordination-kit.json`             | yes       | Workspace configuration: games, kits, the workspace app, roles, short names and the brief root |
 | `docs/`                             | yes       | Workspace runbooks, shared policy, design, role briefs and work history |
 | `scripts/`                          | yes       | Handoff storage check                                                                               |

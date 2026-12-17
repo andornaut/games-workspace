@@ -49,7 +49,7 @@ Every game, coordinator and kit role, in Claude and Codex, uses one coordination
 
 Delivered means the recipient's own `inbox` read. Handled means its `msg close`. A wake, its acceptance or its failure is not delivery and never changes message state.
 
-The store sends no wake to an unregistered, unbound or held recipient, and a Codex wake also passes the native question guard; a guarded or failed wake leaves the message stored for the recipient's next pull. After 3 guarded or failed wakes since the recipient's last pull, the coordinator receives one report from `coordination-kit/watchdog`. Recipient guards still apply to everything a message asks for: never answer, cancel or clear another owner's question, and preserve independent holds, WIP and parent-owned worker guards. A held recipient pulls at its next boundary; reading or closing a message does not activate it. Communication does not authorize activation, interruption, restart or routing changes.
+The store sends no wake to an unregistered, unbound or held recipient, and a Codex wake also passes the native question guard; a guarded or failed wake leaves the message stored for the recipient's next pull. After 3 guarded or failed wakes since the recipient's last pull, the default role of the app at `.`, the games-workspace coordinator, receives one report from `coordination-kit/watchdog`. Recipient guards still apply to everything a message asks for: never answer, cancel or clear another owner's question, and preserve independent holds, WIP and parent-owned worker guards. A held recipient pulls at its next boundary; reading or closing a message does not activate it. Communication does not authorize activation, interruption, restart or routing changes.
 
 The coordinator owns communication health and escalation; it is not a relay. Frontend bridge and authentication repair remain separate integration-owner responsibilities.
 
@@ -394,7 +394,7 @@ Every game and kit repository records design and approved work as committed file
 
 Work files and their coordination-store records are the single source of truth for every request. Run the verbs through the coordinator-installed CLI with `--root` naming the games-workspace checkout; work items are addressed as `APP:WORK_ID`. Writes are attributed to the caller's session binding, or to `coordination-kit/operator` from a plain shell. Codex child threads and Claude subagents act as their parent role. Work records add no admission gate and never change delivery controls.
 
-- **Requests.** Every user request is a work file under [Design and work files](#design-and-work-files), `proposed` until approved. There is no other request record.
+- **Requests.** Every user request is a work file under [Design and work files](#design-and-work-files), `proposed` until approved. There is no other request record. Once an item's work file is on `main`, the file is authoritative over a store proposal for the same item, unless the proposal already has a recorded candidate (`ready`, `merged` or `landed`).
 - **Progress.** The item's owner records `work start` (approved on `main`, no covering hold), `work block --reason TEXT --owner ROLE` naming the role that can clear it, `work unblock` and `work ready`. A cross-role child request starts with `--parent APP:WORK_ID`. `work show` and `work history` read an item's record, covering holds and events.
 - **Evidence.** Record the integrated commit and reuse the existing check, release or deployment reference. Use `work commit WORK SHA --stage STAGE [--ref REF]` when the work record needs a stage or the verifier cannot infer it. Coordination Kit does not read runner state: record a deployment with `work commit WORK SHA --stage deployed`, or `--stage published` for a release. After shipment, trace the outcome through the work record and source repository. Kit publication, consumer adoption and each game's deployment are separate targets.
 - **Acceptance.** A worker's `work ready` hands the result to its owner. Tech verifies real interactions and state changes on the integrated revision by activating controls and observing their effects. Source presence, screenshots and worker reports alone do not prove an interaction. Keep the checks and any explicit gates required by the approved shipment boundary.
@@ -419,8 +419,9 @@ Art review adds no delivery hold; the fix-forward policy remains in force.
 Create role and task worktrees under the owning repository's ignored
 `.worktrees/` directory on both harnesses. Create new linked checkouts with
 `git worktree add` at an explicit path and run the worker in that checkout.
-Registered role sessions keep their existing launch directory and use the
-worktree recorded for their role.
+Each registered role runs in the worktree Coordination Kit derives for it:
+`.worktrees/<role>` in its game's checkout, or `.worktrees/default` for a kit
+or the workspace coordinator. Workspace Kit `start` creates a missing one.
 
 When moving a legacy worktree, the owner verifies that the checkout has no
 current users and that its branch, edits, holds and resume information will

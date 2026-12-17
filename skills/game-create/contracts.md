@@ -24,14 +24,14 @@ Use game-sessions runtime/native preflight. The numbered transaction is the Code
 ### Claude path
 
 1. Persist the creation journal as in step 1.
-2. Create each role's Claude conversation in its role worktree (`<game>/.worktrees/<role>`), in its `sessions.windows` window of `claude-games`. Its first action is `ck join APP/ROLE` ([coordinated registration](#coordinated-registration)). Verify the native session ID and cwd before recording the step done.
+2. Create each role's Claude conversation in its role worktree (`<game>/.worktrees/<role>`), in its `<short>-<role>` window of `claude-games`. Its first action is `ck join APP/ROLE` ([coordinated registration](#coordinated-registration)). Verify the native session ID and cwd before recording the step done.
 3. After an ambiguous launch, reconcile the conversation natively before creating another. Never bind two conversations to one role.
 
 ## Coordinated registration
 
 Use installed validators and writers. Treat the registry as the role identity source, preserve unknown fields and keep the verified native project identity in the creation journal.
 
-- Add the app entry in `coordination-kit.json` (role names `art`, `gameplay` and `tech`, `"defaultRole": "tech"`) and a window per role in `workspace-kit.json` using the [setup runbook](../../docs/guides/setup.md#add-a-game). Preserve other apps, roles and schedules.
+- Add the app entry in `coordination-kit.json` (role names `art`, `gameplay` and `tech`, `"defaultRole": "tech"`) with a `short` name for its windows, using the [setup runbook](../../docs/guides/setup.md#add-a-game). Preserve other apps, roles and schedules.
 - `.coordination-kit/registry.json`: schema 1, written only by Coordination Kit. Each new role's conversation runs `ck join APP/ROLE`, which records the `<slug>/<role>` entry with its conversation and sets its harness. Preserve `harness`, `host`, existing conversations, holds and transfers. Never fabricate transfer or activation evidence.
 
 Commit the configuration change before the roles join. A changed registry revision during `join` is `registry-conflict`; run it again. Use a journal identifying any partially completed multi-file transaction. On interruption, reconcile exact recorded writes before proceeding; never overwrite concurrent changes or roll back unrelated state.

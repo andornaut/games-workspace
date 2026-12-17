@@ -9,7 +9,7 @@ registry, authority and backups when recovering an existing workspace. Use
 | Job                                                               | Owner            | Where to configure it                                                                                                          |
 | ----------------------------------------------------------------- | ---------------- | ------------------------------------------------------------------------------------------------------------------------------ |
 | Register apps and roles, coordinate work, or set candidate review | Coordination Kit | `coordination-kit.json`                                                                                                        |
-| Launch, stop, or resume agent sessions                            | Workspace Kit    | `workspace-kit.json` for session settings, runner management and the role catalog. Role identities come from Coordination Kit. |
+| Launch, stop, or resume agent sessions                            | Workspace Kit    | `workspace-kit.json` for session settings and runner management. Role identities, window names and briefs come from Coordination Kit. |
 | Build, check, or deploy an app                                    | Delivery Kit     | `delivery-kit.json` in the app checkout. Delivery Kit is installed only at the workspace root.                                 |
 | Declare or rebuild art assets                                     | Art Kit          | The app's asset declarations and build entry points.                                                                           |
 | Configure game runtime features                                   | Game Kit         | The consuming game's TypeScript and build config.                                                                              |
@@ -24,7 +24,9 @@ Use the primary games-workspace checkout. Its committed [coordination-kit.json](
 describes the existing workspace. For a fresh workspace, use app and kit paths relative
 to the coordinator checkout. Start with the coordinator, then register apps and kits
 as they are added. Every app, kit and the workspace itself is an entry of `apps`;
-the workspace is the single-role app at `"."` and is the `coordinator`. Each kit
+the workspace is the single-role app at `"."`, whose role receives wake failure
+reports. `"briefRoot": "."` keeps every role's brief in this checkout's
+[docs/roles/](../roles/README.md). Each kit
 keeps its state in its own ignored folder at the root: `.coordination-kit/`,
 `.delivery-kit/` and `.workspace-kit/`. Schedules use the system time zone. See
 [workspace startup](operations.md#start-and-stop-the-workspace) for window names,
@@ -33,7 +35,7 @@ runner management and startup.
 ```json
 {
   "schema": 2,
-  "coordinator": "games-workspace",
+  "briefRoot": ".",
   "apps": {
     "games-workspace": { "path": "." }
   }
@@ -138,13 +140,13 @@ location, pins, roles and approvals.
    checking and a small boot smoke suite. Keep any check that hosted CI does not
    cover. See [delivery](operations.md#delivery) for the pre-push boundary.
 2. Create distinct role branches and ignored `.worktrees/art`, `.worktrees/gameplay` and
-   `.worktrees/tech`. Verify the native project and each persistent root conversation before
-   registering. Each native conversation starts in its role's worktree, and its first `join`
-   records that checkout as the role's worktree.
+   `.worktrees/tech`, the worktrees Coordination Kit derives for the roles. Workspace Kit
+   `start` creates any that are missing. Verify the native project and each persistent root
+   conversation before registering. Each native conversation starts in its role's worktree.
 3. Add the game ID, display name, relative path, the role names `art`, `gameplay` and `tech`
-   and `"defaultRole": "tech"` to the coordinator's tracked `coordination-kit.json`, and a window
-   for each role to `sessions.windows` in `workspace-kit.json`. Art, Gameplay and Tech already
-   have shared role contracts. Each role's conversation then registers itself with
+   and `"defaultRole": "tech"` to the coordinator's tracked `coordination-kit.json`, with a
+   `short` name that gives its windows their names (`<short>-<role>`). Art, Gameplay and Tech
+   already have shared briefs in [docs/roles/](../roles/README.md). Each role's conversation then registers itself with
    `join APP/ROLE`; a new role's harness is the harness it first joins from.
 4. Install the game's locked dependencies in its primary checkout. Validate the full layout
    from the coordinator checkout, check the selected roles and generate each role's held brief.
@@ -158,6 +160,7 @@ The sibling checkout uses the same game ID in registration and Delivery Kit comm
 ```json
 {
   "name": "Example Game",
+  "short": "example",
   "path": "../example-app",
   "roles": ["art", "gameplay", "tech"],
   "defaultRole": "tech"
@@ -170,7 +173,7 @@ Delivery Kit accepts routine commands from the trusted local workspace.
 APP_ID=example-app
 node "$DK" --root "$COORDINATOR_ROOT" check "$APP_ID"
 ./node_modules/.bin/workspace-kit check "$APP_ID"
-./node_modules/.bin/workspace-kit brief "$APP_ID" --no-brief
+./node_modules/.bin/workspace-kit brief "$APP_ID"
 node "$DK" --root "$COORDINATOR_ROOT" status "$APP_ID"
 ```
 
@@ -179,7 +182,7 @@ registered Tech owner initialize `paused` delivery using the
 [delivery control command](operations.md#delivery-control).
 
 If a registered frontend needs to start for held preparation, use
-`./node_modules/.bin/workspace-kit start ADDRESS --no-brief` under startup
+`./node_modules/.bin/workspace-kit start ADDRESS --held` under startup
 authority. Resolve any remaining blockers
 with the owning role. Record infrastructure acceptance separately from registration and
 preserve independent holds. Runner startup and delivery enablement require explicit approval

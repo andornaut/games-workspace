@@ -13,8 +13,8 @@ Bring the workspace up with `npm start` from the games-workspace checkout, or `n
 
 ## Identity and scope
 
-- Every role's window lives in `claude-games` or `codex-games`. A game role uses the first word of the game's name plus the role (`ada-tech`, `archie-art`). The coordinator window is `games-workspace` and other shared roles use their registered names.
-- Existing roles keep their native cwd at the game root (game roles) or the games-workspace root (shared roles); game-create starts new game roles in their worktrees. Edit scope is `.worktrees/art|gameplay|tech` (games) or `.worktrees/coordinator` (kits). Keep their branches and WIP.
+- Every role's window lives in `claude-games` or `codex-games`. A game role uses its game's `short` name plus the role (`ada-tech`, `archie-art`). The coordinator window is `games-workspace` and kits use their app IDs.
+- Each role runs in its derived worktree, which `ck role list` reports: `.worktrees/art|gameplay|tech` (games) or `.worktrees/default` (kits and games-workspace). `npm start` creates a missing worktree before launch. Keep their branches and WIP.
 
 ## Resume existing sessions
 
