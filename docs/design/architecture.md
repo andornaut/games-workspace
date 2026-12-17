@@ -65,7 +65,9 @@ label changes, renaming the coordinator app and moving the live checkout.
 | workspace-kit     | [workspace-kit](https://github.com/andornaut/workspace-kit)         | Session planning, startup and orchestration across apps        |
 
 Games consume kits as dev dependencies pinned to GitHub release tarballs.
-Delivery Kit is pinned only at the games-workspace root.
+The Delivery Kit runner is pinned only at the games-workspace root. A game may
+pin Delivery Kit as a library dependency, as Ada does for its source-identity
+check, and keeps that pin on the root's version.
 
 ## Roles and sessions
 

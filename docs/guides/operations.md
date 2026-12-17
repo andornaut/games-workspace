@@ -158,11 +158,11 @@ Lead with user decisions, fresh failures, overdue handoffs and the next action
 for each owner. Group repeated visibility limits by cause. Keep the full
 inventory available for reconciliation.
 
-### Review evidence
+### Reconciliation evidence
 
 - Inspect an exact message with `msg peek ID`. Each recipient collects its original bodies with `msg inbox` from its bound session. Follow the existing handling rules.
 - Review gaps in closed work in batches. Start with existing work evidence, then check published source and delivery receipts for the work ID. Use an ordinary Outcome note for useful historical context. For new work, record the integrated revision and use the existing CI, release, or runner receipt for that revision. Report closed evidence gaps in delivery audits.
-- The review records durable questions and each owner's latest answer reference without answer text. Keep these separate from local markers and exact native prompt visibility. Codex history and coarse state can leave the live prompt unknown. Verify the exact prompt with its owner or report the missing evidence and preserve its guard.
+- Reconciliation records durable questions and each owner's latest answer reference without answer text. Keep these separate from local markers and exact native prompt visibility. Codex history and coarse state can leave the live prompt unknown. Verify the exact prompt with its owner or report the missing evidence and preserve its guard.
 - Native queue reads are separate from the durable inbox. Check worker lineage under the actual parent. The slot's verified observations, previously verified observations and persisted archive-read progress describe different coverage. Report partial lineage, unavailable worker queues and refused acknowledgments under their owning parent, with a reason and next boundary.
 
 ### Review pass
@@ -181,30 +181,30 @@ Adding or changing a workspace trigger or schedule requires user approval. Prese
 
 Keep coordination bookkeeping below 10 GB of allocated disk space. Count the local journal,
 shared state, runner bookkeeping, handoffs, backups, restore verification and temporary copies
-once each. Check usage during existing reviews and before allocating scratch. At 8 GB, prioritize
+once each. Check usage at safe boundaries and before allocating scratch. At 8 GB, prioritize
 verified cleanup. Defer discretionary allocations that would exceed the ceiling. Inbox handling
 and delivery continue.
 
 Keep `var/handoffs/` at or below 1 GB across all owners. Store app handoff receipts under
 `var/handoffs/apps/<app-id>/` and link exact revisions, outcomes and durable decisions. Keep
 design decisions in their owning records. Use a [verified reference](../design/game-policies.md#resource-cleanup)
-when the consumer can use one. Run `npm run handoffs:check` from the coordinator checkout at existing
-reviews. It reports handoff usage by owner and the largest work evidence and transaction
-folders. It counts `var/` and `.coordination-kit/` toward the 8 GB cleanup threshold.
-Include `.delivery-kit/`, `.workspace-kit/` and any additional storage locations once. The check returns a failure when
+when the consumer can use one. Run `npm run handoffs:check` from the coordinator checkout at safe
+boundaries. It reports handoff usage by owner and the largest work evidence and transaction
+folders. It counts `var/`, `.coordination-kit/`, `.delivery-kit/` and `.workspace-kit/` toward the 8 GB
+cleanup threshold. The check returns a failure when
 handoffs exceed 1 GB or the directories cannot be measured. Route the largest spent
-directories to their owners during the same review, even when storage is below the
+directories to their owners at the same boundary, even when storage is below the
 threshold. This check adds no delivery gate.
 
 Apply [resource cleanup](../design/game-policies.md#resource-cleanup) at shipment and transaction
 closure, even below the storage threshold. Keep full queue, status and history exports in transaction
-scratch while reconciling a review. Close the review with counts, dispositions, and links to the
-existing records for unresolved originals, decisions and unavailable scope. When the review closes
+scratch while reconciling a backlog. Close the reconciliation with counts, dispositions, and links to the
+existing records for unresolved originals, decisions and unavailable scope. When it closes
 and active references and consumers clear, delete its exports and rehearsal copies. Record cleanup
 counts, verification and any retained exceptions in a compact receipt. Routine cleanup makes no
 backup, restore or archive of closed metadata. Keep design decisions in the owning repositories.
 
-During the existing review, reconcile retained payloads against live work, message and operation
+At safe boundaries, reconcile retained payloads against live work, message and operation
 records. A folder name or historical reference alone is insufficient. Verify any current use and its
 owner. Remove closed derived payloads and unassociated files with no verified current use, including
 copies under old handoff names. Preserve unique unshipped work, unresolved questions and active holds.
@@ -446,7 +446,7 @@ unresolved hold can keep the checkout at its original location.
 | `skills/`                           | yes       | Coordinator-local skills for game creation, handoff, session recovery and status                    |
 | `tests/container/`                  | yes       | Isolated source check wrappers                                                                      |
 | `.github/`                          | yes       | Source check and AI attribution workflows, Dependabot configuration                                 |
-| `Makefile`                          | yes       | `make check` and `make lint` entry points                                                           |
+| `Makefile`                          | yes       | `make check` entry point                                                                            |
 | `package.json`, `package-lock.json` | yes       | The pinned Coordination Kit, Delivery Kit and Workspace Kit releases                                |
 | `node_modules/`                     | no        | The installed kits                                                                                  |
 | `.worktrees/`                       | no        | Worktrees for changes to this repository                                                            |

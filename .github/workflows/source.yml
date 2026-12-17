@@ -9,7 +9,7 @@ permissions:
   contents: read
 
 jobs:
-  markdown:
+  check:
     runs-on: ubuntu-latest
     # Source checks have a fifteen-minute cap: a job still running then
     # has hung rather than failed.
