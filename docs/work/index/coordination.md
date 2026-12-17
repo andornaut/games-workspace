@@ -45,3 +45,4 @@ Work records for the [coordination design](../../design/coordination.md) area.
 | gc-0086 | Simplify the coordination, delivery and workspace CLIs                 | [gc-0086.md](../gc-0086.md) |
 | gc-0087 | Retire periodic workspace reviews                                      | [gc-0087.md](../gc-0087.md) |
 | gc-0088 | Replace review coverage with event-driven recovery and escalation      | [gc-0088.md](../gc-0088.md) |
+| gc-0089 | Adopt Delivery Kit 16 and Workspace Kit 0.13                           | [gc-0089.md](../gc-0089.md) |

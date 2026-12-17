@@ -51,15 +51,15 @@ every game whose checkout holds `delivery-kit.json`. Games do not pin Delivery
 Kit. `npm start` keeps a verified running runner. Use this procedure for
 intentional runner replacement.
 
-Delivery Kit requires one Coordination Kit major version (Delivery Kit 15
+Delivery Kit requires one Coordination Kit major version (Delivery Kit 16
 requires Coordination Kit 20) installed at the same root. Change both pins
 together with the runner stopped.
 
 1. The [operational owner](../design/architecture.md#ownership-and-authority) verifies the installed
    package against the root pin and compares the installed and running
    versions with `status`. Validate every game's configuration with `check`.
-2. Wait until every game is idle and drained, then run `stop`, which waits for
-   the drain and verifies that both root locks are free. Start the replacement
+2. Wait until `status` reports every game idle, then run `stop`, which waits
+   for the runner to finish and verifies that both root locks are free. Start the replacement
    with `npm start`.
 3. Use `status` to compare resident and installed provenance and check the
    root runner locks. Verify that each game's `runner.log` reports
@@ -84,7 +84,7 @@ authentication path. Exit 124 means the probe timed out. The read-only probe
 leaves the existing attempt and delivery control in place. A Delivery Kit
 remote-head timeout can release `departure.lock` after a fetch failure.
 Verify that the configured authentication path responds before replacing an
-affected resident, and use the idle and drained boundary above.
+affected resident, and use the idle boundary above.
 
 ## Role messaging
 

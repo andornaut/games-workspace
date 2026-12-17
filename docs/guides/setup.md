@@ -128,7 +128,7 @@ location, pins, roles and approvals.
 1. Create or prepare the game repository on `main`. Commit its source, checks and kit pins,
    a lockfile and schema-1 `delivery-kit.json` with `app` set to the game ID and `name` to its
    display name. Games do not pin Delivery Kit. See the
-   [Delivery Kit configuration reference](https://github.com/andornaut/delivery-kit/blob/v15.0.0/docs/reference/configuration.md)
+   [Delivery Kit configuration reference](https://github.com/andornaut/delivery-kit/blob/v16.0.0/docs/reference/configuration.md)
    for the shape. Set the same display name in the coordinator's app entry.
    Delivery messages go to the game's default role and the `delivery.notify` addresses in
    `workspace-kit.json`. Use existing shared checks and actual required CI names. Pick an
