@@ -137,7 +137,7 @@ recipient's next eligible pull or the scheduled review. Reconcile the original
 before retrying, reuse its ID for a verified retry, and escalate repeated delays
 by original ID and owner.
 
-Use `harness doctor --role ROLE` to check the route and managed endpoint without sending. Session startup, `codex ready`, diagnostics and wakes use the same managed socket when no override is set. Invalid overrides fail closed. A readiness probe does not establish native question clearance.
+Use `harness doctor --role ROLE` to check the route and managed endpoint without sending. Session startup, harness readiness and wakes use the managed socket unless an override is set. Invalid overrides report a blocker. Verify native question clearance in the presenting session.
 
 Set `COORDINATOR_ROLE` to the coordinator’s public role name from the session
 plan. Send the note, then read and close it in the recipient session.
@@ -313,7 +313,7 @@ A successful full `npm start` resumes automatic wakes on the existing bindings.
 
 ### Inspect and resume
 
-Run from the primary games-workspace checkout or pass its path with `--root`. Select each role explicitly.
+Run from the primary games-workspace checkout or pass its path with `--root`. Use `--role` to narrow the check.
 
 `workspace-kit.json` sets `sessions.claudeRemoteControlTitlePrefix` to
 `games-workspace`. A launcher that supports the setting passes an explicit
@@ -321,16 +321,16 @@ title such as `games-workspace: ada-tech` on the next authorized Claude resume.
 The local session name still uses the role window name in `claude-games`.
 
 ```bash
-./node_modules/.bin/workspace-kit plan --role games-workspace --role art-kit
+./node_modules/.bin/workspace-kit check --role games-workspace --role art-kit
 ./node_modules/.bin/workspace-kit brief --role games-workspace
 ```
 
-- `plan` reports sorted exact-ID slots, catalog and tool checks and local blockers. `check` also exits nonzero for blockers. Optional role tools are reported separately from launch requirements.
+- `check` reports registered slots and local blockers. It exits nonzero when it reports a blocker.
 - By default, `brief` writes the generated orientation artifact without delivery. Include it once in a new role's initial HOLD request after its registry entry is verified, or in an existing handoff activation packet.
 - `brief --dispatch --role ROLE` completes previously unsent startup orientation after exact native identity verification for the live effective owner. It sends the brief with `msg send` under the caller's registry binding, which stores it and wakes the recipient. `--held` remains artifact-only. Do not use it for initial HOLD or handoff activation packets.
 - `resume` preserves live panes and resumes only eligible missing/dead slots. A fresh resume briefly waits for the exact launched identity and sends one orientation with `msg send`. On timeout it reports the guarded `brief --dispatch` follow-up. An ambiguous send reports the original ID to inspect before retrying. `--held` suppresses standalone orientation for held preparation, including newly registered roles. Include the artifact once in the HOLD or activation packet. Another harness also needs `--harness TARGET`, asserting caller-verified source HOLD.
 - `resume --new` starts Claude slots with `claude --session-id ID`, creating the conversation for a newly registered ID. Later launches resume it. It refuses Codex slots.
-- Repeat `--runner-pid PID` to inspect resident socket configuration. `--handoff-marker TEXT` preserves the original marker separately from the bounded role marker.
+- `--handoff-marker TEXT` preserves the original marker separately from the bounded role marker.
 
 Local inspection does not prove native project identity, pending-question state, quota or an effective Remote Control connection. The helper never selects ownership, activates work, stops frontends or changes a runner/daemon.
 
@@ -340,7 +340,7 @@ Every Claude ↔ Codex handoff starts one fresh root conversation for each selec
 
 1. For a prepared handoff, record the handoff ID, scope, current registry revision, and each role's source ID and previous destination ID in its handoff evidence. Record every fresh ID before launch or registry mutation. For Codex, create an empty persistent root thread in the existing native project and role root using the [native creation transaction](../../skills/game-create/contracts.md#native-identity-transaction). For Claude, reserve a fresh UUID and use the [new-session launch path](../../skills/game-create/contracts.md#claude-path).
 2. Use the installed `updateRegistry` API to replace only the selected roles' inactive `conversations[TARGET]` IDs in one revision-checked update. Verify that each destination differs from its source and previous destination, is unique across the registry, and leaves the effective source binding, worktree and hold unchanged. On a revision conflict, re-read and reconcile the exact scope and source bindings before proceeding.
-3. Plan the selected roles with `./node_modules/.bin/workspace-kit plan --role ROLE --harness TARGET --held`. If an old destination occupies the canonical pane, verify its recorded identity and idle exit before clearing the slot. Preserve any live turn, pending prompt or draft and report that blocker. Launch the fresh IDs with `./node_modules/.bin/workspace-kit resume --role ROLE --harness TARGET --held --handoff-marker ID`. Add `--new` for the first Claude launch only. After ambiguity, verify the native launch before retrying and resume only the fresh ID recorded for this handoff.
+3. Check the selected roles with `./node_modules/.bin/workspace-kit check --role ROLE --harness TARGET --held`. If an old destination occupies the canonical pane, verify its recorded identity and idle exit before clearing the slot. Preserve any live turn, pending prompt or draft and report that blocker. Launch the fresh IDs with `./node_modules/.bin/workspace-kit resume --role ROLE --harness TARGET --held --handoff-marker ID`. Add `--new` for the first Claude launch only. After ambiguity, verify the native launch before retrying and resume only the fresh ID recorded for this handoff.
 4. Supply the exact role and handoff ID, current checkpoint location, and the instruction to stay held. The checkpoint links approved work, branches and proof, unresolved original messages, questions and holds. Obtain the fresh conversation's acceptance before switching the harness.
 
 ### Verify and complete a handoff

@@ -33,14 +33,15 @@ The [role catalog](../../roles.json), startup orientation, shared tooling adopti
 | gc-0070 | Make one-app setup independent and introduce App Coordinator           | [gc-0070.md](../work/gc-0070.md) |
 | gc-0071 | Install the coordination and delivery tools for any single app         | [gc-0071.md](../work/gc-0071.md) |
 | gc-0072 | Make coordination bookkeeping optional                                 | [gc-0072.md](../work/gc-0072.md) |
-| gc-0073 | Upgrade kits across Games Workspace                                     | [gc-0073.md](../work/gc-0073.md) |
-| gc-0074 | Adopt the packaged delivery adapter                                     | [gc-0074.md](../work/gc-0074.md) |
-| gc-0075 | Simplify setup, compatibility checks and scheduled reviews              | [gc-0075.md](../work/gc-0075.md) |
-| gc-0076 | Verify historical delivery without reopening completed work             | [gc-0076.md](../work/gc-0076.md) |
+| gc-0073 | Upgrade kits across Games Workspace                                    | [gc-0073.md](../work/gc-0073.md) |
+| gc-0074 | Adopt the packaged delivery adapter                                    | [gc-0074.md](../work/gc-0074.md) |
+| gc-0075 | Simplify setup, compatibility checks and scheduled reviews             | [gc-0075.md](../work/gc-0075.md) |
+| gc-0076 | Verify historical delivery without reopening completed work            | [gc-0076.md](../work/gc-0076.md) |
 | gc-0077 | Stop and restart the workspace without a handoff                       | [gc-0077.md](../work/gc-0077.md) |
 | gc-0078 | Review ownership of workspace, kit and game files                      | [gc-0078.md](../work/gc-0078.md) |
 | gc-0081 | Simplify coordination and delivery                                     | [gc-0081.md](../work/gc-0081.md) |
-| gc-0082 | Simplify workspace code and getting-started guides                      | [gc-0082.md](../work/gc-0082.md) |
+| gc-0082 | Simplify workspace code and getting-started guides                     | [gc-0082.md](../work/gc-0082.md) |
 | gc-0083 | Retire spent handoff proofs and transaction scratch                    | [gc-0083.md](../work/gc-0083.md) |
-| gc-0084 | Update source Docker Engine and ShellCheck pins                         | [gc-0084.md](../work/gc-0084.md) |
+| gc-0084 | Update source Docker Engine and ShellCheck pins                        | [gc-0084.md](../work/gc-0084.md) |
 | gc-0085 | Migrate workspace metadata to canonical app and role names             | [gc-0085.md](../work/gc-0085.md) |
+| gc-0086 | Simplify the coordination, delivery and workspace CLIs                 | [gc-0086.md](../work/gc-0086.md) |

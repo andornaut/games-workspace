@@ -127,7 +127,7 @@ For Claude, that helper writes the per-conversation MCP configuration to ignored
 configuration are local runtime state.
 
 ```bash
-./node_modules/.bin/workspace-kit plan --role games-workspace
+./node_modules/.bin/workspace-kit check --role games-workspace
 node "$CK" --root "$COORDINATOR_ROOT" harness ready --role games-workspace
 node "$DK" --root "$COORDINATOR_ROOT" check-config
 ```
@@ -181,7 +181,7 @@ location, pins, roles and approvals.
    If the approved harness differs from the default, use `coordination-kit harness select`
    with the fresh `--expected-revision` and `--app` scope for the new game. The roles stay held.
 4. Install the game's locked dependencies in its primary checkout. Validate the full layout
-   from the coordinator checkout, run the scoped role plan and generate each role's held brief.
+   from the coordinator checkout, check the selected roles and generate each role's held brief.
    Its reported artifact belongs in the corresponding initial HOLD request. Verify actual
    replies and effective harness capability. Initialize desired delivery control as paused
    from the active registered Tech session before requesting runner startup.
@@ -204,7 +204,7 @@ from the trusted local workspace.
 ```bash
 APP_ID=example-app
 node "$DK" --root "$COORDINATOR_ROOT" check-config
-./node_modules/.bin/workspace-kit plan --role "$APP_ID/art" \
+./node_modules/.bin/workspace-kit check --role "$APP_ID/art" \
   --role "$APP_ID/gameplay" --role "$APP_ID/tech"
 ./node_modules/.bin/workspace-kit brief --role "$APP_ID/art" \
   --role "$APP_ID/gameplay" --role "$APP_ID/tech" --held
