@@ -73,6 +73,7 @@ Archie and :20 for Chibi, in the system time zone (America/Toronto).
 
 ## Workspace records
 
+- [Documentation index](docs/README.md)
 - <a id="roles"></a>[Role catalog](workspace-kit.json) and [cross-game policies](docs/design/game-policies.md)
 - [Coordination work records](docs/work/README.md)
 - <a id="conventions"></a>[Conventions](docs/guides/operations.md#conventions) and <a id="task-branch-cleanup"></a>[task branch cleanup](docs/guides/operations.md#task-branch-cleanup)
