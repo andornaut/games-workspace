@@ -6,13 +6,13 @@ registry, authority and backups when recovering an existing workspace. Use
 
 ## Choose the configuration by job
 
-| Job                                                               | Owner            | Where to configure it                                                                                                          |
-| ----------------------------------------------------------------- | ---------------- | ------------------------------------------------------------------------------------------------------------------------------ |
-| Register apps and roles, coordinate work, or set candidate review | Coordination Kit | `coordination-kit.json`                                                                                                        |
+| Job                                                               | Owner            | Where to configure it                                                                                                                 |
+| ----------------------------------------------------------------- | ---------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
+| Register apps and roles, coordinate work, or set candidate review | Coordination Kit | `coordination-kit.json`                                                                                                               |
 | Launch, stop, or resume agent sessions                            | Workspace Kit    | `workspace-kit.json` for session settings and runner management. Role identities, window names and briefs come from Coordination Kit. |
-| Build, check, or deploy an app                                    | Delivery Kit     | `delivery-kit.json` in the app checkout. Delivery Kit is installed only at the workspace root.                                 |
-| Declare or rebuild art assets                                     | Art Kit          | The app's asset declarations and build entry points.                                                                           |
-| Configure game runtime features                                   | Game Kit         | The consuming game's TypeScript and build config.                                                                              |
+| Build, check, or deploy an app                                    | Delivery Kit     | `delivery-kit.json` in the app checkout. Delivery Kit is installed only at the workspace root.                                        |
+| Declare or rebuild art assets                                     | Art Kit          | The app's asset declarations and build entry points.                                                                                  |
+| Configure game runtime features                                   | Game Kit         | The consuming game's TypeScript and build config.                                                                                     |
 
 Use the role address (`APP/ROLE`, or the app ID of a single-role app) when
 targeting an agent and the app ID when targeting delivery. In a shared workspace, pass the coordinator checkout
@@ -25,8 +25,9 @@ describes the existing workspace. For a fresh workspace, use app and kit paths r
 to the coordinator checkout. Start with the coordinator, then register apps and kits
 as they are added. Every app, kit and the workspace itself is an entry of `apps`;
 the workspace is the single-role app at `"."`, whose role receives wake failure
-reports. `"briefRoot": "."` keeps every role's brief in this checkout's
-[docs/roles/](../roles/README.md). Each kit
+reports. `"briefRoot": "docs/roles"` names the folder that holds the briefs,
+[docs/roles/](../roles/README.md): `<role>.md` for each declared role and an
+optional `<app id>.md` for an app. Each kit
 keeps its state in its own ignored folder at the root: `.coordination-kit/`,
 `.delivery-kit/` and `.workspace-kit/`. Schedules use the system time zone. See
 [workspace startup](operations.md#start-and-stop-the-workspace) for window names,
@@ -35,7 +36,7 @@ runner management and startup.
 ```json
 {
   "schema": 2,
-  "briefRoot": ".",
+  "briefRoot": "docs/roles",
   "apps": {
     "games-workspace": { "path": "." }
   }

@@ -1,6 +1,6 @@
 {
   "schema": 2,
-  "briefRoot": ".",
+  "briefRoot": "docs/roles",
   "apps": {
     "ada-the-navigator": {
       "name": "Ada the Navigator",

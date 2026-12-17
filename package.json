@@ -8,7 +8,7 @@
     "handoffs:check": "node scripts/handoff-storage.mjs"
   },
   "devDependencies": {
-    "@andornaut/coordination-kit": "https://github.com/andornaut/coordination-kit/releases/download/v20.3.1/coordination-kit-20.3.1.tgz",
+    "@andornaut/coordination-kit": "https://github.com/andornaut/coordination-kit/releases/download/v20.3.2/coordination-kit-20.3.2.tgz",
     "@andornaut/delivery-kit": "https://github.com/andornaut/delivery-kit/releases/download/v16.0.0/delivery-kit-16.0.0.tgz",
     "@andornaut/workspace-kit": "https://github.com/andornaut/workspace-kit/releases/download/v0.15.0/workspace-kit-0.15.0.tgz",
     "husky": "^9.1.7",
