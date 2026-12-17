@@ -17,14 +17,14 @@ Use game-sessions runtime/native preflight. The numbered transaction is the Code
 
 1. Persist a creation journal under the games-workspace’s ignored `.coordination-kit/` with slug, normalized game root, display name, authorization, a stable project idempotency key, role worktrees and per-step states. Preserve and reconcile any existing creation journal before taking up an interrupted creation. Write temp file, fsync, rename and fsync its directory for each transition.
 2. Reconcile journaled project IDs through `project/read` and paginated `project/list`. `project/create` accepts `idempotencyKey`, `name` and `roots: [{path: absoluteGameRoot}]`; reuse the same key after an ambiguous response. Persist `response.project.id` before the next mutation. Reject conflicting roots or multiple candidates.
-3. For each role, persist creation intent and a native listing baseline. `thread/start` must specify `projectId`, `cwd: absoluteGameRoot` and `ephemeral: false`, creating a root conversation rather than a spawned worker. Persist `response.thread.id` immediately, before `thread/name/set` or another start. Set the title to the full role key, such as `ada-the-navigator/tech`. Read back project association, cwd and parentage through supported metadata APIs. Store role-to-ID mapping in the journal.
+3. For each role, persist creation intent and a native listing baseline. `thread/start` must specify `projectId`, `cwd: absoluteRoleWorktree` and `ephemeral: false`, creating a root conversation rather than a spawned worker. Persist `response.thread.id` immediately, before `thread/name/set` or another start. Set the title to the full role key, such as `ada-the-navigator/tech`. Read back project association, cwd and parentage through supported metadata APIs. Store role-to-ID mapping in the journal.
 4. Thread creation has no assumed idempotency key. If its response is lost, mark it ambiguous; reconcile paginated `thread/list` (explicit project/cwd) and `thread/read` against the baseline and recorded intent. Verify visibility of empty persistent threads through supported metadata before treating a listing as complete. Adopt only an unambiguously identified root thread. Incomplete visibility or multiple candidates require parent/user reconciliation. Never blindly retry or silently archive a possible duplicate.
 5. Each returned thread registers itself with `ck join APP/ROLE` through the transaction below before game-sessions frontend recovery. Keep native creation, registration and infrastructure activation distinct.
 
 ### Claude path
 
 1. Persist the creation journal as in step 1.
-2. Create each role's Claude conversation in the game root, in its `sessions.windows` window of `claude-games`. Its first action is `ck join APP/ROLE` ([coordinated registration](#coordinated-registration)). Verify the native session ID and cwd before recording the step done.
+2. Create each role's Claude conversation in its role worktree (`<game>/.worktrees/<role>`), in its `sessions.windows` window of `claude-games`. Its first action is `ck join APP/ROLE` ([coordinated registration](#coordinated-registration)). Verify the native session ID and cwd before recording the step done.
 3. After an ambiguous launch, reconcile the conversation natively before creating another. Never bind two conversations to one role.
 
 ## Coordinated registration
