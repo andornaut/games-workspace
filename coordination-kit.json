@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "timezone": "America/Toronto",
-  "wakeMinutes": [30],
+  "wakeMinutes": [],
   "kits": {
     "art-kit": {
       "path": "../art-kit"

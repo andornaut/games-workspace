@@ -41,7 +41,7 @@ When a source session cannot run its checklist (quota exhausted, crashed, unreac
 Verify every target role’s exact identity and acceptance using the [handoff procedure](../../docs/guides/operations.md#verify-and-complete-a-handoff). Obtain that acceptance before selecting the target harness.
 
 1. Follow the generic selection and activation procedure. If the workspace coordinator transfers, its source selects after target acceptance, and its target registers after selection. Send the activation checklist through the durable store. Each target checks `main` against `origin/main`, verifies relevant kit tags and candidates, and re-prompts recorded unanswered questions as in [game-sessions](../game-sessions/SKILL.md#resume-existing-sessions).
-2. Start or rebind selected runners with `npm start -- --role G/tech` under each target Tech operator at its authorized boundary. Verify one lock holder, a supported coordinator CLI and the next genuine :30 review.
+2. Start or rebind selected runners with `npm start -- --role G/tech` under each target Tech operator at its authorized boundary. Verify one lock holder, a supported coordinator CLI and the next normal departure.
 3. Follow the [source closeout procedure](../../docs/guides/operations.md#verify-and-complete-a-handoff) for exit receipts and completion. Retain a compact outcome and canonical links, then remove generated transfer payloads once their consumers finish.
 
 ## Rollback (before completed)

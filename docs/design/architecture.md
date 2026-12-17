@@ -6,13 +6,13 @@ workspace's installation and registration steps, see [Workspace setup](../guides
 
 ## Choose a setup
 
-| Need | Minimum setup |
-| --- | --- |
-| Durable work, decisions, messages and handoffs | Coordination Kit |
-| Scheduled or ad hoc delivery for one or more apps | Delivery Kit |
-| Delivery tied to registered operators, events and reviews | Coordination Kit + Delivery Kit |
-| Managed agent sessions and recovery, even for one app | Coordination Kit + Workspace Kit |
-| Managed sessions and delivery lanes from one workspace | All three kits |
+| Need                                                      | Minimum setup                    |
+| --------------------------------------------------------- | -------------------------------- |
+| Durable work, decisions, messages and handoffs            | Coordination Kit                 |
+| Scheduled or ad hoc delivery for one or more apps         | Delivery Kit                     |
+| Delivery tied to registered operators, events and reviews | Coordination Kit + Delivery Kit  |
+| Managed agent sessions and recovery, even for one app     | Coordination Kit + Workspace Kit |
+| Managed sessions and delivery lanes from one workspace    | All three kits                   |
 
 Start with the [kit setup links](../../README.md#choose-a-setup) or group apps that
 share operators and policies in one workspace. Each app keeps its own Git
@@ -21,13 +21,13 @@ Game Kit and Art Kit are optional game development libraries.
 
 ## Responsibility boundaries
 
-| Component | Owns |
-| --- | --- |
+| Component        | Owns                                                                                                                                       |
+| ---------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
 | Coordination Kit | The role registry and durable records for work, messages, decisions, holds and handoffs. It builds review briefs and routes notifications. |
-| Delivery Kit | Lane schedules, delivery requests, isolated gates, exact-commit pushes and observation of CI and deployment. |
-| Workspace Kit | Planning, starting and recovering registered agent sessions. It starts Delivery Kit runners for explicitly delegated lanes. |
-| Games Workspace | The three games' role configuration, shared policy, schedules and operational coordination. |
-| App repository | Product design, source, gate commands and the CI workflow that builds its release artifact. |
+| Delivery Kit     | Lane schedules, delivery requests, isolated gates, exact-commit pushes and observation of CI and deployment.                               |
+| Workspace Kit    | Planning, starting and recovering registered agent sessions. It starts Delivery Kit runners for explicitly delegated lanes.                |
+| Games Workspace  | The three games' role configuration, shared policy, schedules and operational coordination.                                                |
+| App repository   | Product design, source, gate commands and the CI workflow that builds its release artifact.                                                |
 
 ### Interface rules
 
@@ -60,7 +60,7 @@ label changes, publishing a role address and moving the live checkout.
 
 Workspace Kit starts registered roles and any delegated Delivery Kit lanes.
 Agents use the shared Coordination Kit inbox. Each game has one resident
-runner, and Ada's runner triggers the shared hourly review. GitHub Actions
+runner. GitHub Actions
 builds and deploys each admitted game commit to Cloudflare.
 
 ## Projects
@@ -124,9 +124,9 @@ documentation-only path and recovery procedure.
 Keep design and work specifications in Git with their app. Use the coordination
 store for current ownership, progress, questions and holds.
 
-## Scheduled reviews
+## Monitoring
 
-The games-workspace coordinator uses the hourly :30 review to reconcile messages and handoffs, surface owner decisions, and route blockers. [Monitoring](../guides/operations.md#monitoring) defines the review evidence and procedure.
+The games-workspace coordinator reconciles messages and handoffs on inbox notices, owner updates and requested reviews. [Monitoring](../guides/operations.md#monitoring) defines the evidence and procedure.
 
 ## Ownership and authority
 
@@ -187,12 +187,12 @@ workspace/
 | Each repository, ignored `.worktrees/`                                                            | Role and task checkouts. Commits belong to the owning repository.                                                |
 | Coordinator `.coordination-kit/registry.json` and `.coordination-kit/route.json`                  | Native role bindings, ownership and scheduled review routing.                                                    |
 | Coordinator `.coordination-kit/coordination/` and `.coordination-kit/coordination-authority.json` | The canonical journal, committed role records and verified authority selection.                                  |
-| Coordinator `var/apps/<app>/bus/`                                                               | Delivery control, resident state, logs and ingest cursors.                                                       |
+| Coordinator `var/apps/<app>/bus/`                                                                 | Delivery control, resident state, logs and ingest cursors.                                                       |
 | Coordinator `.coordination-kit/handoffs/` and `.coordination-kit/session-frontends/`              | Live checkpoints and generated per-conversation Claude channel configuration.                                    |
 | Coordinator `var/handoffs/`                                                                       | Review receipts, retained evidence and checkpoint history.                                                       |
 | Coordinator `var/transactions/<repository>/<work-id>/<attempt>/`                                  | Generated handoff data removed after closure and the last consumer.                                              |
 | Configured external state root, or `.coordination-kit/` when unset                                | Wake and channel state and artifacts.                                                                            |
-| Coordinator `.coordination-kit/reviews/`                                                         | Scheduled review records.                                                                                       |
+| Coordinator `.coordination-kit/reviews/`                                                          | Scheduled review records.                                                                                        |
 | Coordinator `var/reviews/` and `var/scratch/`                                                     | Retained review evidence and temporary output as needed.                                                         |
 | Outside the coordinator checkout                                                                  | Independent backups and restore evidence.                                                                        |
 | GitHub releases                                                                                   | Exact kit archives pinned in consumer lockfiles and verified by checksum.                                        |

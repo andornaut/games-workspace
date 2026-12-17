@@ -45,3 +45,4 @@ The [role catalog](../../roles.json), startup orientation, shared tooling adopti
 | gc-0084 | Update source Docker Engine and ShellCheck pins                        | [gc-0084.md](../work/gc-0084.md) |
 | gc-0085 | Migrate workspace metadata to canonical app and role names             | [gc-0085.md](../work/gc-0085.md) |
 | gc-0086 | Simplify the coordination, delivery and workspace CLIs                 | [gc-0086.md](../work/gc-0086.md) |
+| gc-0087 | Retire periodic workspace reviews                                      | [gc-0087.md](../work/gc-0087.md) |

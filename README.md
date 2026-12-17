@@ -12,13 +12,13 @@ policies and release schedules. Each game owns its source, design, build and CI 
 
 ## Projects and kits
 
-| Project | Use it for |
-| --- | --- |
+| Project                                                           | Use it for                                                                                       |
+| ----------------------------------------------------------------- | ------------------------------------------------------------------------------------------------ |
 | [Coordination Kit](https://github.com/andornaut/coordination-kit) | Tracking work, decisions, messages and handoffs, from a single repository to a shared workspace. |
-| [Delivery Kit](https://github.com/andornaut/delivery-kit) | Running scheduled and one-off delivery, gating exact commits and tracking CI and deployment. |
-| [Workspace Kit](https://github.com/andornaut/workspace-kit) | Starting, stopping and recovering registered agent sessions and delegated delivery runners. |
-| [Game Kit](https://github.com/andornaut/game-kit) | Sharing game runtime, input, UI and layout code. |
-| [Art Kit](https://github.com/andornaut/art-kit) | Producing and validating game assets at build time. |
+| [Delivery Kit](https://github.com/andornaut/delivery-kit)         | Running scheduled and one-off delivery, gating exact commits and tracking CI and deployment.     |
+| [Workspace Kit](https://github.com/andornaut/workspace-kit)       | Starting, stopping and recovering registered agent sessions and delegated delivery runners.      |
+| [Game Kit](https://github.com/andornaut/game-kit)                 | Sharing game runtime, input, UI and layout code.                                                 |
+| [Art Kit](https://github.com/andornaut/art-kit)                   | Producing and validating game assets at build time.                                              |
 
 For one app, start with [standalone Coordination Kit](https://github.com/andornaut/coordination-kit/blob/main/docs/guides/standalone.md)
 to track work, or [Delivery Kit's single-app guide](https://github.com/andornaut/delivery-kit/blob/main/docs/guides/single-app.md)
@@ -62,11 +62,11 @@ shared policy, routing and review.
 Tech lands checked changes on local `main`. Each game's resident runner gates
 and pushes the exact admitted commit. GitHub Actions builds and deploys it to
 Cloudflare. Hourly departures run at :00 for Ada the Navigator, :10 for Archie
-and :20 for Chibi. The shared review runs at :30. All times are America/Toronto.
+and :20 for Chibi. All times are America/Toronto.
 
 - [Delivery and controls](docs/guides/operations.md#delivery)
 - <a id="role-messaging"></a>[Role messaging](docs/guides/operations.md#role-messaging)
-- <a id="monitoring"></a>[Scheduled reviews](docs/guides/operations.md#monitoring)
+- <a id="monitoring"></a>[Monitoring](docs/guides/operations.md#monitoring)
 - <a id="sessions-and-handoffs"></a>[Sessions and handoffs](docs/guides/operations.md#sessions-and-handoffs)
 - <a id="inspect-and-resume"></a>[Inspect and resume](docs/guides/operations.md#inspect-and-resume)
 

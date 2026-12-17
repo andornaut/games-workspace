@@ -154,13 +154,13 @@ node "$CK" --root "$COORDINATOR_ROOT" msg done ID --work ck-0017
 
 ## Monitoring
 
-The Ada runner asks Coordination Kit to store the hourly :30 America/Toronto
-review. Use Delivery Kit status and the exact CI or deployment receipt for
+Review work on inbox notices, owner updates and explicit review requests.
+Use Delivery Kit status and the exact CI or deployment receipt for
 routine results. Treat delivery failures, unexpected skips, unresolved work
 and decisions as action items. On versions that also send routine completion
 notices, acknowledge each exact original against the existing receipt.
-Inspect a stored brief with `review show --app ID --slot ISO_TIMESTAMP` using
-the review host's app ID. Coordination Kit stores scheduled review records in
+Inspect an existing review brief with `review show --app ID --slot ISO_TIMESTAMP` using
+the review host's app ID. Coordination Kit stores historical review records in
 `.coordination-kit/reviews/`.
 
 Lead with user decisions, fresh failures, overdue handoffs and the next action
@@ -181,11 +181,11 @@ inventory available for reconciliation, including work outside the route.
 2. Work from exact originals and owner dispositions. Prioritize user replies and dependency unblockers, then process independent work. Verify each retained item’s reason, owner and next boundary.
 3. Use the existing owner pull or handoff for unread, unconfirmed or ambiguous cases. Send new confirmed unblockers with `msg send --intent unblock`. Existing wake deduplication and recipient guards apply. Reconcile ambiguity before any retry and preserve guarded originals.
 4. Surface pending user decisions through their owning session's structured prompt. Preserve unanswered questions, source holds and independent work. Never answer or cancel another owner's question, interrupt or restart its turn, or treat silence as a decision. Route release failures and cross-role dependencies to the role that can resolve them.
-5. Escalate items unhandled or repeatedly deferred across two scheduled slots in one packet per owner. Include each exact ID, blocker and next action. The existing review routes overdue retained dependencies once per original, owner and required action. Reuse that packet while those facts are unchanged. Ask owners to close finished or stalled jobs after preserving diagnostics. Retain protected live resources and unresolved ownership.
-6. Close the slot's review notice in the same pass. Link existing dispositions on the original messages, work records or accepted successors. Record a new receipt only for a result the existing records cannot express.
+5. Escalate retained items past their stated next boundary in one packet per owner. Include each exact ID, blocker and next action. Reuse that packet while those facts are unchanged. Ask owners to close finished or stalled jobs after preserving diagnostics. Retain protected live resources and unresolved ownership.
+6. Close the input notice after handling it. Link existing dispositions on the original messages, work records or accepted successors. Record a new receipt only for a result the existing records cannot express.
 7. Report current counts from Coordination Kit and name each unresolved item's owner and next boundary. Include unavailable scopes. Claim a fully drained backlog only when no open messages remain and visibility is complete.
 
-Use the existing teams for the hourly :30 reviews. Adding or changing a workspace trigger or schedule requires user approval. Preserve handoff and activation guards when communicating with held owners.
+Adding or changing a workspace trigger or schedule requires user approval. Preserve handoff and activation guards when communicating with held owners.
 
 ### Coordination storage
 
