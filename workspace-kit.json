@@ -1,13 +1,6 @@
 {
-  "schema": 2,
-  "sessions": {
-    "namespace": "games",
-    "claudeRemoteControl": true
-  },
-  "delivery": {
-    "managed": true,
-    "notify": [
-      "games-workspace"
-    ]
-  }
+  "schema": 3,
+  "tmux": { "namespace": "games" },
+  "claude": { "remoteControl": true },
+  "delivery": { "managed": true, "notify": ["games-workspace"] }
 }

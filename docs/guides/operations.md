@@ -305,7 +305,7 @@ A successful full `npm start` resumes automatic wakes on the existing bindings.
 
 Run from the primary games-workspace checkout or pass its path with `--root`. Pass addresses to narrow a command.
 
-`workspace-kit.json` sets `sessions.claudeRemoteControl` to `true` and no title
+`workspace-kit.json` sets `claude.remoteControl` to `true` and no title
 prefix, so each Claude Remote Control title is the role's window name, such as
 `ada-tech`. The Claude app groups game roles under their game folder and the
 kits and coordinator under `games-workspace`. A changed title applies on the
@@ -439,27 +439,27 @@ unresolved hold can keep the checkout at its original location.
 
 ## This repository
 
-| Path                                | Committed | Contents                                                                                            |
-| ----------------------------------- | --------- | --------------------------------------------------------------------------------------------------- |
-| `README.md`                         | yes       | Project overview and documentation links                                                            |
-| `workspace-kit.json`                | yes       | Session namespace, Claude Remote Control and delivery runner management |
-| `coordination-kit.json`             | yes       | Workspace configuration: games, kits, the workspace app, roles, short names and the brief root |
-| `docs/`                             | yes       | Workspace runbooks, shared policy, design, role briefs and work history |
-| `scripts/`                          | yes       | Handoff storage check                                                                               |
-| `skills/`                           | yes       | Coordinator-local skills for game creation, handoff, session recovery and status                    |
-| `tests/container/`                  | yes       | Isolated source check wrappers                                                                      |
-| `.github/`                          | yes       | Source check and AI attribution workflows, Dependabot configuration                                 |
-| `Makefile`                          | yes       | `make check` entry point                                                                            |
-| `package.json`, `package-lock.json` | yes       | The pinned Coordination Kit, Delivery Kit and Workspace Kit releases                                |
-| `node_modules/`                     | no        | The installed kits                                                                                  |
-| `.worktrees/`                       | no        | Worktrees for changes to this repository                                                            |
-| `.coordination-kit/`                | no        | Native bindings, live checkpoints, wake and channel state, artifacts and the coordination journal   |
-| `.delivery-kit/`                    | no        | Root runner state and each game's bus (`apps/<app>/bus/`)                                           |
-| `.workspace-kit/`                   | no        | Workspace Kit locks, generated briefs and Claude frontend launch configuration                      |
-| `var/`                              | no        | Historical evidence, handoff receipts and transaction scratch                                       |
-| `.claude/`                          | no        | Harness-local files, a link per project skill in `skills/` and Coordination Kit's managed skills    |
-| `.codex/`                           | no        | Codex skill links to `.claude/skills/`                                                              |
-| `.agents/`                          | no        | Codex discovery links to `skills/`                                                                  |
+| Path                                | Committed | Contents                                                                                          |
+| ----------------------------------- | --------- | ------------------------------------------------------------------------------------------------- |
+| `README.md`                         | yes       | Project overview and documentation links                                                          |
+| `workspace-kit.json`                | yes       | Session namespace, Claude Remote Control and delivery runner management                           |
+| `coordination-kit.json`             | yes       | Workspace configuration: games, kits, the workspace app, roles, short names and the brief root    |
+| `docs/`                             | yes       | Workspace runbooks, shared policy, design, role briefs and work history                           |
+| `scripts/`                          | yes       | Handoff storage check                                                                             |
+| `skills/`                           | yes       | Coordinator-local skills for game creation, handoff, session recovery and status                  |
+| `tests/container/`                  | yes       | Isolated source check wrappers                                                                    |
+| `.github/`                          | yes       | Source check and AI attribution workflows, Dependabot configuration                               |
+| `Makefile`                          | yes       | `make check` entry point                                                                          |
+| `package.json`, `package-lock.json` | yes       | The pinned Coordination Kit, Delivery Kit and Workspace Kit releases                              |
+| `node_modules/`                     | no        | The installed kits                                                                                |
+| `.worktrees/`                       | no        | Worktrees for changes to this repository                                                          |
+| `.coordination-kit/`                | no        | Native bindings, live checkpoints, wake and channel state, artifacts and the coordination journal |
+| `.delivery-kit/`                    | no        | Root runner state and each game's bus (`apps/<app>/bus/`)                                         |
+| `.workspace-kit/`                   | no        | Workspace Kit locks, generated briefs and Claude frontend launch configuration                    |
+| `var/`                              | no        | Historical evidence, handoff receipts and transaction scratch                                     |
+| `.claude/`                          | no        | Harness-local files, a link per project skill in `skills/` and Coordination Kit's managed skills  |
+| `.codex/`                           | no        | Codex skill links to `.claude/skills/`                                                            |
+| `.agents/`                          | no        | Codex discovery links to `skills/`                                                                |
 
 See [where state lives](../design/architecture.md#where-state-lives) for runtime state and backup locations.
 
