@@ -185,7 +185,7 @@ inventory available for reconciliation, including work outside the route.
 6. Close the slot's review notice in the same pass. Link existing dispositions on the original messages, work records or accepted successors. Record a new receipt only for a result the existing records cannot express.
 7. Report current counts from Coordination Kit and name each unresolved item's owner and next boundary. Include unavailable scopes. Claim a fully drained backlog only when no open messages remain and visibility is complete.
 
-Use the existing hourly :30 reviews without adding timers or teams. Preserve handoff and activation guards when communicating with held owners.
+Use the existing teams for the hourly :30 reviews. Adding or changing a workspace trigger or schedule requires user approval. Preserve handoff and activation guards when communicating with held owners.
 
 ### Coordination storage
 

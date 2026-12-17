@@ -53,7 +53,7 @@ The store sends no wake to an unregistered, unbound or held recipient, and a Cod
 
 The coordinator owns communication health and escalation; it is not a relay. Frontend bridge and authentication repair remain separate integration-owner responsibilities.
 
-Use the existing hourly :30 America/Toronto reviews to drain the whole backlog and escalate messages open across two slots. Follow the [review procedure](../guides/operations.md#monitoring); add no daemon or timer.
+Use the hourly :30 America/Toronto reviews to drain the whole backlog and escalate messages open across two slots. Follow the [review procedure](../guides/operations.md#monitoring). Adding or changing a workspace trigger or schedule requires user approval.
 
 At the hourly review, existing wake deduplication and recipient guards apply. Escalate originals still open after two scheduled reviews in one packet per owner with exact IDs and required actions. Carry forward the existing escalation until its blocker, owner or required action changes. Close the review notice once its dispositions are recorded, and track unresolved work on the original or its verified successor.
 
