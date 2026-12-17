@@ -49,9 +49,9 @@ successful restart. To set up a different workspace, follow
 [Workspace Kit's getting-started guide](https://github.com/andornaut/workspace-kit/blob/main/docs/guides/getting-started.md).
 
 Use `games-workspace` as the coordinator's public role and slash-qualified
-addresses such as `ada-the-navigator/tech` for game roles. The role catalog
-in `briefs` of [workspace-kit.json](workspace-kit.json) defines the
-responsibilities and startup guidance.
+addresses such as `ada-the-navigator/tech` for game roles. The
+[role briefs](docs/roles/README.md) define each role's responsibilities and
+startup guidance.
 Art and Gameplay own their designs and handoffs. Tech integrates and checks
 game changes. Kit owners maintain and publish their kits. Games Workspace owns
 shared policy, routing and review.
@@ -74,7 +74,7 @@ Archie and :20 for Chibi, in the system time zone (America/Toronto).
 ## Workspace records
 
 - [Documentation index](docs/README.md)
-- <a id="roles"></a>[Role catalog](workspace-kit.json) and [cross-game policies](docs/design/game-policies.md)
+- <a id="roles"></a>[Role briefs](docs/roles/README.md) and [cross-game policies](docs/design/game-policies.md)
 - [Coordination work records](docs/work/README.md)
 - <a id="conventions"></a>[Conventions](docs/guides/operations.md#conventions) and <a id="task-branch-cleanup"></a>[task branch cleanup](docs/guides/operations.md#task-branch-cleanup)
 - <a id="this-repository"></a>[Repository layout](docs/guides/operations.md#this-repository) and <a id="source-checks"></a>[source checks](docs/guides/operations.md#source-checks)

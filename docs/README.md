@@ -19,6 +19,11 @@ delivery schedule.
 - [Operating the workspace](guides/operations.md) covers delivery, messaging,
   monitoring, sessions and conventions.
 
+## Roles
+
+- [Role briefs](roles/README.md) describe each role's responsibilities,
+  boundaries and tools.
+
 ## Work
 
 - [Coordinator work records](work/README.md) describe each `gc-*` request.

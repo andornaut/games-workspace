@@ -354,18 +354,20 @@ For a display-name change, update the conversation and project labels, tmux
 window, skills and documentation. Keep the registry ID and checkout path
 stable. A display-name change needs no outage.
 
-To rename the coordinator, rename its app; `coordinator` follows.
+To rename the coordinator, rename its app. Wake failure reports go to the
+default role of the app at `.`, so they follow.
 
 1. Finish or cancel any open handoff of the coordinator.
 2. From the coordinator's session or a plain shell, run `ck rename OLD NEW`. It
-   renames the app in `coordination-kit.json`, sets `coordinator`, records
+   renames the app in `coordination-kit.json`, records
    `"renamed": {"OLD": "NEW"}`, renames the registry key with its bindings and
    moves `.coordination-kit/handoffs/OLD/`.
 3. Commit `coordination-kit.json`.
 4. Run `ck join` in the coordinator's session.
 
-History recorded under the old name reads under the new one. Update scripts,
-briefs and other kits' configuration that name the old ID.
+History recorded under the old name reads under the new one. Rename the
+coordinator's brief in `docs/roles/` to the new ID, and update scripts and
+other kits' configuration that name the old ID.
 
 For a repository and checkout rename, prepare everything before opening one
 maintenance window:
@@ -439,9 +441,9 @@ unresolved hold can keep the checkout at its original location.
 | Path                                | Committed | Contents                                                                                            |
 | ----------------------------------- | --------- | --------------------------------------------------------------------------------------------------- |
 | `README.md`                         | yes       | Project overview and documentation links                                                            |
-| `workspace-kit.json`                | yes       | Session namespace, window names, delivery runner management and the role catalog for startup briefs |
-| `coordination-kit.json`             | yes       | Workspace configuration: games, kits, the workspace app, roles and the coordinator                  |
-| `docs/`                             | yes       | Workspace runbooks, shared policy, design and work history                                          |
+| `workspace-kit.json`                | yes       | Session namespace, window names and delivery runner management |
+| `coordination-kit.json`             | yes       | Workspace configuration: games, kits, the workspace app, roles, short names and the brief root |
+| `docs/`                             | yes       | Workspace runbooks, shared policy, design, role briefs and work history |
 | `scripts/`                          | yes       | Handoff storage check                                                                               |
 | `skills/`                           | yes       | Coordinator-local skills for game creation, handoff, session recovery and status                    |
 | `tests/container/`                  | yes       | Isolated source check wrappers                                                                      |

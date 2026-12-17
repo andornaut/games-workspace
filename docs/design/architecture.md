@@ -80,9 +80,9 @@ Every game has three permanent roles, Art, Gameplay and Tech. Each registered ki
 
 Substantive work goes to short-lived workers, each in its own worktree and branch. The parent role reviews and integrates their results.
 
-The role catalog in `briefs` of [workspace-kit.json](../../workspace-kit.json)
-defines roles, scopes and boundaries. Workspace Kit uses it to build startup
-briefs.
+Each role's brief in [docs/roles/](../roles/README.md) defines its
+responsibilities, boundaries and tools. Workspace Kit hands it to the role's
+sessions at startup.
 
 ## coordination-kit: how roles talk and keep records
 
@@ -124,13 +124,14 @@ The games-workspace coordinator reconciles messages and handoffs on inbox notice
 ## Ownership and authority
 
 - Only the user makes decisions. Roles ask through structured prompts with a recommendation first, and an unanswered question blocks only the work that depends on it.
+- The registry, role briefs and tool lists grant no activation, write, publication or delivery authority.
 - Each role writes only its own worktree and records. Only the owner writes its work, question and hold records. The registry changes only through Coordination Kit `join`, handoff and `rename` commands.
 - Delivery is never paused for polish. Required red gates, game-breaking failures and explicit user pauses are the only delivery blockers.
 - Shared product rules live in [game policies](game-policies.md); game-specific specifications stay with each game.
 
 ## Where state lives
 
-Games Workspace tracks this instance's configuration, kit pins, role catalog
+Games Workspace tracks this instance's configuration, kit pins, role briefs
 and shared policy. Workspace Kit
 owns the reusable session launcher, recovery and role-brief rendering. Coordination Kit owns the store and messaging implementation. Delivery
 Kit owns the delivery engine and generic workflow templates.
@@ -146,9 +147,9 @@ Game and kit paths are relative to the coordinator checkout in `coordination-kit
 workspace/
   games-workspace/
     coordination-kit.json            tracked app and role configuration
-    workspace-kit.json               tracked session, delivery and role catalog settings
+    workspace-kit.json               tracked session and delivery settings
     package.json, package-lock.json  tracked kit pins
-    docs/, scripts/, skills/, tests/ tracked policy, tooling and checks
+    docs/, scripts/, skills/, tests/ tracked policy, role briefs, tooling and checks
     .worktrees/                      ignored task checkouts
     node_modules/                    local installation
     .coordination-kit/               ignored coordination state
@@ -171,7 +172,7 @@ workspace/
     .worktrees/                      ignored checkout paths for role branches
       art/, gameplay/, tech/
   coordination-kit/
-    .worktrees/coordinator/          ignored checkout path for the kit role
+    .worktrees/default/              ignored checkout path for the kit role
 ```
 
 | Location                                                                                          | Contents                                                                                                                                     |
