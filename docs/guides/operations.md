@@ -88,7 +88,7 @@ Each role runs in its app's primary checkout on the default branch; the three ro
 
 ### Start and stop the workspace
 
-Run `npm start` after a reboot, a crash or a partial start to resume the same conversations, and `npm stop` before rebooting or to put the workspace idle. To start or stop only some sessions, run `./node_modules/.bin/workspace-kit start ADDRESS...` or `stop ADDRESS...`, which leave wakes and the runner alone. Workspace Kit's [session operations](https://github.com/andornaut/workspace-kit/blob/main/docs/guides/operations.md#start-and-recover-sessions) define the behavior. A harness change goes through [game-handoff](../../skills/game-handoff/SKILL.md).
+Run `npm start` after a reboot, a crash or a partial start to resume the same conversations, and `npm stop` before rebooting or to put the workspace idle. To start or stop only some sessions, run `./node_modules/.bin/workspace-kit start ADDRESS...` or `stop ADDRESS...`, which leave wakes and the runner alone. Workspace Kit's [session operations](https://github.com/andornaut/workspace-kit/blob/main/docs/guides/operations.md#start-and-recover-sessions) define the behavior. A harness change goes through [game-sessions](../../.agents/skills/game-sessions/SKILL.md#prepare).
 
 ### Resume a role
 
@@ -117,7 +117,7 @@ Every handoff starts one root conversation for each selected role (fresh for Cla
 5. If the coordinator moves, address COMPLETE to the exact outgoing conversation after activation, using its verified idle pane when needed, with the handoff IDs, registry revision and a shared exit receipt path in the handoff evidence. It replies in the shared receipt. Preserve pending questions and drafts if a conversation is guarded.
 6. Exit held source frontends through their supported idle exit. Record the source roles exited, any blocked exits and owned MCP cleanup. A moving coordinator's source writes that evidence and exits last. The bound coordinator checks each selected source frontend for an actual exit before marking the handoff completed. Preserve runners, their gates and unrelated services.
 
-If the target lacks quota, leave prepared targets idle and keep routing unchanged. If a source session has ended, use the [recovery prepare](../../skills/game-handoff/recovery.md). A handoff never starts tests, builds or releases only to move ownership.
+If the target lacks quota, leave prepared targets idle and keep routing unchanged. If a source session has ended, use the [recovery prepare](../../.agents/skills/game-sessions/recovery.md). A handoff never starts tests, builds or releases only to move ownership.
 
 ## Rename the coordinator
 

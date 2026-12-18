@@ -1,6 +1,6 @@
 # Getting started
 
-Set up the games-workspace coordinator checkout after [Workspace Kit's getting started](https://github.com/andornaut/workspace-kit/blob/main/docs/guides/getting-started.md), which covers the kit prerequisites, installation and registration. To resume existing sessions, use [game-sessions](../../skills/game-sessions/SKILL.md).
+Set up the games-workspace coordinator checkout after [Workspace Kit's getting started](https://github.com/andornaut/workspace-kit/blob/main/docs/guides/getting-started.md), which covers the kit prerequisites, installation and registration. To recover existing sessions, use [game-sessions](../../.agents/skills/game-sessions/SKILL.md#recover-repair).
 
 ## Prerequisites
 
@@ -16,18 +16,7 @@ From the primary games-workspace checkout, install the pinned kits. [Commands](.
 npm ci --ignore-scripts
 ```
 
-Link each tracked project skill from `.claude/skills`, with relative links from `.codex/skills` and the Codex discovery links in `.agents/skills`.
-
-```sh
-mkdir -p .claude/skills .codex/skills .agents/skills
-for skill_path in skills/*/SKILL.md; do
-  skill_dir="$(dirname "$skill_path")"
-  skill_name="$(basename "$skill_dir")"
-  ln -sT "../../$skill_dir" ".claude/skills/$skill_name"
-  ln -sT "../../.claude/skills/$skill_name" ".codex/skills/$skill_name"
-  ln -sT "../../$skill_dir" ".agents/skills/$skill_name"
-done
-```
+The project skills, including Coordination Kit's managed skills that `ck join` keeps current, are committed in `.agents/skills/`, which Codex reads; the committed `.claude/skills` link points Claude Code at the same folder.
 
 ## Register the coordinator
 
@@ -41,7 +30,7 @@ When recovering a workspace, preserve the existing `.coordination-kit/` store an
 
 ## Add a game
 
-Use [game-create](../../skills/game-create/SKILL.md) for authorized creation and its [registration contract](../../skills/game-create/contracts.md#coordinated-registration) for the coordinated writes. For an existing repository, start from its verified location, pins, roles and approvals.
+Use [game-create](../../.agents/skills/game-create/SKILL.md) for authorized creation and its [registration contract](../../.agents/skills/game-create/contracts.md#coordinated-registration) for the coordinated writes. For an existing repository, start from its verified location, pins, roles and approvals.
 
 1. Prepare the game repository on `main` with its source, checks, kit pins, lockfile and a schema 1 `delivery-kit.json` ([values](../reference/configuration.md#delivery-kitjson)). For a new game, set `cron` to an approved unused minute, keep `deploy.mode` `"none"` until separately approved, and start `gate` with type checking and a small boot smoke suite, keeping any check that hosted CI does not cover. Meet Delivery Kit's [Git settings](https://github.com/andornaut/delivery-kit/blob/main/docs/reference/configuration.md#git-settings).
 2. Add `.worktrees/` to the game's `.gitignore`. Every role runs in the game's primary checkout on `main`, so verify that the native project and each persistent root conversation start there.

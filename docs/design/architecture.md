@@ -53,7 +53,7 @@ Games Workspace tracks this instance's configuration, kit pins, role instruction
 | `package.json`, `package-lock.json`                     | yes     | The pinned Coordination Kit, Delivery Kit and Workspace Kit releases                                                            |
 | `docs/`                                                 | yes     | Guides, reference, design, shared policy, role instructions and work records                                                    |
 | `scripts/`, `tests/container/`, `Makefile`              | yes     | The handoff storage check and the isolated `make check` wrappers                                                                |
-| `skills/`                                               | yes     | Coordinator skills for game creation, handoff, session recovery and status                                                      |
+| `.agents/skills/`, `.claude/skills`                     | yes     | Workspace skills (app-status, game-create, game-sessions), Coordination Kit's managed skills and the Claude Code link           |
 | `.github/`                                              | yes     | Source check and AI attribution workflows, Dependabot configuration                                                             |
 | `node_modules/`                                         | no      | The installed kits                                                                                                              |
 | `.worktrees/`                                           | no      | Worker checkouts; commits belong to this repository                                                                             |
@@ -63,7 +63,7 @@ Games Workspace tracks this instance's configuration, kit pins, role instruction
 | `var/handoffs/`                                         | no      | Review receipts and retained evidence; app handoff evidence under `apps/<app-id>/`                                              |
 | `var/transactions/<repository>/<work-id>/<attempt>/`    | no      | Generated [handoff data](../guides/operations.md#transaction-scratch), removed after closure and the last consumer              |
 | `var/reviews/`, `var/scratch/`                          | no      | Retained review evidence and temporary output                                                                                   |
-| `.claude/`, `.codex/`, `.agents/`                       | no      | Harness-local files, project skill links and Coordination Kit's managed skills                                                  |
+| Other `.agents/` and `.claude/` entries, `.codex/`      | no      | Harness-local files                                                                                                             |
 
 Each other repository tracks its source, tests, configuration, lockfiles, design, approved work specifications and public decision lines, and keeps worker checkouts in its ignored `.worktrees/` (such as `archies-dog-walks/.worktrees/adw-0123/`). Independent backups and restore evidence live outside the coordinator checkout. GitHub releases hold the exact kit archives that consumer lockfiles pin and verify by checksum.
 
