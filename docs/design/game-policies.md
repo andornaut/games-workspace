@@ -1,6 +1,6 @@
 # Cross-game policies
 
-These policies apply to every current and future game. Game-specific rules and explicit user decisions keep their scope. A rule changes only what it states: it authorizes no unapproved feature, releases no independent hold, activates or restarts no owner and keeps existing behavior it does not name.
+These policies apply to every current and future game. Game-specific rules and explicit user decisions keep their scope. A rule changes only what it states: it authorizes no unapproved feature, releases no independent hold, activates or restarts no owner and keeps existing behavior it does not name. Policy approval alone does not establish consumer implementation or acceptance.
 
 ## Ownership and communication
 
@@ -17,7 +17,7 @@ To define or change a policy:
 
 Implement requested or approved scope only; a question is not authorization. The decision's owner opens a visible structured prompt in its own session, recommendation first, with exact text and options, and keeps it until the user explicitly answers or cancels. Silence, elapsed time and transport acceptance are not decisions.
 
-Route dependencies to the role that can clear them. Never answer, cancel or clear another owner's question. Preserve file ownership maps, WIP, exact pins, recipient guards and independent holds. Unavailable question state is not clearance.
+Route dependencies to the role that can clear them. Only the owner resolves its questions and holds ([work lifecycle](#work-lifecycle)). Preserve file ownership maps, WIP, exact pins, recipient guards and independent holds. Unavailable question state is not clearance.
 
 Proceed when the work, its current owner and its state are clear and the available records agree. A current owner's confirmation or an operator instruction can establish ownership. Add notes to the existing work record. A separate commission, worker link or reconstructed history is optional and gates neither routing, ordinary work nor asking a known worker to finish or pause.
 
@@ -77,10 +77,9 @@ Admission uses only the one-minute load average: ordinary containers start below
 
 Each game's complete routine test suite finishes in under 10 minutes of wall time in both the local delivery gate and hosted CI, from the start of routine test setup through the final result, including integration tests and retries. Runner queue, dependency installation, lint and production build are recorded separately. Splitting the suite across commands or jobs keeps the same end-to-end limit.
 
-- Reduce expensive integration coverage substantially: keep a few checks for critical wiring and user flows and prefer cheap, data-driven tests for distinct behavior and failure modes. Run broad proofs for the changes that need them. Keep indispensable checks in the routine gate. No fixed case-count target.
+- Keep a few integration checks for critical wiring and user flows and prefer cheap, data-driven tests for distinct behavior and failure modes. Run broad proofs for the changes that need them. Keep indispensable checks in the routine gate.
 - Routine tests check shipped artwork, inventory and relevant integrity in place. An asset input or producer change regenerates and checks only affected outputs; a full deterministic art rebuild is a targeted one-off check when warranted.
-- Record baseline and after case counts and runtime with comparable scope and settings; report the changes and document accepted coverage losses in low-risk, low-churn areas.
-- Enforce the limit at the existing test stage once both environments have headroom; a timeout fails the gate. Never delete failing tests to get green, weaken timeouts, run mass mutation campaigns or add a test matrix to cut runtime.
+- Never delete failing tests to get green, weaken timeouts, run mass mutation campaigns or add a test matrix to cut runtime.
 - Test pruning authorizes no application changes or cross-game source imports and uses existing owners and assigned workers. Focused worker checks and owner combined gates stay required. Preserve publication controls and runtime state.
 
 ## Procedural systems
@@ -100,20 +99,20 @@ Applies to level generation, spawn planning, and encounter or enemy logic.
 
 ## Product consistency
 
-Prefer simple, explicit designs and consistent behavior across games: treat like cases alike and keep a difference only for a concrete current requirement. Review controls, readability, layout and navigation against actual use. Preserve approved details and disclose unverified behavior rather than claiming completion.
+Prefer simple, explicit designs and consistent behavior across games: treat like cases alike and keep a difference only for a concrete current requirement. Review controls, readability, layout and navigation against actual use. Preserve approved details and disclose unverified behavior rather than claiming completion. Shared UI behavior uses Game Kit's published API, never a local copy of a Game Kit controller or an unreleased API; request missing behavior from Game Kit.
 
 A UI rule keeps everything it does not name, including labels, callbacks, safety roles, hidden-control identities; story, choice, save, readiness, foreground, modal and confirmation guards; focus behavior and restoration, tab order, native editing, selection and IME; keys owned by controls such as sliders; pointer, touch and drag handling; disposal, hit targets, control-state styling and accessible state.
 
 - Disable text selection in noneditable UI, including mobile long-press on counters.
 - Labeled rectangular action buttons share typography, standard height and text padding within each game:
   - Vertical stacks use [Game Kit’s content-sized stack](https://github.com/andornaut/game-kit/blob/main/docs/reference/ui-controls.md#action-groups-and-ui-theme): widest label plus standard side padding, within available width and target minimum; shorter faces stretch to match; labels centred.
-  - A Previous/Next pager below a choice stack is a separate group with padded-width buttons at the row edges. It may set the action column's minimum width; the choice stack keeps its own.
+  - A Previous/Next pager below a choice stack is a separate group of padded-width buttons, placed by the [pager rule](#controls-and-input). It may set the action column's minimum width; the choice stack keeps its own.
   - Standalone horizontal rows, wrapped or not: each button is its content plus standard padding. Round icon controls keep their geometry.
   - A multi-button row in a vertical stack fills the stack width through shared Game Kit sizing. Each button's minimum is its label, standard side padding and target requirement, with standard gaps. Equal widths when every button fits its share; otherwise keep the minimums and give spare width to the narrowest buttons first so both edges align. Independent pagers keep their own layout.
 - A row with one visible button centres it (Close, Back, Retry or a primary). Hidden buttons and native wrappers do not count. Keep bottom dismissal footers unless they duplicate a decision dialog's cancellation.
-- At most one primary-styled action per active screen context; a modal over a base screen is its own context. In Ada’s base Station screen, Undock is the sole primary across tabs, and the Station pager’s Next is secondary at the right edge. The primary is last in a vertical stack (Resume below Back to title) and rightmost in a horizontal row; secondary actions keep their order.
+- At most one primary-styled action per active screen context; a modal over a base screen is its own context. In Ada’s base Station screen, Undock is the sole primary across tabs, and the Station pager’s Next is secondary at the right edge. The primary is last in a vertical stack (Resume below [Back to title](#pause-and-menu-navigation)) and rightmost in a horizontal row; secondary actions keep their order.
 - Modal width families with a 16 logical px screen margin; height follows content; fonts stay full size. Ada and Chibi: Large 688, Medium 500, Small 400. Archie: Large 328, Medium 264.
-- Whole-dialog actions share one pinned footer, one row whenever padded labels, minimum targets and standard gaps fit, primary rightmost, with the shared Game Kit fallback when constrained. Controls stay inline in the scrollable body only when they act on a specific field or item there.
+- Whole-dialog actions share one pinned footer, one row whenever padded labels, minimum targets and standard gaps fit, with the shared Game Kit fallback when constrained; a two-action footer follows the [footer pattern](#controls-and-input). Controls stay inline in the scrollable body only when they act on a specific field or item there.
 - Where version/build metadata and a bottom Close or dismissal footer both appear, the metadata sits above and the footer stays last. Rows-only scrolling layouts keep both fixed.
 
 ### Controls and input
@@ -139,10 +138,10 @@ Shared Settings layout and control rules also cover equivalent controls in Cheat
 
 **Buttons.** Game Kit renders standard text and icon buttons in menus, modals, HUDs and standalone controls and owns rendering, control states and discrete input; games supply skin, labels, placement and callbacks. Use the shared loading-safe Retry presentation where applicable, sized to its label plus standard horizontal padding, keeping its height and recovery behaviour. Continuous steering, dragging, sliders and native editing keep their semantics.
 
-**Keyboard.** Every game is playable by keyboard alone. Each game's Tech owns its bindings through published Game Kit APIs, reports missing shared capabilities to Game Kit and verifies a full keyboard-only route through gameplay, nested UI and recovery.
+**Keyboard.** Every game is playable by keyboard alone. Each game's Tech owns the game bindings, uses published Game Kit APIs for shared keyboard behavior, reports missing shared capabilities to Game Kit and verifies a full keyboard-only route through gameplay, nested UI and recovery.
 
 - Arrows, WASD and HJKL navigate all foreground menus, overlays, pages and gameplay options (W/K/Up, A/H/Left, S/J/Down, D/L/Right); Enter or Space activates the selected available action, within the active surface. Gameplay movement and aim keep their game bindings.
-- From active gameplay, Escape opens Pause where available. In Pause and its nested surfaces, arrows move selection and Space or Enter activates.
+- Escape follows the [Escape rule](#back-close-and-resume), including opening Pause from active gameplay. In Pause and its nested surfaces, arrows move selection and Space or Enter activates.
 - Each distinct Enter or Space press toggles a focused, available switch exactly once.
 - In gameplay, E, F, Enter and right click invoke Use where the game offers it; Space and left mouse keep their game bindings. In foreground UI, E, F, Enter and Space activate the focused action, right click an available action at the pointer, and left click behaves normally; consume these within the surface. Suppress the context menu only when the game consumes the right click.
 
@@ -155,9 +154,7 @@ Shared Settings layout and control rules also cover equivalent controls in Cheat
 - The focus band is **2 logical px**, or **1 logical px** on a compact control when spacing requires it and it stays easy to see at the smallest supported scale. One colour when clear against the control and its surroundings; a dark edge only for contrast against light or variable artwork.
 - Focus and press stay visible in forced-colors mode; the disabled state stays distinct. Verify Game Kit defaults and each game in source and rendered states.
 
-**Hold.** A discrete click/tap control performs its click action on hold unless another hold action is explicitly bound. A hold fires once, after 500 ms in every game, and suppresses the release click. Archie keeps its tuned timing only for drag input that targets no control. All controls use one shared binding over the canonical published kit action and gesture APIs, with the duration supplied by the game; explicit overrides and availability stay. Continuous controls, dragging and native editable input keep their semantics; never suppress scrolling or selection globally.
-
-Each game audits its control bindings and migrates bypasses to the shared binding, with a meaningful construction or architecture guard against new ones. Before changing a kit, distinguish a published hold fallback from a caller that bypasses it.
+**Hold.** A discrete click/tap control performs its click action on hold unless another hold action is explicitly bound. A hold fires once, after 500 ms in every game, and suppresses the release click. Archie keeps its tuned timing only for drag input that targets no control. Holds use the canonical published kit action and gesture APIs through one shared binding, with the duration supplied by the game; explicit overrides and availability stay. Continuous controls, dragging and native editable input keep their semantics; never suppress scrolling or selection globally.
 
 A detached label or other visual showing a control's press feedback derives it from the owning action's shared press state, never from `:active` on the visual alone.
 
@@ -193,7 +190,7 @@ Every game website has a short, visible **Controls** section: concise semantic t
 
 All game content outside the top modal, including top controls, HUD and lower cards, stays painted, laid out, visibly dimmed and inactive. Only the top modal is interactive: no live-topbar exemption, and no hiding, removing or reparenting background content.
 
-A click on the background inside the game viewport invokes the top modal's one-layer X dismissal exactly once when dismissal is allowed and is consumed, so it cannot activate the restored view. Mandatory choices stay nondismissible. Use canonical published kit ports when available; never fork a local controller or assume an unpublished API. Policy approval alone does not establish consumer implementation or acceptance.
+A click on the background inside the game viewport invokes the top modal's one-layer X dismissal exactly once when dismissal is allowed and is consumed, so it cannot activate the restored view. Mandatory choices stay nondismissible.
 
 ### Analytics
 
@@ -201,7 +198,7 @@ No analytics in playable-game HTML or runtime, including authored, bundled and e
 
 ### Pause and Menu navigation
 
-Settings lives in the Pause/Menu modal with navigation; remove standalone Settings icons. The entry control keeps one position and function across screens: Pause wherever the current runtime context supports pausing, a hamburger Menu elsewhere, including Start/title and nonpausable Maps or story screens. Derive this from actual pause applicability, not whether the game has started. Center screen and modal titles; controls never occlude them.
+Settings lives in the Pause/Menu modal with navigation. The entry control keeps one position and function across screens: Pause wherever the current runtime context supports pausing, a hamburger Menu elsewhere, including Start/title and nonpausable Maps or story screens. Derive this from actual pause applicability, not whether the game has started. Center screen and modal titles; controls never occlude them.
 
 Pause and Menu are one modal. On Start/title the entry is Menu and the bottom button Close; in game, Pause and Resume. The bottom button is the primary action. Every Pause/Menu outside Start/title, including Ada's Earth narrative Menu, has Back to title directly above its bottom Resume or Close; only Start/title omits it. Ordinary dialogs and choice cards keep their actions. Actions may sit in one or two columns. Game callers own this policy and preserve actual pausability, save/progress, settlement and exit-confirmation guards.
 
@@ -223,16 +220,16 @@ Start/title shows the Menu control and an Exit button. Exit appears only where e
   - If no surface handles, blocks or offers dismissal, Escape opens Pause in active gameplay where available. On an uncovered non-play view with a **Menu** action, such as Start, it invokes that action once.
 - A click or tap in letterbox outside the game viewport invokes **Back**, **Close** or **X** once (never **Previous**) on the topmost active page or modal that offers one and is consumed. A blocking surface without an available dismissal stops it reaching a lower surface.
 - Archie's full-screen pages (Cheats, Help, Logbook, Pet Shop, Settings) ignore letterbox taps; leave them with **Back**, Escape or system Back ([Archie decision adw-0262](https://github.com/andornaut/archies-dog-walks/blob/main/docs/work/adw-0262.md)).
-- A modal without a valid cancellation keeps its blocking behaviour until the user approves a specific safe cancellation path for it. The X never accepts a decision or advances a story choice.
+- Review modals without a valid cancellation case by case: each keeps its blocking behaviour until the user approves a specific safe cancellation path for it. The X never accepts a decision or advances a story choice.
 
 ### Dialogue navigation
 
 Applies to existing dialogue surfaces where the relevant controls and choices occur.
 
-- **Previous** and **Next** share one bottom row, Previous at the left edge, Next at the right, alone or together. Next is primary in dialogue, except in Ada’s base Station tabs, where Undock is the sole primary. Previous is secondary.
+- **Previous** and **Next** share one bottom row, placed as paging buttons without a page count ([pager rule](#controls-and-input)). Next is primary in dialogue, except in [Ada’s base Station](#product-consistency). Previous is secondary.
 - **Next** shows on a linear page with a single forward choice. **Previous** shows only on a page with a parent: the page that leads to it in the conversation, not simply the last page shown. A topic answer's parent is its topic list; a topic list's parent is the page before the line introducing it, so an opening-page topic list has no Previous. Where branches rejoin, the parent is the branch page the player came through. Previous leaves committed outcomes intact.
 - **Skip** shows at the top right only when the current and next page both show **Next**. It passes optional dialogue and leaves material choices to the player.
-- Multi-option pages show the authored questions, responses or actions and no **Next**. Option labels are descriptive, never **Next**, **Continue**, **Skip** or **Previous**. No generic **Ask more** gateway. Optional topics include a named action that resumes the main conversation.
+- Multi-option pages show the authored questions, responses or actions and no **Next**. Option labels are descriptive, never **Next**, **Continue**, **Skip** or **Previous**. Optional topics include a named action that resumes the main conversation.
 - An ended optional thread returns to its original topic list. Every thread stays selectable; internal forks are reached by following their thread.
 - Quest-advancing choices carry the game's quest icon. A separate checkmark marks a thread fully read in the current interaction; backing out halfway leaves it unchecked. Both meanings reach assistive technology. Checkmarks persist across page turns and tabs and reset when the player leaves the interaction (such as undocking or closing a standalone conversation).
 
@@ -246,7 +243,7 @@ The **FPS counter** toggle sits at the top of the right column, inline and align
 
 ### Installs
 
-When **Install** is available, the Settings footer centres secondary **Install** (left) and primary **Back** (right) as one group, 16 px apart; Back is centred alone when Install is hidden. Install has the standard size and existing decorative down-arrow-to-tray icon. The footer is visible on initial load at supported phone sizes without scrolling. Existing eligibility rules apply, and the installed game hides Install. Activation opens the native install prompt or shows browser-specific steps. No duplicate captions or standing help.
+When **Install** is available, the Settings footer is a [two-action footer](#controls-and-input) of secondary **Install** and primary **Back**; Back is centred alone when Install is hidden. Install has the standard size and existing decorative down-arrow-to-tray icon. The footer is visible on initial load at supported phone sizes without scrolling. Existing eligibility rules apply, and the installed game hides Install. Activation opens the native install prompt or shows browser-specific steps. No duplicate captions or standing help.
 
 Every game follows one install model through the shared game-kit loader:
 
@@ -258,7 +255,7 @@ Every game follows one install model through the shared game-kit loader:
 
 Prefer fewer than 100 physical files per game in the complete deployable output, including boot and update metadata, reported separately from first-install packs and the logical update inventory. Measure downloads as actual network requests and compressed bytes.
 
-The shared distribution target is prebuilt static archives for first install and updates, at most 100 archive groups per game. Only bootstrap, site assets and assets intentionally needed at a direct URL are standalone files; loose copies of archive members are limited to a small overlap that bootstrap or offline use needs. Each archive migration reports the hosted loose file list, count and total bytes, total archive bytes, bytes duplicated between loose files and archive members, and why each loose file is served.
+The shared distribution target is prebuilt static archives for first install and updates, at most 100 archive groups per game. Only bootstrap, site assets and assets intentionally needed at a direct URL are standalone files; loose copies of archive members are limited to a small overlap that bootstrap or offline use needs.
 
 Use the smallest useful stable packs, within existing approvals and delivery rules, measuring encoded and decoded bytes and the download cost of a representative small change. Preserve required stable URLs, integrity checks and complete offline play after installation.
 
@@ -274,7 +271,7 @@ Before game version 1.0, host only the current build's required assets and bank,
 
 ### Loading failures
 
-Check for Service Worker and Cache Storage before starting the production installer or entering the game. If either is missing, stop loading progress and show one readable failure panel with no action. Adopt the shared startup path through published Game Kit support after per-game qualification, preserving each game's loading layout, development launch, saves and update activation behavior.
+Check for Service Worker and Cache Storage before starting the production installer or entering the game. If either is missing, stop loading progress and show one readable failure panel with no action.
 
 Required assets load before game entry. A recoverable failure shows **Loading failed**, **Some game files could not load. Try again.** and **Retry** through the published game-kit loading-failure presentation, readable even if the normal font fails, with the Retry label in the visible text colour of the game's primary Start button. Retry is explicit, at most one load attempt in flight, on the single top loading bar like new loads; success continues and another failure returns to the same error. Saves and optional-asset placeholders stay.
 
@@ -343,8 +340,7 @@ Every game maps its source directories onto these bands, lowest first, keeping a
 - Build-time code lives in one directory with one entry.
 - Support code never ships, and shipped code never imports it.
 - Engine imports (Phaser, DOM) appear only in Engine and views and the bands above it.
-- During the migration, one import check (script or test) places every module in a band and fails on a cycle, a wrong-direction import or an unplaced module missing from its known-violations table, which only shrinks. Once the table is empty the check is removed and ESLint guards the layers.
-- Shared kits end in the same state: ESLint guards their layers, and any import-check script or test is temporary in the same way.
+- ESLint guards the layers in every game and shared kit.
 
 ## Design and work files
 
@@ -382,8 +378,6 @@ Art owners and workers inspect each actual mockup and production artifact before
 ## Worktree location
 
 Each registered role runs in its app's primary checkout on the default branch (`cwd` in `ck role list`) and edits there only to integrate (fast-forward only) and for bookkeeping; roles have no worktrees or branches of their own. Every other change happens, on either harness, in a worker worktree created with `git worktree add` at the explicit path `<repo>/.worktrees/<work-id>` on branch `<work-id>` from the default branch, with the worker running there.
-
-To move a legacy worktree, the owner verifies that the checkout has no current users and that its branch, edits, holds and resume information will survive, moves it with Git and verifies its registration at the new path before updating references.
 
 ## Resource cleanup
 
