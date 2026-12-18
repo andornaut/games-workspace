@@ -50,4 +50,4 @@ Work records for the [coordination design](../../design/coordination.md) area.
 | gc-0091 | Adopt Coordination Kit 20.3.3, Delivery Kit 18 and Workspace Kit 0.19       | [gc-0091.md](../gc-0091.md) |
 | gc-0092 | Adopt Delivery Kit 18.1, Coordination Kit 20.4 and Workspace Kit 0.20       | [gc-0092.md](../gc-0092.md) |
 | gc-0093 | Adopt Delivery Kit 18.2.0, Coordination Kit 20.4.1 and Workspace Kit 0.20.1 | [gc-0093.md](../gc-0093.md) |
-| gc-0094 | Adopt Delivery Kit 18.3.0 and Coordination Kit 20.5.0                       | [gc-0094.md](../gc-0094.md) |
+| gc-0094 | Adopt Delivery Kit 18.3.0, Coordination Kit 20.5.0 and Workspace Kit 0.22.0 | [gc-0094.md](../gc-0094.md) |
