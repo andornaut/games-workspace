@@ -18,17 +18,8 @@ coordination-kit owns reusable cross-harness coordination: registry, store, mess
 
 ## Tools
 
-Required:
-
-- Repository: read and edit the selected checkout within its ownership map.
-- Git: inspect exact revisions and preserve worktrees and uncommitted work.
-- Role messaging: send, read and close store messages (`msg send`, `msg inbox`, `msg peek`, `msg close`, `msg transfer`) through the coordinator-installed CLI.
-
-When needed:
-
-- Isolated checks: run relevant checks in isolated containers under current resource limits.
-- Native session: inspect exact native identity, question state and session status through supported interfaces.
-- Registry: resolve current role routes; change routing only within explicitly authorized scope.
+- Required: repository edits within the ownership map; Git, inspecting exact revisions and preserving worktrees and uncommitted work; role messaging (`msg send`, `inbox`, `peek`, `close`, `transfer`) through the coordinator-installed CLI.
+- When needed: isolated checks (containers under current resource limits); native session (exact identity, question state and status through supported interfaces); registry (current routes; routing changes only within explicitly authorized scope).
 
 ## References
 

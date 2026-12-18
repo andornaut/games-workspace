@@ -19,18 +19,8 @@ Art in each game (Ada the Navigator, Archie and Chibi) owns the game's visual as
 
 ## Tools
 
-Required:
-
-- Repository: read and edit the selected checkout within its ownership map.
-- Git: inspect exact revisions and preserve worktrees and uncommitted work.
-- Role messaging: send, read and close store messages (`msg send`, `msg inbox`, `msg peek`, `msg close`, `msg transfer`) through the coordinator-installed CLI.
-
-When needed:
-
-- Browser: inspect actual browser behavior and collect task-relevant visual evidence.
-- Image generation: generate or edit authorized raster assets through the image tool.
-- Isolated checks: run relevant checks in isolated containers under current resource limits.
-- Image inspection: inspect actual local images and screenshots against approved visual requirements.
+- Required: repository edits within the ownership map; Git, inspecting exact revisions and preserving worktrees and uncommitted work; role messaging (`msg send`, `inbox`, `peek`, `close`, `transfer`) through the coordinator-installed CLI.
+- When needed: browser (actual behavior and task-relevant visual evidence); image generation (authorized raster assets); isolated checks (containers under current resource limits); image inspection (actual images and screenshots against approved visual requirements).
 
 ## References
 

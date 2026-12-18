@@ -18,18 +18,8 @@ game-kit owns reusable gameplay and runtime contracts.
 
 ## Tools
 
-Required:
-
-- Repository: read and edit the selected checkout within its ownership map.
-- Git: inspect exact revisions and preserve worktrees and uncommitted work.
-- Role messaging: send, read and close store messages (`msg send`, `msg inbox`, `msg peek`, `msg close`, `msg transfer`) through the coordinator-installed CLI.
-
-When needed:
-
-- Browser: inspect actual browser behavior and collect task-relevant visual evidence.
-- Isolated checks: run relevant checks in isolated containers under current resource limits.
-- Delivery observation: inspect existing gate, CI, publication and deployment evidence without triggering departures.
-- Image inspection: inspect actual local images and screenshots against approved visual requirements.
+- Required: repository edits within the ownership map; Git, inspecting exact revisions and preserving worktrees and uncommitted work; role messaging (`msg send`, `inbox`, `peek`, `close`, `transfer`) through the coordinator-installed CLI.
+- When needed: browser (actual behavior and task-relevant visual evidence); isolated checks (containers under current resource limits); delivery observation (existing gate, CI, publication and deployment evidence, triggering no departures); image inspection (actual images and screenshots against approved visual requirements).
 
 ## References
 
