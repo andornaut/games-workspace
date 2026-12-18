@@ -34,7 +34,7 @@ to ask. Current runtime evidence establishes whether the action is ready.
 
 ## Communication
 
-Every game, coordinator and kit role, in Claude and Codex, uses one coordination-kit store and the same verbs, with identical output in both harnesses. All roles run the coordinator-installed CLI as `node <root>/node_modules/@andornaut/coordination-kit/dist/cli.js --root <root> ...`, never through `npx`. Delivery Kit is pinned and run at the workspace root only. The [role messaging](../guides/operations.md#role-messaging) table lists the verbs.
+Every game, coordinator and kit role, in Claude and Codex, uses one coordination-kit store and the same verbs, with identical output in both harnesses. All roles run the coordinator-installed CLI as `node <root>/node_modules/@andornaut/coordination-kit/dist/cli.js --root <root> ...`, never through `npx`. Delivery Kit is pinned and run at the workspace root only. The [command reference](../reference/commands.md#coordination-kit) lists the verbs.
 
 - **Send.** Keep routine progress and proof in the work record or handoff. Send when a specific recipient needs to act, decide, or collect a required handoff. Check for an existing open request for the same recipient and action. If the required action or evidence changes, link the unchanged original in one follow-up and state what changed. `msg send --to ADDRESS --body-file FILE` stores the payload and attempts at most one wake. Name one role: `APP/ROLE`, or `APP --default-role` for the game's default role (Tech). Use `--link work=ID` for related work, and the same `--key KEY` on retries: a repeated key returns the first message as a duplicate.
 - **Reference evidence.** Link the original work, artifact, or decision when the recipient can resolve it. Apply the [reference rule](#resource-cleanup) to files mentioned in messages and handoffs.
@@ -68,7 +68,7 @@ Classify messages by what the recipient needs to do. A status note that requests
 | Superseded message                              | Discard the body after the recipient verifies that the successor covers the remaining intent. Links between closed messages can resolve through IDs and dispositions. Move any evidence still in use to a verified durable record before discarding the body. Age and recent-history windows do not delay this. |
 | Decision, approval, design or material evidence | Keep the authoritative fact and provenance with the owning work or decision. Apply the corresponding message rule once that record exists.                                                                                                                                                                      |
 
-Preserve unresolved questions, holds, open originals and ambiguous delivery. After queues drain and routine pruning runs, the target is zero message bodies without a live dependency. Keep only the metadata needed to resolve an ID or deduplicate a retry. [gc-0050](../work/gc-0050.md) records the store enforcement rollout.
+Preserve unresolved questions, holds, open originals and ambiguous delivery. After queues drain and routine pruning runs, the target is zero message bodies without a live dependency. Keep only the metadata needed to resolve an ID or deduplicate a retry.
 
 Routine cleanup keeps a compact receipt and discards eligible closed metadata without making a backup or restore. Use `store prune`, the copy-free history prune, under standing approval. See the [coordination storage budget and operator procedure](../guides/operations.md#coordination-storage).
 
