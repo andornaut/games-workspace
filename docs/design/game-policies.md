@@ -399,10 +399,10 @@ Work files and their coordination-store records are the single source of truth f
 - **Evidence.** Record the integrated commit and reuse the existing check, release or deployment reference. Use `work commit WORK SHA --stage STAGE [--ref REF]` when the work record needs a stage or the verifier cannot infer it. Coordination Kit does not read runner state: record a deployment with `work commit WORK SHA --stage deployed`, or `--stage published` for a release. After shipment, trace the outcome through the work record and source repository. Kit publication, consumer adoption and each game's deployment are separate targets.
 - **Acceptance.** A worker's `work ready` hands the result to its owner. Tech verifies real interactions and state changes on the integrated revision by activating controls and observing their effects. Source presence, screenshots and worker reports alone do not prove an interaction. Keep the checks and any explicit gates required by the approved shipment boundary.
 - **Reporting.** Report exact revisions, checks, limitations and next owners. Keep proposed, approved, implemented, checked, integrated, deployed and accepted distinct: approval does not prove runtime behavior, and source READY, `work ready` and transport acceptance are not completion.
-- **Closure.** Record the integrated revision with `work commit WORK SHA --stage merged`, then run `work verify WORK`. Use the release tag or runner receipt that covers that revision. For source-only work, record `verified` for the checked revision on published `main`. When the installed verifier can close the declared shipment boundary, let `work verify` record completion. If it needs evidence, link the existing reference and retry. Put useful product or design outcomes in the work file. Follow Coordination Kit's [close-on-shipment rule](https://github.com/andornaut/coordination-kit/blob/v20.3.3/docs/reference/work-files.md#close-on-shipment).
+- **Closure.** Record the integrated revision with `work commit WORK SHA --stage merged`, then run `work verify WORK`. Use the release tag or runner receipt that covers that revision. For source-only work, record `verified` for the checked revision on published `main`. When the installed verifier can close the declared shipment boundary, let `work verify` record completion. If it needs evidence, link the existing reference and retry. Put useful product or design outcomes in the work file. Follow Coordination Kit's [close-on-shipment rule](https://github.com/andornaut/coordination-kit/blob/v20.4.0/docs/reference/work-files.md#close-on-shipment).
 - **Questions.** A user decision is a structured prompt in the owner's own pane plus a `question open --title TEXT [--work WORK_ID]` record. Pass each choice using `--option LABEL` or each structured choice using `--option-json JSON`. After the user's explicit answer the owner runs `question answer ID --work WORK_ID --text TEXT`, which records the decision and appends its decision line, unstaged, to the work file in the main checkout for the owner's next commit. `question cancel ID --reason TEXT` records an explicit cancellation. A pending question withholds every wake to the owner, including unblock messages, so open each question with `--work` naming the item it decides (its parent when the item has no ID yet), record the answer as soon as the user gives it, and end no turn while `question list ADDRESS --state pending` lists an answered question.
 - **Holds.** Use `hold set [HOLD_ID] TARGET --reason TEXT`, where TARGET is `APP` (every role), `APP/ROLE` or `APP:WORK_ID`. A work hold covers one item; a role or app hold covers wakes and work starts of the roles it names. A covering hold refuses `work start`. A work hold withholds no wakes. Use `hold release ID` to release an ordinary hold. An imported hold with no registered owner goes to the user through the games-workspace coordinator.
-- **Status and audit.** `coordination-kit status` reports work progress and shipment from work files, store records, Git and delivery receipts. Use `--audit` for work and evidence, and `--format markdown` for a digest. `question list --state pending` and `hold list --state active` list open questions and holds. `graph show` and `graph why DECISION` show decisions and their supersedes chains. Report unavailable output explicitly.
+- **Status and audit.** `coordination-kit status` reports pending questions, unread originals, active holds and stale wake channels from the store; `--format markdown` prints a digest. `work list` lists open items with their owner, milestone and block, and open requests no work file names. `work list --closed --since DATE` lists items closed since then, and `--audit` keeps the user-originated ones. `question list --state pending` and `hold list --state active` list open questions and holds. `graph show` and `graph why DECISION` show decisions and their supersedes chains. Report unavailable output explicitly.
 
 Only the owner answers, cancels or releases its own records. Never answer, cancel or clear another owner's question or hold.
 
@@ -416,12 +416,12 @@ Art review adds no delivery hold; the fix-forward policy remains in force.
 
 ## Worktree location
 
-Create role and task worktrees under the owning repository's ignored
-`.worktrees/` directory on both harnesses. Create new linked checkouts with
-`git worktree add` at an explicit path and run the worker in that checkout.
-Each registered role runs in the worktree Coordination Kit derives for it:
-`.worktrees/<role>` in its game's checkout, or `.worktrees/default` for a kit
-or the workspace coordinator. Workspace Kit `start` creates a missing one.
+Each registered role runs in its app's primary checkout on the default branch
+(`cwd` in `ck role list`) and edits there only to integrate, fast-forward only,
+and for bookkeeping. Roles have no worktrees or branches of their own. Make
+every other change in a worker worktree at `<repo>/.worktrees/<work-id>` on
+branch `<work-id>` from the default branch, on both harnesses. Create it with
+`git worktree add` at that explicit path and run the worker in that checkout.
 
 When moving a legacy worktree, the owner verifies that the checkout has no
 current users and that its branch, edits, holds and resume information will

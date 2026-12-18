@@ -7,7 +7,7 @@ description: Move selected game and kit roles between Claude and Codex. Prepare 
 
 Use the prepare, send and complete phases for the selected roles or the full workspace. A game moves with its Art, Gameplay and Tech. The workspace coordinator manages the handoff and each selected role acts from its own brief. Check the pinned CLI's `handoff open --help` for role selection syntax. Read `node_modules/@andornaut/coordination-kit/skills/coordination-session/SKILL.md` for READY, acceptance, completion and cancellation.
 
-`ck` is `node <root>/node_modules/@andornaut/coordination-kit/dist/cli.js --root <root>` and `dk` is `node <root>/node_modules/@andornaut/delivery-kit/dist/cli.js --root <root>`, where `<root>` is the games-workspace checkout. Use the ordinary registry for IDs, worktrees and cwd. Never use npx or duplicate an owner.
+`ck` is `node <root>/node_modules/@andornaut/coordination-kit/dist/cli.js --root <root>` and `dk` is `node <root>/node_modules/@andornaut/delivery-kit/dist/cli.js --root <root>`, where `<root>` is the games-workspace checkout. Use the ordinary registry for IDs and cwd. Never use npx or duplicate an owner.
 
 Status: `ck handoff show [ID]`, `dk status [G]`.
 

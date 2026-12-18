@@ -60,10 +60,10 @@ every game whose checkout holds `delivery-kit.json`. Games do not pin the
 runner. `npm start` keeps a verified running runner. Use this procedure for a
 new Coordination Kit, Delivery Kit or Workspace Kit release and for intentional
 runner replacement. It follows Workspace Kit's
-[package-set procedure](https://github.com/andornaut/workspace-kit/blob/v0.19.0/docs/guides/getting-started.md#change-the-package-set).
+[package-set procedure](https://github.com/andornaut/workspace-kit/blob/v0.20.0/docs/guides/getting-started.md#change-the-package-set).
 
-Workspace Kit declares peer ranges for the other two kits (Workspace Kit 0.19
-requires Coordination Kit `>=20.3.3 <21.0.0` and Delivery Kit
+Workspace Kit declares peer ranges for the other two kits (Workspace Kit 0.20
+requires Coordination Kit `>=20.4.0 <21.0.0` and Delivery Kit
 `>=18.0.1 <19.0.0`), and Delivery Kit requires one Coordination Kit major
 version. Change the pins together, in one window, with the runner stopped.
 Each release's notes list its configuration changes.
@@ -91,10 +91,11 @@ Each release's notes list its configuration changes.
    server (`/mcp`, then Reconnect) in every running Claude session, or restart
    the session with `npm stop -- ADDRESS` and `npm start -- ADDRESS`, then read
    its inbox. A running session keeps its wake channel on the code it started
-   with, which can accept wakes that never surface. `workspace-kit status` and
-   `check` report each such role as
-   `wake channel predates the installed Coordination Kit`, and `check` exits 1
-   until none remains.
+   with. Coordination Kit refuses wakes to that channel (`channel-server-stale`)
+   and lists the role under `staleChannels` in its `status`. `workspace-kit status`
+   and `check` report each such role as
+   `ROLE: wake channel runs a Coordination Kit that is no longer installed; reconnect /mcp or restart the session`,
+   and `check` exits 1 until none remains.
 
 ### Diagnose a stalled remote-head check
 
@@ -117,7 +118,7 @@ affected resident, and use the idle boundary above.
 
 ## Role messaging
 
-All roles, in Claude and Codex, use the coordination-kit CLI installed in the primary games-workspace checkout and pass that checkout's absolute root, including from a game or kit worktree. Invoke it as `node <root>/node_modules/@andornaut/coordination-kit/dist/cli.js --root <root> ...`, never through `npx`. The procedures below abbreviate that invocation as `ck`. Follow the [communication and recipient guards](../design/game-policies.md#communication).
+All roles, in Claude and Codex, use the coordination-kit CLI installed in the primary games-workspace checkout and pass that checkout's absolute root, including from a worker worktree. Invoke it as `node <root>/node_modules/@andornaut/coordination-kit/dist/cli.js --root <root> ...`, never through `npx`. The procedures below abbreviate that invocation as `ck`. Follow the [communication and recipient guards](../design/game-policies.md#communication).
 
 Use `@andornaut/coordination-kit/build/registry` for registry SDK imports and
 `@andornaut/delivery-kit/build/source-identity` for Delivery Kit source identity
@@ -141,7 +142,7 @@ Use the shared CLI and root prefix shown below with these arguments.
 | History   | `msg history [ADDRESS] [--since ISO_TIMESTAMP] [--limit N]`                                               | Read message event metadata in order. Bodies are never included.                                                                                        |
 | Diagnose  | `role check [ADDRESS...]`                                                                                 | Check each role's binding, its conversation on its harness and the Codex control socket. Exit 1 unless all pass.                                        |
 
-The recipient collects an original through `msg inbox` or with its own exact close. Exact collection leaves other unread originals and their wakes intact. A wake leaves message state unchanged. Use [the transfer contract](https://github.com/andornaut/coordination-kit/blob/v20.3.3/docs/reference/store.md#transferring-an-unresolved-message) for required target links and cross-role acceptance.
+The recipient collects an original through `msg inbox` or with its own exact close. Exact collection leaves other unread originals and their wakes intact. A wake leaves message state unchanged. Use [the transfer contract](https://github.com/andornaut/coordination-kit/blob/v20.4.0/docs/reference/store.md#transferring-an-unresolved-message) for required target links and cross-role acceptance.
 
 Pull your inbox once after startup or activation, on a Coordination Kit notice,
 or on an explicit operator request. If a supported check shows unread originals,
@@ -289,7 +290,7 @@ Use lowercase conversation titles. Shared roles use dash-separated names such as
 `games-workspace` and `delivery-kit`. Game roles use the full registry role key
 with a forward slash, such as `ada-the-navigator/tech`.
 
-Each role keeps its exact conversation IDs and runs in the worktree Coordination Kit derives for it: `.worktrees/<role>` in its game's checkout, or `.worktrees/default` in the checkout of a kit or games-workspace. `ck role list` reports it. Every role's window belongs in `codex-games` or `claude-games`. Window names come from each app's `short` in `coordination-kit.json`, which defaults to the app ID: a game role's window is the short name plus the role (`ada-tech`, `archie-art`, `chibi-gameplay`), and a kit or the coordinator uses its app ID (`delivery-kit`, `games-workspace`). Windows are alphabetical. Moving windows preserves processes and does not activate a role.
+Each role keeps its exact conversation IDs and runs in its app's primary checkout on the default branch, which `ck role list` reports as its `cwd`. The three roles of a game share the game's checkout. A role edits there only to integrate (fast-forward) and for bookkeeping; all other changes happen in [worker worktrees](#start-a-task-in-a-worktree). Every role's window belongs in `codex-games` or `claude-games`. Window names come from each app's `short` in `coordination-kit.json`, which defaults to the app ID: a game role's window is the short name plus the role (`ada-tech`, `archie-art`, `chibi-gameplay`), and a kit or the coordinator uses its app ID (`delivery-kit`, `games-workspace`). Windows are alphabetical. Moving windows preserves processes and does not activate a role.
 
 The coordination-kit registry records each role's effective harness: the harness it first joined from, changed only by `handoff complete`. Handoffs select explicit games and any included kit roles or the games-workspace coordinator. Unselected roles retain their existing owners.
 
@@ -317,7 +318,7 @@ delivery messages to `games-workspace` as well as the game's Tech.
 - On each Claude session it launches, start confirms only the exact "Loading development channels" prompt (option 1 highlighted, `server:coordination-kit` listed, no draft text) within 60 seconds. A directory-trust prompt or any other prompt is reported for the user to answer.
 - Workspace Kit runs the root Delivery Kit as `start --root ROOT` with one `--notify` per `delivery.notify` entry, the runner's complete recipient set besides each game's Tech, and no Delivery Kit or Coordination Kit environment variables. It keeps a verified running runner and reports it as `kept`, `started` or `blocked`.
 - The runner always starts without `SSH_AUTH_SOCK`, so its pushes use each checkout's SSH configuration.
-- Just before it launches a role, `start` creates the role's missing worktree on its local branch, or on a new branch from the app's default branch (`apps[].branch` in `ck role list`) named after the role (`default` for a kit or the coordinator). It never moves, resets or changes an existing worktree or branch, and reports the role as blocked when it cannot create one.
+- `start` launches each role in its `cwd` and creates no worktree or branch. It reports a role whose directory is missing as blocked (`ROLE: working directory missing: PATH`).
 - `start` and `stop` print one JSON report with `sessions`, `runner` and `wakes`. They exit 1 when an entry is blocked, 2 for a usage error and 3 for a refusal such as an unknown address.
 
 Start preserves an incumbent runner and its gates. Registry, harness selection,
@@ -346,7 +347,7 @@ next authorized Claude resume.
 ./node_modules/.bin/workspace-kit brief games-workspace
 ```
 
-- `check` covers configuration only: `workspace-kit.json`, the kits installed at the root and their peer ranges, colliding session names, missing role worktrees, the notify addresses and each live Claude session whose wake channel predates the installed Coordination Kit. It also runs `coordination-kit check`, which reports a role without its brief as `brief-missing`, and `delivery-kit check`. It exits 1 when it lists problems.
+- `check` covers configuration only: `workspace-kit.json`, the kits installed at the root and their peer ranges, colliding session names, missing role working directories, the notify addresses and each live Claude session whose wake channel runs a Coordination Kit that is no longer installed. It also runs `coordination-kit check`, which reports a role without its brief as `brief-missing`, and `delivery-kit check`. It exits 1 when it lists problems.
 - `status` covers runtime only: each session's pane and conversation, `coordination-kit role check`, stale wake channels, the wake pause, the runner and each game's last delivery outcome. Its `coordination` block gives each role's `pendingQuestions`, `activeHolds` and `unread` counts from the coordination store. It always exits 0.
 - By default, `brief` writes the generated orientation artifact without delivery. The artifact holds the role's live facts followed by its brief from [docs/roles/](../roles/README.md). Include it once in a new role's initial HOLD request after its registry entry is verified, or in an existing handoff activation packet.
 - `brief --send ADDRESS` completes previously unsent startup orientation after `coordination-kit role check` verifies the live session. It sends the brief with `msg send --key`, so a retry returns the stored original. `brief` without `--send` remains artifact-only. Do not use `--send` for initial HOLD or handoff activation packets.
@@ -439,15 +440,16 @@ Keep unrelated kit releases and delivery repairs on their own schedules.
 - Test suites and harnesses run in isolated containers, with only the project checkout and scratch writable. Preserve per-job CPU, memory and worker caps.
 - Tooling runs through a CLI or an imported Node module. Shell is limited to thin build wrappers, and there is no Python.
 - Follow the shared [worktree location policy](../design/game-policies.md#worktree-location)
-  for role and task checkouts on both harnesses.
+  for worker checkouts on both harnesses.
 
 ### Start a task in a worktree
 
-From the owning repository's main checkout, create the worker branch from the
-approved base and give the worker the explicit checkout path.
+From the owning repository's primary checkout, create the worker branch, named
+after the work ID, from the default branch and give the worker the explicit
+checkout path.
 
 ```sh
-git worktree add -b worker/task-name .worktrees/task-name main
+git worktree add -b gc-0123 .worktrees/gc-0123 main
 ```
 
 For an interactive worker, start Claude Code or Codex in that directory as a
@@ -460,7 +462,7 @@ unresolved hold can keep the checkout at its original location.
 
 ### Task branch cleanup
 
-- Delete a merged local task branch after verifying its current tip is an ancestor of local `main`. Preserve `main` and permanent role branches.
+- Delete a merged local task branch after verifying its current tip is an ancestor of local `main`. Preserve `main`.
 - For rebased or squashed work, use the recorded integration and verify that no unique changes would be lost before deleting the task branch.
 - Before removing an attached task worktree, verify that it is clean, its essential evidence has a durable reference, its owner has released it, and no consumer still uses it. Record an owner and reason for any deferred cleanup.
 - Check integration against published `main` before deleting a merged GitHub task branch. Preserve protected branches and any branch used by an open pull request.

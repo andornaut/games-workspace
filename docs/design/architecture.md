@@ -75,14 +75,14 @@ check, and keeps that pin on the root's version.
 
 ## Roles and sessions
 
-Every game has three permanent roles, Art, Gameplay and Tech. Each registered kit has one role, and the workspace has one coordinator. Each role is a long-running agent session (Claude or Codex) with its own Git worktree in the owning repository's ignored `.worktrees/` directory.
+Every game has three permanent roles, Art, Gameplay and Tech. Each registered kit has one role, and the workspace has one coordinator. Each role is a long-running agent session (Claude or Codex) in its app's primary checkout on the default branch; the roles of a game share its checkout. Roles have no worktrees or branches of their own.
 
-- Art and Gameplay design and build within their scope on their own branches.
+- Art and Gameplay design and build within their scope through workers.
 - Tech owns the game's `main`, integrates reviewed work and supplies checked source and pins. Tech is each game's default role and receives its delivery messages. The coordinator takes over delivery operations only after a verified transfer.
 - Kit roles own their kit's source, interfaces, checks and releases.
 - The games-workspace coordinator owns shared policy, routing, the registry, monitoring and the status audit. It coordinates; it does not implement game or kit work.
 
-Substantive work goes to short-lived workers, each in its own worktree and branch. The parent role reviews and integrates their results.
+Substantive work goes to short-lived workers, each in its own worktree at `.worktrees/<work-id>` on branch `<work-id>`. The parent role reviews and integrates their results by fast-forward.
 
 Each role's brief in [docs/roles/](../roles/README.md) defines its
 responsibilities, boundaries and tools. Workspace Kit hands it to the role's
@@ -92,7 +92,7 @@ sessions at startup.
 
 All roles use the [workspace-pinned CLI](../guides/operations.md#role-messaging)
 with Games Workspace as its root. The registry binds role addresses to native
-conversations and worktrees. The file journal owns live work and message state,
+conversations; each role works in its app's primary checkout. The file journal owns live work and message state,
 and Coordination Kit rebuilds query indexes from it.
 
 `msg send` stores the original before attempting a guarded wake. `msg inbox`
@@ -130,7 +130,7 @@ The games-workspace coordinator reconciles messages and handoffs on inbox notice
 
 - Only the user makes decisions. Roles ask through structured prompts with a recommendation first, and an unanswered question blocks only the work that depends on it.
 - The registry, role briefs and tool lists grant no activation, write, publication or delivery authority.
-- Each role writes only its own worktree and records. Only the owner writes its work, question and hold records. The registry changes only through Coordination Kit `join`, handoff and `rename` commands.
+- Each role writes only in its app's checkout, its workers' worktrees and its own records. Only the owner writes its work, question and hold records. The registry changes only through Coordination Kit `join`, handoff and `rename` commands.
 - Delivery is never paused for polish. Required red gates, game-breaking failures and explicit user pauses are the only delivery blockers.
 - Shared product rules live in [game policies](game-policies.md); game-specific specifications stay with each game.
 
@@ -155,7 +155,7 @@ workspace/
     workspace-kit.json               tracked session and delivery settings
     package.json, package-lock.json  tracked kit pins
     docs/, scripts/, skills/, tests/ tracked policy, role briefs, tooling and checks
-    .worktrees/                      ignored task checkouts
+    .worktrees/                      ignored worker checkouts
     node_modules/                    local installation
     .coordination-kit/               ignored coordination state
       registry.json                  native bindings
@@ -174,16 +174,14 @@ workspace/
     delivery-kit.json                tracked game delivery configuration
     package.json, package-lock.json  tracked game dependencies and pins
     docs/design/, docs/work/         tracked design and work specifications
-    .worktrees/                      ignored checkout paths for role branches
-      art/, gameplay/, tech/
-  coordination-kit/
-    .worktrees/default/              ignored checkout path for the kit role
+    .worktrees/                      ignored worker checkouts
+      adw-0123/                      one per work item
 ```
 
 | Location                                                                                          | Contents                                                                                                                                     |
 | ------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
 | Each repository, tracked source                                                                   | Source, tests, checked configuration, lockfiles, design, approved work specifications and public decision lines.                             |
-| Each repository, ignored `.worktrees/`                                                            | Role and task checkouts. Commits belong to the owning repository.                                                                            |
+| Each repository, ignored `.worktrees/`                                                            | Worker checkouts. Commits belong to the owning repository.                                                                                   |
 | Coordinator `.coordination-kit/registry.json`                                                     | Native role bindings and effective harnesses.                                                                                                |
 | Coordinator `.coordination-kit/coordination/` and `.coordination-kit/coordination-authority.json` | The canonical journal, committed role records and verified authority selection.                                                              |
 | Coordinator `.coordination-kit/wake/`, `channel/` and `artifacts/`                                | Wake and channel state and evidence artifacts. Every Coordination Kit record stays in `.coordination-kit/`; there is no external state root. |

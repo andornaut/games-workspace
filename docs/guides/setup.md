@@ -118,7 +118,7 @@ wake and channel files and artifacts. There is no external state root: a
 `.coordination-kit/work-protocol.json` pointer is refused with `external-state-root`. Preserve the
 existing journal, receipt and independent backups when recovering a workspace.
 
-See the [store layout](https://github.com/andornaut/coordination-kit/blob/v20.3.3/docs/reference/store.md#location)
+See the [store layout](https://github.com/andornaut/coordination-kit/blob/v20.4.0/docs/reference/store.md#location)
 for the state directory.
 
 ## Add a game
@@ -142,10 +142,10 @@ location, pins, roles and approvals.
    `["make typecheck", "make smoke"]`. Keep any check that hosted CI does not cover. Give the
    checkout exactly one GitHub remote with a remote HEAD (`git remote set-head origin --auto`).
    See [delivery](operations.md#delivery) for the pre-push boundary.
-2. Create distinct role branches and ignored `.worktrees/art`, `.worktrees/gameplay` and
-   `.worktrees/tech`, the worktrees Coordination Kit derives for the roles. Workspace Kit
-   `start` creates any that are missing. Verify the native project and each persistent root
-   conversation before registering. Each native conversation starts in its role's worktree.
+2. Add `.worktrees/` to the game's `.gitignore` for worker worktrees. The roles have no
+   worktree or branch of their own: each runs in the game's primary checkout on `main`.
+   Verify the native project and each persistent root conversation before registering. Each
+   native conversation starts in the game's primary checkout.
 3. Add the game ID, display name, relative path, the role names `art`, `gameplay` and `tech`
    and `"defaultRole": "tech"` to the coordinator's tracked `coordination-kit.json`, with a
    `short` name that gives its windows their names (`<short>-<role>`). Art, Gameplay and Tech

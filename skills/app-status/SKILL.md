@@ -20,13 +20,17 @@ recent activity and completions unless the user gives a different window.
    `activeHolds` and `unread` counts. Its `problems` list names stale wake
    channels, unavailable sources and live frontends without their remote
    configuration.
-2. Then run `node <root>/node_modules/@andornaut/coordination-kit/dist/cli.js --root <root> status`
-   for work item detail: progress, shipment, owners and evidence. Add
-   `question list --state pending` and `hold list --state active` for the
-   records behind nonzero counts. Use the pinned package's
-   `skills/coordination-status/SKILL.md` for how to read and report
-   coordination records.
-3. Summarize from both reports.
+2. With `ck` as `node <root>/node_modules/@andornaut/coordination-kit/dist/cli.js --root <root>`,
+   run `ck work list` for open work: each item's app, owner, milestone and
+   block, and open requests no work file names. Run
+   `ck work list --closed --since DATE` for completions in the window (add
+   `--audit` for user-originated items only). `ck status` reports only pending
+   questions, unread originals, active holds and `staleChannels`; it reads no
+   Git or work items. Add `ck question list --state pending` and
+   `ck hold list --state active` for the records behind nonzero counts. Use
+   the pinned package's `skills/coordination-status/SKILL.md` for how to read
+   and report coordination records.
+3. Summarize from these reports.
 
 ## Workspace report
 
