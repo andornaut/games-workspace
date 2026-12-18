@@ -7,18 +7,35 @@ description: Report outstanding and in-progress work across all registered apps,
 
 Resolve the workspace root from the registry. By default, cover every registered app, kit and shared role in that workspace.
 
-Run `node <root>/node_modules/@andornaut/coordination-kit/dist/cli.js --root <root>` followed by the commands below.
+Use the Node version in the root's `.nvmrc`. Resolve date windows in
+America/Toronto. Include all currently open work and use the last 24 hours for
+recent activity and completions unless the user gives a different window.
 
-Use the pinned package's `skills/coordination-status/SKILL.md` for how to read
-and report coordination records. Resolve date windows in America/Toronto.
-Include all currently open work and use the last 24 hours for recent activity
-and completions unless the user gives a different window.
+## Collect
+
+1. Run `<root>/node_modules/.bin/workspace-kit status --root <root>` first. It
+   reports each role's session, tmux pane and conversation, `role check`, the
+   wake pause, the Delivery Kit runner and each game's last delivery outcome,
+   and a `coordination` block with each role's `pendingQuestions`,
+   `activeHolds` and `unread` counts. Its `problems` list names stale wake
+   channels, unavailable sources and live frontends without their remote
+   configuration.
+2. Then run `node <root>/node_modules/@andornaut/coordination-kit/dist/cli.js --root <root> status`
+   for work item detail: progress, shipment, owners and evidence. Add
+   `question list --state pending` and `hold list --state active` for the
+   records behind nonzero counts. Use the pinned package's
+   `skills/coordination-status/SKILL.md` for how to read and report
+   coordination records.
+3. Summarize from both reports.
 
 ## Workspace report
 
-- Lead with decisions, active holds and recent deliveries. Use the registered role's
-  pane to confirm whether a pending structured prompt is visible. Report when
-  visibility is unknown.
+- Lead with decisions, active holds and recent deliveries. Use the registered
+  role's pane to confirm whether a pending structured prompt is visible.
+  Report when visibility is unknown.
+- Give a per-role line for sessions with a nonzero question, hold or unread
+  count, and for each blocked, stopped or unbound session or stale wake
+  channel. Report the runner state and each game's last delivery outcome.
 - Group open work by app and shared owner, with counts. Show work in progress,
   work awaiting approval or execution, and landed or deployed work awaiting
   verification, acceptance or closure. Give each a short plain-language
