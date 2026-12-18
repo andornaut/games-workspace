@@ -41,8 +41,5 @@
     "workspace-kit": {
       "path": "../workspace-kit"
     }
-  },
-  "renamed": {
-    "game-coordinator": "games-workspace"
   }
 }
