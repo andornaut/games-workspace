@@ -105,7 +105,7 @@ Record a wait on another role with `ck work block WORK --reason TEXT --owner ADD
 Every Claude and Codex handoff starts one fresh root conversation for each selected role, which [resumes the role](#resume-a-role) from its records, following Workspace Kit's [handoff target procedure](https://github.com/andornaut/workspace-kit/blob/main/docs/guides/operations.md#prepare-a-handoff-target). The outgoing sessions stay held until the new ones activate.
 
 1. Record the handoff ID, scope and each role's source ID in its handoff evidence. Inspect the targets with `workspace-kit status --handoff ID`. If an old destination occupies the canonical pane, verify its recorded identity and idle exit before clearing the pane. Preserve any live turn, pending prompt or draft and report that blocker.
-2. Launch one fresh target conversation per role with Remote Control. `workspace-kit start --handoff ID --new` launches each Claude target held, with a fresh conversation for a role that has none on Claude, and marks its pane with the handoff ID. A Codex target with no registered conversation is reported as blocked; launch Codex in its window by hand. Each target runs `ck join ADDRESS` while the handoff is open. Record the registered ID. After `handoff complete`, exit each hand-started Codex destination at an idle boundary and relaunch it with `workspace-kit start ADDRESS`.
+2. Launch one target conversation per role with Remote Control. `workspace-kit start --handoff ID --new` launches each Claude target held in a fresh conversation and marks its pane with the handoff ID. For Codex targets run `workspace-kit start --handoff ID` without `--new`, which resumes a registered Codex conversation; a target with none is reported as blocked, so launch Codex in its window by hand. Each target runs `ck join ADDRESS` while the handoff is open. Record the registered ID. After `handoff complete`, exit each hand-started Codex destination at an idle boundary and relaunch it with `workspace-kit start ADDRESS`.
 3. Supply the exact role and handoff ID, a link to [Resume a role](#resume-a-role) and the instruction to stay held. Obtain the destination's acceptance before switching the harness.
 
 ### Verify and complete a handoff
@@ -123,7 +123,7 @@ If the target lacks quota, leave prepared targets idle and keep routing unchange
 
 A display-name change updates the conversation and project labels, tmux window, skills and documentation, keeps the registry ID and checkout path, and needs no outage.
 
-To change the coordinator's app ID, finish or cancel any open handoff of the coordinator, then follow Coordination Kit's [rename procedure](https://github.com/andornaut/coordination-kit/blob/main/docs/guides/operations.md#rename-an-app-or-a-role). Commit `coordination-kit.json`, run `ck join` in the coordinator's session, rename the coordinator's brief in `docs/roles/` and update scripts and other kits' configuration that name the old ID.
+To change the coordinator's app ID, finish or cancel any open handoff of the coordinator, then follow Coordination Kit's [rename procedure](https://github.com/andornaut/coordination-kit/blob/main/docs/guides/operations.md#rename-an-app-or-a-role). Commit `coordination-kit.json`, run `ck join` in the coordinator's session, rename the coordinator's role instructions in `docs/roles/` and update scripts and other kits' configuration that name the old ID.
 
 To rename the repository and checkout, prepare everything before opening one maintenance window:
 

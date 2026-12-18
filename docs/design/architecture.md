@@ -24,7 +24,7 @@ Every game has three permanent roles, Art, Gameplay and Tech. Each registered ki
 
 Substantive work goes to short-lived workers, each in its own worktree at `.worktrees/<work-id>` on branch `<work-id>`. The parent role reviews and integrates their results by fast-forward.
 
-Each role's brief in [docs/roles/](../roles/README.md) defines its responsibilities, boundaries and tools.
+Each role's instructions in [docs/roles/](../roles/README.md) defines its responsibilities, boundaries and tools.
 
 ## How work flows
 
@@ -38,20 +38,20 @@ Keep design and work specifications in Git with their app. Use the coordination 
 ## Ownership and authority
 
 - Only the user makes decisions. Roles ask through structured prompts with a recommendation first, and an unanswered question blocks only the work that depends on it.
-- The registry, role briefs and tool lists grant no activation, write, publication or delivery authority.
+- The registry, role instructions and tool lists grant no activation, write, publication or delivery authority.
 - Each role writes only in its app's checkout, its workers' worktrees and its own records. Only the owner writes its work, question and hold records. The registry changes only through Coordination Kit `join`, handoff and [`rename`](../guides/operations.md#rename-the-coordinator) commands.
 - Delivery is never paused for polish. Required red gates, game-breaking failures and explicit user pauses are the only delivery blockers.
 - Shared product rules live in [game policies](game-policies.md); game-specific specifications stay with each game.
 
 ## Where state lives
 
-Games Workspace tracks this instance's configuration, kit pins, role briefs and shared policy. Each game tracks its own design, assets, code, tests and delivery configuration. Game Kit and Art Kit track their reusable libraries and tools. Keep per-app acceptance checks with the app and reusable behavior tests with the kit.
+Games Workspace tracks this instance's configuration, kit pins, role instructions and shared policy. Each game tracks its own design, assets, code, tests and delivery configuration. Game Kit and Art Kit track their reusable libraries and tools. Keep per-app acceptance checks with the app and reusable behavior tests with the kit.
 
 | Path in this checkout                                   | Tracked | Contents                                                                                                                        |
 | ------------------------------------------------------- | ------- | ------------------------------------------------------------------------------------------------------------------------------- |
 | `coordination-kit.json`, `workspace-kit.json`, `.nvmrc` | yes     | [Configuration](../reference/configuration.md)                                                                                  |
 | `package.json`, `package-lock.json`                     | yes     | The pinned Coordination Kit, Delivery Kit and Workspace Kit releases                                                            |
-| `docs/`                                                 | yes     | Guides, reference, design, shared policy, role briefs and work records                                                          |
+| `docs/`                                                 | yes     | Guides, reference, design, shared policy, role instructions and work records                                                    |
 | `scripts/`, `tests/container/`, `Makefile`              | yes     | The handoff storage check and the isolated `make check` wrappers                                                                |
 | `skills/`                                               | yes     | Coordinator skills for game creation, handoff, session recovery and status                                                      |
 | `.github/`                                              | yes     | Source check and AI attribution workflows, Dependabot configuration                                                             |

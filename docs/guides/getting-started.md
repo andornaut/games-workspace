@@ -45,8 +45,8 @@ Use [game-create](../../skills/game-create/SKILL.md) for authorized creation and
 
 1. Prepare the game repository on `main` with its source, checks, kit pins, lockfile and a schema 1 `delivery-kit.json` ([values](../reference/configuration.md#delivery-kitjson)). For a new game, set `cron` to an approved unused minute, keep `deploy.mode` `"none"` until separately approved, and start `gate` with type checking and a small boot smoke suite, keeping any check that hosted CI does not cover. Meet Delivery Kit's [Git settings](https://github.com/andornaut/delivery-kit/blob/main/docs/reference/configuration.md#git-settings).
 2. Add `.worktrees/` to the game's `.gitignore`. Every role runs in the game's primary checkout on `main`, so verify that the native project and each persistent root conversation start there.
-3. Add the game's entry, such as the object below as `apps.example-app`, to this checkout's `coordination-kit.json`. Art, Gameplay and Tech use the shared briefs in [docs/roles/](../roles/README.md). Each role's conversation then runs `ck join APP/ROLE`.
-4. Install the game's locked dependencies in its primary checkout. From this checkout, check the game and generate each role's held brief. Include the brief in the role's initial HOLD request and verify actual replies and harness capability.
+3. Add the game's entry, such as the object below as `apps.example-app`, to this checkout's `coordination-kit.json`. Art, Gameplay and Tech use the shared role instructions in [docs/roles/](../roles/README.md). Each role's conversation then runs `ck join APP/ROLE`.
+4. Install the game's locked dependencies in its primary checkout. From this checkout, check the game and inspect each role's startup instructions. Start each role with `./node_modules/.bin/workspace-kit start ADDRESS`, which sends them, and verify actual replies and harness capability.
 5. After the approved Tech activation and before runner startup, the registered Tech initializes `paused` [delivery control](operations.md#delivery-control).
 
 ```json
@@ -63,10 +63,10 @@ Use [game-create](../../skills/game-create/SKILL.md) for authorized creation and
 APP_ID=example-app
 dk check "$APP_ID"
 ./node_modules/.bin/workspace-kit check "$APP_ID"
-./node_modules/.bin/workspace-kit brief "$APP_ID"
+./node_modules/.bin/workspace-kit instructions "$APP_ID"
 ```
 
-Start a registered frontend for held preparation only under startup authority. Record infrastructure acceptance separately from registration and preserve independent holds. Runner startup and delivery enablement need explicit approval and checked Tech readiness; the runner loads the new `delivery-kit.json` at the next [package-set change](operations.md#change-the-package-set).
+Start a registered frontend only under startup authority. Record infrastructure acceptance separately from registration and preserve independent holds. Runner startup and delivery enablement need explicit approval and checked Tech readiness; the runner loads the new `delivery-kit.json` at the next [package-set change](operations.md#change-the-package-set).
 
 ## Start the workspace
 

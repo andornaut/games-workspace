@@ -6,12 +6,12 @@ Games Workspace is the configured workspace that coordinates the roles, shared p
 
 ## Stack
 
-| Layer | Project                                                             | Builds on                                         | Provides                                                       |
-| ----- | ------------------------------------------------------------------- | ------------------------------------------------- | -------------------------------------------------------------- |
-| **4** | **[Games Workspace](https://github.com/andornaut/games-workspace)** | **Workspace Kit, Delivery Kit, Coordination Kit** | **The games workspace: roles, shared policies and operations** |
-| 3     | [Workspace Kit](https://github.com/andornaut/workspace-kit)         | Delivery Kit, Coordination Kit                    | Agent sessions in tmux, briefs and the runner lifecycle        |
-| 2     | [Delivery Kit](https://github.com/andornaut/delivery-kit)           | Coordination Kit                                  | Scheduled, gated delivery of each app                          |
-| 1     | [Coordination Kit](https://github.com/andornaut/coordination-kit)   | None                                              | Roles, registry, messages, wakes and work records              |
+| Layer | Project                                                             | Builds on                                         | Provides                                                              |
+| ----- | ------------------------------------------------------------------- | ------------------------------------------------- | --------------------------------------------------------------------- |
+| **4** | **[Games Workspace](https://github.com/andornaut/games-workspace)** | **Workspace Kit, Delivery Kit, Coordination Kit** | **The games workspace: roles, shared policies and operations**        |
+| 3     | [Workspace Kit](https://github.com/andornaut/workspace-kit)         | Delivery Kit, Coordination Kit                    | Agent sessions in tmux, startup instructions and the runner lifecycle |
+| 2     | [Delivery Kit](https://github.com/andornaut/delivery-kit)           | Coordination Kit                                  | Scheduled, gated delivery of each app                                 |
+| 1     | [Coordination Kit](https://github.com/andornaut/coordination-kit)   | None                                              | Roles, registry, messages, wakes and work records                     |
 
 ## Get started
 
@@ -26,13 +26,13 @@ npm start
 
 ## Documentation
 
-| Section                               | Contents                                               |
-| ------------------------------------- | ------------------------------------------------------ |
-| [Guides](docs/guides/README.md)       | Getting started and this workspace's operations        |
-| [Reference](docs/reference/README.md) | Scripts, kit CLI invocation and configuration values   |
-| [Design](docs/design/README.md)       | Roles, authority and the canonical cross-game policies |
-| [Roles](docs/roles/README.md)         | Role briefs that Workspace Kit hands to each session   |
-| [Work](docs/work/README.md)           | Coordinator work records (`gc-*`)                      |
+| Section                               | Contents                                                   |
+| ------------------------------------- | ---------------------------------------------------------- |
+| [Guides](docs/guides/README.md)       | Getting started and this workspace's operations            |
+| [Reference](docs/reference/README.md) | Scripts, kit CLI invocation and configuration values       |
+| [Design](docs/design/README.md)       | Roles, authority and the canonical cross-game policies     |
+| [Roles](docs/roles/README.md)         | Role instructions that Workspace Kit sends to each session |
+| [Work](docs/work/README.md)           | Coordinator work records (`gc-*`)                          |
 
 <a id="choose-a-setup"></a>
 
