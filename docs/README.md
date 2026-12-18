@@ -1,20 +1,20 @@
 # Games Workspace documentation
 
-Start with the [README](../README.md) for the stack, projects and delivery schedule.
+Start with the [README](../README.md) for the stack, projects and delivery schedule. Each kit documents its own commands, configuration and protocols.
 
 ## Guides
 
-- [Getting started](guides/getting-started.md): install the pinned kits, register the coordinator and add a game.
-- [Operations](guides/operations.md): delivery, messaging, monitoring, storage, sessions, handoffs and conventions.
+- [Getting started](guides/getting-started.md): this workspace's setup, registration and adding a game.
+- [Operations](guides/operations.md): delivery, monitoring, storage, sessions, handoffs and conventions.
 
 ## Reference
 
-- [Commands](reference/commands.md): the npm scripts and the pinned kit CLIs used here.
-- [Configuration](reference/configuration.md): this workspace's configuration files and their values.
+- [Commands](reference/commands.md): the npm scripts and how roles run the pinned kit CLIs.
+- [Configuration](reference/configuration.md): this workspace's configuration values.
 
 ## Design
 
-- [Architecture](design/architecture.md): components, roles, work flow, authority and state.
+- [Architecture](design/architecture.md): roles, work flow, authority and where state lives.
 - [Cross-game policies](design/game-policies.md): the canonical shared product and development rules.
 
 ## Roles

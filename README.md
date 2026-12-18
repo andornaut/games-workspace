@@ -22,17 +22,17 @@ npm ci --ignore-scripts
 npm start
 ```
 
-[Getting started](docs/guides/getting-started.md) covers prerequisites, registration and adding a game.
+[Getting started](docs/guides/getting-started.md) covers this workspace's setup and adding a game.
 
 ## Documentation
 
-| Section                               | Contents                                             |
-| ------------------------------------- | ---------------------------------------------------- |
-| [Guides](docs/guides/README.md)       | Getting started and day-to-day operations            |
-| [Reference](docs/reference/README.md) | Commands and configuration used in this workspace    |
-| [Design](docs/design/README.md)       | Architecture and the canonical cross-game policies   |
-| [Roles](docs/roles/README.md)         | Role briefs that Workspace Kit hands to each session |
-| [Work](docs/work/README.md)           | Coordinator work records (`gc-*`)                    |
+| Section                               | Contents                                               |
+| ------------------------------------- | ------------------------------------------------------ |
+| [Guides](docs/guides/README.md)       | Getting started and this workspace's operations        |
+| [Reference](docs/reference/README.md) | Scripts, kit CLI invocation and configuration values   |
+| [Design](docs/design/README.md)       | Roles, authority and the canonical cross-game policies |
+| [Roles](docs/roles/README.md)         | Role briefs that Workspace Kit hands to each session   |
+| [Work](docs/work/README.md)           | Coordinator work records (`gc-*`)                      |
 
 <a id="choose-a-setup"></a>
 
@@ -56,4 +56,4 @@ Tech lands checked changes on local `main`. One root Delivery Kit runner gates a
 | Archie            | :10    |
 | Chibi             | :20    |
 
-See [Delivery](docs/guides/operations.md#delivery) for controls and recovery.
+See [Delivery](docs/guides/operations.md#delivery) for this workspace's delivery rules.
