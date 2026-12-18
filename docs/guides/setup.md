@@ -118,7 +118,7 @@ wake and channel files and artifacts. There is no external state root: a
 `.coordination-kit/work-protocol.json` pointer is refused with `external-state-root`. Preserve the
 existing journal, receipt and independent backups when recovering a workspace.
 
-See the [store layout](https://github.com/andornaut/coordination-kit/blob/v20.4.0/docs/reference/store.md#location)
+See the [store layout](https://github.com/andornaut/coordination-kit/blob/v20.4.1/docs/reference/store.md#location)
 for the state directory.
 
 ## Add a game
@@ -131,7 +131,7 @@ location, pins, roles and approvals.
 1. Create or prepare the game repository on `main`. Commit its source, checks and kit pins,
    a lockfile and schema-1 `delivery-kit.json` with `app` set to the game ID. Games do not
    pin the Delivery Kit runner. See the
-   [Delivery Kit configuration reference](https://github.com/andornaut/delivery-kit/blob/v18.1.0/docs/reference/configuration.md)
+   [Delivery Kit configuration reference](https://github.com/andornaut/delivery-kit/blob/v18.2.0/docs/reference/configuration.md)
    for the shape. The display name comes from the coordinator's app entry.
    Delivery messages go to the game's default role and the `delivery.notify` addresses in
    `workspace-kit.json`. Omit `ci`: delivery waits for every push workflow on the commit. Set `cron` to
