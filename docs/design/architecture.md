@@ -11,7 +11,7 @@ Games Workspace configures Workspace Kit, Delivery Kit and Coordination Kit (the
 
 ## Kit pins
 
-Games consume kits as dev dependencies pinned to GitHub release tarballs. Coordination Kit, Delivery Kit and Workspace Kit are pinned and run only at the games-workspace root. A game may pin Delivery Kit as a library dependency, as Ada the Navigator does for its source-identity check, and keeps that pin on the root's version.
+Games consume kits as dev dependencies pinned to GitHub release tarballs. Coordination Kit, Delivery Kit and Workspace Kit are pinned and run only at the games-workspace root. Games call Delivery Kit's hosted workflow and actions at the commit of the root's Delivery Kit release.
 
 ## Roles and sessions
 
@@ -53,7 +53,7 @@ Games Workspace tracks this instance's configuration, kit pins, role instruction
 | `package.json`, `package-lock.json`                     | yes     | The pinned Coordination Kit, Delivery Kit and Workspace Kit releases                                                            |
 | `docs/`                                                 | yes     | Guides, reference, design, shared policy, role instructions and work records                                                    |
 | `scripts/`, `tests/container/`, `Makefile`              | yes     | The handoff storage check and the isolated `make check` wrappers                                                                |
-| `.agents/skills/`, `.claude/skills`                     | yes     | Workspace skills (game-create, game-sessions), Coordination Kit's managed skills and the Claude Code link                       |
+| `.agents/skills/`, `.claude/skills`                     | yes     | The game-create skill, Coordination Kit's and Workspace Kit's managed skills and the Claude Code link                           |
 | `.github/`                                              | yes     | Source check and AI attribution workflows, Dependabot configuration                                                             |
 | `node_modules/`                                         | no      | The installed kits                                                                                                              |
 | `.worktrees/`                                           | no      | Worker checkouts; commits belong to this repository                                                                             |

@@ -24,7 +24,7 @@ The game's operational owner pauses, resumes and submits ad hoc deliveries with 
 Use Workspace Kit's [package-set procedure](https://github.com/andornaut/workspace-kit/blob/main/docs/guides/operations.md#change-the-package-set) for a new Coordination Kit, Delivery Kit or Workspace Kit release, a `delivery-kit.json` change and any intentional runner replacement. In this workspace:
 
 - The [operational owner](../design/architecture.md#ownership-and-authority) runs the window and records the pins, delivery controls, schedules, pending decisions and holds.
-- Change the pins together, in one window. Stop only the runner with `dk stop` once every game is idle; `npm stop` also exits every frontend, including the coordinator running the window.
+- Change the pins together, in one window. Stop only the runner with `dk runner stop` once every game is idle; `npm stop` also exits every frontend, including the coordinator running the window.
 - Install with `npm ci --ignore-scripts` and the `.nvmrc` Node version, then restart with `npm start`.
 - Preserve the desired delivery control and schedule, and verify the next normal deliveries.
 
@@ -84,11 +84,10 @@ Each role runs in its app's primary checkout on the default branch; the three ro
 
 - Conversation titles are lowercase: the app ID for the coordinator and kits (`games-workspace`, `delivery-kit`) and the full role key for game roles (`ada-the-navigator/tech`).
 - Every role's window belongs in tmux session `claude-games` or `codex-games`, in alphabetical order. A game role's window is its app's `short` plus the role (`ada-tech`, `archie-art`, `chibi-gameplay`); a kit or the coordinator uses its app ID. Moving windows preserves processes and does not activate a role.
-- A handoff selects explicit games and any included kit roles or the coordinator; unselected roles keep their owners.
 
 ### Start and stop the workspace
 
-Run `npm start` after a reboot, a crash or a partial start to resume the same conversations, and `npm stop` before rebooting or to put the workspace idle. To start or stop only some sessions, run `./node_modules/.bin/workspace-kit start ADDRESS...` or `stop ADDRESS...`, which leave wakes and the runner alone. Workspace Kit's [session operations](https://github.com/andornaut/workspace-kit/blob/main/docs/guides/operations.md#start-and-recover-sessions) define the behavior. A harness change goes through [game-sessions](../../.agents/skills/game-sessions/SKILL.md#prepare).
+Run `npm start` after a reboot, a crash or a partial start to resume the same conversations, and `npm stop` before rebooting or to put the workspace idle. To start or stop only some sessions, run `./node_modules/.bin/workspace-kit start ADDRESS...` or `stop ADDRESS...`, which leave wakes and the runner alone. Workspace Kit's [session operations](https://github.com/andornaut/workspace-kit/blob/main/docs/guides/operations.md#start-and-recover-sessions) define the behavior. To recover one role on its current harness, follow Workspace Kit's [recover a role](https://github.com/andornaut/workspace-kit/blob/main/docs/guides/operations.md#recover-a-role). A harness change is a [handoff](#hand-off-roles).
 
 ### Resume a role
 
@@ -100,24 +99,15 @@ A role keeps no checkpoint file. At startup and when it takes over a role in a h
 
 Record a wait on another role with `ck work block WORK --reason TEXT --owner ADDRESS` and clear it with `ck work unblock WORK`. A branch with no open work item becomes a work item or is deleted after the [task branch cleanup](#task-branch-cleanup) checks.
 
-### Prepare fresh handoff destinations
+### Hand off roles
 
-Every handoff starts one root conversation for each selected role (fresh for Claude targets; Codex targets follow Workspace Kit's Codex steps), which [resumes the role](#resume-a-role) from its records, following Workspace Kit's [handoff target procedure](https://github.com/andornaut/workspace-kit/blob/main/docs/guides/operations.md#prepare-a-handoff-target). The outgoing sessions stay held until the new ones activate.
+Workspace Kit's `workspace-handoff` skill, which `workspace-kit start` installs in `.agents/skills/`, sets the [rules](https://github.com/andornaut/workspace-kit/blob/main/skills/workspace-handoff/SKILL.md#rules) and the phases [prepare](https://github.com/andornaut/workspace-kit/blob/main/skills/workspace-handoff/SKILL.md#prepare), with the [recovery prepare](https://github.com/andornaut/workspace-kit/blob/main/skills/workspace-handoff/SKILL.md#recovery-prepare) for a source that cannot act, [send](https://github.com/andornaut/workspace-kit/blob/main/skills/workspace-handoff/SKILL.md#send), [complete](https://github.com/andornaut/workspace-kit/blob/main/skills/workspace-handoff/SKILL.md#complete) and [cancel](https://github.com/andornaut/workspace-kit/blob/main/skills/workspace-handoff/SKILL.md#cancel). In this workspace:
 
-1. Record the handoff ID, scope and each role's source ID in its handoff evidence. Inspect the targets with `workspace-kit status --handoff ID`. If an old destination occupies the canonical pane, verify its recorded identity and idle exit before clearing the pane. Preserve any live turn, pending prompt or draft and report that blocker.
-2. Launch one target conversation per role with Remote Control. `workspace-kit start --handoff ID --new` launches each Claude target held in a fresh conversation and marks its pane with the handoff ID. For Codex targets run `workspace-kit start --handoff ID` without `--new`, which resumes a registered Codex conversation; a target with none is reported as blocked, so launch Codex in its window by hand. Each target runs `ck role join ADDRESS` while the handoff is open. Record the registered ID. After `handoff complete`, exit each hand-started Codex destination at an idle boundary and relaunch it with `workspace-kit start ADDRESS`.
-3. Supply the exact role and handoff ID, a link to [Resume a role](#resume-a-role) and the instruction to stay held. Obtain the destination's acceptance before switching the harness.
-
-### Verify and complete a handoff
-
-1. Verify native identities, source HOLDs, owned jobs and pending questions. Commit unfinished work to its `<work-id>` branch, record each wait with `ck work block` and preserve all independent holds.
-2. Use the destination IDs recorded for this handoff. A retry may reuse the matching live panes or resume these exact IDs. Verify effective Remote Control separately from launch flags and actual receipt. Leave directory-trust prompts to the user.
-3. Obtain each target's exact marker, role and ID acceptance. On a retry, reconcile matching existing acceptance instead of repeating activation. Delivery acceptance alone is not handling.
-4. The coordinator runs `ck handoff complete ID`. The target then runs `ck role check ADDRESS`. Preserve delivery controls and cadence.
-5. If the coordinator moves, address COMPLETE to the exact outgoing conversation after activation, using its verified idle pane when needed, with the handoff IDs, registry revision and a shared exit receipt path in the handoff evidence. It replies in the shared receipt. Preserve pending questions and drafts if a conversation is guarded.
-6. Exit held source frontends through their supported idle exit. Record the source roles exited, any blocked exits and owned MCP cleanup. A moving coordinator's source writes that evidence and exits last. The bound coordinator checks each selected source frontend for an actual exit before marking the handoff completed. Preserve runners, their gates and unrelated services.
-
-If the target lacks quota, leave prepared targets idle and keep routing unchanged. If a source session has ended, use the [recovery prepare](../../.agents/skills/game-sessions/recovery.md). A handoff never starts tests, builds or releases only to move ownership.
+- A handoff selects explicit games and any included kit roles or the coordinator; unselected roles keep their owners. A game moves with its Art, Gameplay and Tech: name its app ID in `ck handoff open`.
+- Before send, deliver each selected game whose `main` is ahead of `origin/main` and route a red check to its Tech.
+- Check quota on both harnesses before send: Claude `7d:N%`, Codex `weekly N% left`. If the target has none, keep the handoff preparing and start nothing.
+- Launch each target in its role's window, titled as above. The coordinator transfers last: its target starts last and its source exits last.
+- Apply the [coordination storage rule](#coordination-storage) to handoff evidence and generated payloads.
 
 ## Rename the coordinator
 

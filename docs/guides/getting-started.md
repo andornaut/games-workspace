@@ -1,6 +1,6 @@
 # Getting started
 
-Set up the games-workspace coordinator checkout after [Workspace Kit's getting started](https://github.com/andornaut/workspace-kit/blob/main/docs/guides/getting-started.md), which covers the kit prerequisites, installation and registration. To recover existing sessions, use [game-sessions](../../.agents/skills/game-sessions/SKILL.md#recover-repair).
+Set up the games-workspace coordinator checkout after [Workspace Kit's getting started](https://github.com/andornaut/workspace-kit/blob/main/docs/guides/getting-started.md), which covers the kit prerequisites, installation and registration. To recover a role, use Workspace Kit's [recover a role](https://github.com/andornaut/workspace-kit/blob/main/docs/guides/operations.md#recover-a-role).
 
 ## Prerequisites
 

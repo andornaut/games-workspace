@@ -1,6 +1,6 @@
 # Creation contracts
 
-Read the installed Coordination Kit registry and Delivery Kit configuration definitions before any write, and verify configuration and registry schema versions against the installed release (package majors and JSON schema numbers differ). A role's effective harness is the one it first joined from, changed only by a completed handoff. Never invent fields, switch unselected owners or infer activation from registration. Reuse shared roles; shared-role transfers need explicit authority and belong to game-sessions.
+Read the installed Coordination Kit registry and Delivery Kit configuration definitions before any write, and verify configuration and registry schema versions against the installed release (package majors and JSON schema numbers differ). A role's effective harness is the one it first joined from, changed only by a completed handoff. Never invent fields, switch unselected owners or infer activation from registration. Reuse shared roles; shared-role transfers need explicit authority and go through a [handoff](../../../docs/guides/operations.md#hand-off-roles).
 
 ## Repository
 
@@ -17,13 +17,13 @@ Game registration uses the coordinator's shared file journal. For a fresh coordi
 
 ## Native identity transaction
 
-Use game-sessions runtime and native preflight. A missing capability blocks creation; it does not authorize another daemon. These steps are the Codex app-server path.
+Verify the harness runtime and native capability first. A missing capability blocks creation; it does not authorize another daemon. These steps are the Codex app-server path.
 
 1. Persist a creation journal in the games-workspace's ignored `.coordination-kit/` with slug, normalized game root, display name, authorization, a stable project idempotency key, the role working directory and per-step states. Reconcile any existing creation journal before resuming an interrupted creation. Each transition writes a temp file, fsyncs, renames and fsyncs the directory.
 2. Reconcile journaled project IDs through `project/read` and paginated `project/list`. `project/create` takes `idempotencyKey`, `name` and `roots: [{path: absoluteGameRoot}]`; reuse the key after an ambiguous response. Persist `response.project.id` before the next write. Reject conflicting roots or multiple candidates.
 3. For each role, persist creation intent and a native listing baseline. `thread/start` sets `projectId`, `cwd: absoluteRoleWorktree` and `ephemeral: false`, creating a root conversation, not a spawned worker. Persist `response.thread.id` before `thread/name/set` or another start. Title it with the full role key, such as `ada-the-navigator/tech`. Read back project association, cwd and parentage through supported metadata APIs, and store the role-to-ID mapping in the journal.
 4. Thread creation has no idempotency key. If a response is lost, mark it ambiguous and reconcile paginated `thread/list` (explicit project and cwd) and `thread/read` against the baseline and recorded intent. Verify that empty persistent threads are visible through supported metadata before treating a listing as complete. Adopt only an unambiguously identified root thread; incomplete visibility or multiple candidates go to parent or user reconciliation. Never blindly retry or silently archive a possible duplicate.
-5. Each returned thread registers itself with `ck role join APP/ROLE` ([coordinated registration](#coordinated-registration)) before game-sessions frontend recovery. Native creation, registration and activation stay distinct.
+5. Each returned thread registers itself with `ck role join APP/ROLE` ([coordinated registration](#coordinated-registration)) before `wk start APP/ROLE` launches its frontend. Native creation, registration and activation stay distinct.
 
 ### Claude path
 
