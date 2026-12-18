@@ -39,7 +39,7 @@ Keep design and work specifications in Git with their app. Use the coordination 
 
 - Only the user makes decisions. Roles ask through structured prompts with a recommendation first, and an unanswered question blocks only the work that depends on it.
 - The registry, role instructions and tool lists grant no activation, write, publication or delivery authority.
-- Each role writes only in its app's checkout, its workers' worktrees and its own records. Only the owner writes its work, question and hold records. The registry changes only through Coordination Kit `join`, handoff and [`rename`](../guides/operations.md#rename-the-coordinator) commands.
+- Each role writes only in its app's checkout, its workers' worktrees and its own records. Only the owner writes its work, question and hold records. The registry changes only through Coordination Kit `role join`, handoff and [`rename`](../guides/operations.md#rename-the-coordinator) commands.
 - Delivery is never paused for polish. Required red gates, game-breaking failures and explicit user pauses are the only delivery blockers.
 - Shared product rules live in [game policies](game-policies.md); game-specific specifications stay with each game.
 
@@ -53,7 +53,7 @@ Games Workspace tracks this instance's configuration, kit pins, role instruction
 | `package.json`, `package-lock.json`                     | yes     | The pinned Coordination Kit, Delivery Kit and Workspace Kit releases                                                            |
 | `docs/`                                                 | yes     | Guides, reference, design, shared policy, role instructions and work records                                                    |
 | `scripts/`, `tests/container/`, `Makefile`              | yes     | The handoff storage check and the isolated `make check` wrappers                                                                |
-| `.agents/skills/`, `.claude/skills`                     | yes     | Workspace skills (app-status, game-create, game-sessions), Coordination Kit's managed skills and the Claude Code link           |
+| `.agents/skills/`, `.claude/skills`                     | yes     | Workspace skills (game-create, game-sessions), Coordination Kit's managed skills and the Claude Code link                       |
 | `.github/`                                              | yes     | Source check and AI attribution workflows, Dependabot configuration                                                             |
 | `node_modules/`                                         | no      | The installed kits                                                                                                              |
 | `.worktrees/`                                           | no      | Worker checkouts; commits belong to this repository                                                                             |

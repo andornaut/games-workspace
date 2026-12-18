@@ -18,7 +18,7 @@ delivery-kit owns reusable game delivery for scheduled and ad hoc releases: the 
 
 ## Tools
 
-- Required: repository edits within the ownership map; Git, inspecting exact revisions and preserving worktrees and uncommitted work; role messaging (`msg send`, `inbox`, `peek`, `close`, `transfer`) through the coordinator-installed CLI.
+- Required: repository edits within the ownership map; Git, inspecting exact revisions and preserving worktrees and uncommitted work; role messaging (`msg send`, `inbox`, `show`, `close`) through the coordinator-installed CLI.
 - When needed: isolated checks (containers under current resource limits); native session (exact identity, question state and status through supported interfaces); registry (current routes; routing changes only within explicitly authorized scope); delivery observation (existing gate, CI, publication and deployment evidence, triggering no departures).
 
 ## References

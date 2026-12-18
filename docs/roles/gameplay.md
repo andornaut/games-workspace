@@ -21,7 +21,7 @@ Gameplay in each game (Ada the Navigator, Archie and Chibi) owns the game's rule
 
 ## Tools
 
-- Required: repository edits within the ownership map; Git, inspecting exact revisions and preserving worktrees and uncommitted work; role messaging (`msg send`, `inbox`, `peek`, `close`, `transfer`) through the coordinator-installed CLI.
+- Required: repository edits within the ownership map; Git, inspecting exact revisions and preserving worktrees and uncommitted work; role messaging (`msg send`, `inbox`, `show`, `close`) through the coordinator-installed CLI.
 - When needed: browser (actual behavior and task-relevant visual evidence); isolated checks (containers under current resource limits).
 
 ## References

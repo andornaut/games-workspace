@@ -17,7 +17,7 @@ workspace-kit owns reusable workspace setup and session lifecycle tooling.
 
 ## Tools
 
-- Required: repository edits within the ownership map; Git, inspecting exact revisions and preserving worktrees and uncommitted work; role messaging (`msg send`, `inbox`, `peek`, `close`, `transfer`) through the coordinator-installed CLI.
+- Required: repository edits within the ownership map; Git, inspecting exact revisions and preserving worktrees and uncommitted work; role messaging (`msg send`, `inbox`, `show`, `close`) through the coordinator-installed CLI.
 - When needed: isolated checks (containers under current resource limits); native session (exact identity, question state and status through supported interfaces); registry (current routes; routing changes only within explicitly authorized scope).
 
 ## References

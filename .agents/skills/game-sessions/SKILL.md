@@ -1,11 +1,11 @@
 ---
 name: game-sessions
-description: Move games-workspace roles between Claude and Codex through the handoff phases prepare, send, complete and cancel, or recover (repair) a role's own conversation on its current harness. Use when asked to hand off, prepare, send, complete or cancel a handoff, or to recover, repair or resume a role. Not for creating a game (game-create) or status reports (app-status).
+description: Move games-workspace roles between Claude and Codex through the handoff phases prepare, send, complete and cancel, or recover (repair) a role's own conversation on its current harness. Use when asked to hand off, prepare, send, complete or cancel a handoff, or to recover, repair or resume a role. Not for creating a game (game-create) or status reports (coordination-lifecycle).
 ---
 
 # game-sessions
 
-`<root>` is the primary games-workspace checkout. `ck` is `node <root>/node_modules/@andornaut/coordination-kit/dist/cli.js --root <root>`; `dk` and `wk` run `@andornaut/delivery-kit` and `@andornaut/workspace-kit` the same way. Never use npx. Coordination Kit's [coordination-session](https://github.com/andornaut/coordination-kit/blob/main/skills/coordination-session/SKILL.md) skill defines join, recovery of the bound conversation and the handoff records; Workspace Kit's [operations guide](https://github.com/andornaut/workspace-kit/blob/main/docs/guides/operations.md) defines launch and verification. This skill adds the games policy.
+`<root>` is the primary games-workspace checkout. `ck` is `node <root>/node_modules/@andornaut/coordination-kit/dist/cli.js --root <root>`; `dk` and `wk` run `@andornaut/delivery-kit` and `@andornaut/workspace-kit` the same way. Never use npx. Coordination Kit's [coordination-session](https://github.com/andornaut/coordination-kit/blob/main/skills/coordination-session/SKILL.md) skill defines role join, recovery of the bound conversation and the handoff records; Workspace Kit's [operations guide](https://github.com/andornaut/workspace-kit/blob/main/docs/guides/operations.md) defines launch and verification. This skill adds the games policy.
 
 ## Rules
 
@@ -19,13 +19,13 @@ description: Move games-workspace roles between Claude and Codex through the han
 
 Rebind a role's own conversation on its current harness.
 
-1. Read `wk status [ADDRESS...]`, then follow [recover on the current harness](https://github.com/andornaut/coordination-kit/blob/main/skills/coordination-session/SKILL.md#recover-on-the-current-harness). Start a missing or exited session with `wk start ADDRESS`.
+1. Read `wk status [ADDRESS...]`, then follow [recover (repair)](https://github.com/andornaut/coordination-kit/blob/main/skills/coordination-session/SKILL.md#recover-repair). Start a missing or exited session with `wk start ADDRESS`.
 2. Replace a closed conversation only on an explicit same-harness request, per [replace an ended session](https://github.com/andornaut/coordination-kit/blob/main/skills/coordination-session/SKILL.md#replace-an-ended-session). For `games-workspace`, then check `dk status` and the next scheduled delivery.
 3. The owner re-prompts each recorded pending decision that has no visible prompt, with the same options.
 
 ## prepare
 
-1. Open the handoff with `ck handoff open HARNESS ADDRESS...`. Before `ck handoff ready`, each selected owner integrates checked work, commits unfinished work to its `<work-id>` branch, records each wait with `ck work block` and releases unused containers and scratch. Kit owners finish the current release boundary or park the exact candidate with its SHA.
+1. Open the handoff with `ck handoff open --harness HARNESS ADDRESS...`. Before `ck handoff ready`, each selected owner integrates checked work, commits unfinished work to its `<work-id>` branch, records each wait with `ck work block` and releases unused containers and scratch. Kit owners finish the current release boundary or park the exact candidate with its SHA.
 2. With every selected role ready, deliver each selected game whose `main` is ahead of `origin/main`: `dk deliver APP --key KEY`, wait for COMPLETE and route red checks to its Tech. Stop runners only at an idle, drained boundary (`dk stop`); the root runner keeps running unless the user asks to stop it.
 3. Sources stay idle for cancel. `send` needs a separate user request.
 
