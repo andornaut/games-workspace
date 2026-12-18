@@ -1,6 +1,6 @@
 {
-  "schema": 3,
-  "tmux": { "namespace": "games" },
+  "schema": 4,
+  "namespace": "games",
   "claude": { "remoteControl": true },
   "delivery": { "managed": true, "notify": ["games-workspace"] }
 }

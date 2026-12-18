@@ -35,9 +35,9 @@ Paths are relative to this checkout. Each game's `short` names its tmux windows 
 
 | Key                    | Value                 | Effect                                                                                         |
 | ---------------------- | --------------------- | ---------------------------------------------------------------------------------------------- |
-| `schema`               | `3`                   |                                                                                                |
-| `tmux.namespace`       | `"games"`             | Sessions run in tmux sessions `claude-games` and `codex-games`                                 |
-| `claude.remoteControl` | `true`                | Claude launches with Remote Control; with no title prefix, each title is the window name       |
+| `schema`               | `4`                   |                                                                                                |
+| `namespace`            | `"games"`             | Sessions run in tmux sessions `claude-games` and `codex-games` and are titled `games: WINDOW`  |
+| `claude.remoteControl` | `true`                | Claude launches with Remote Control under its session title                                    |
 | `delivery.managed`     | `true`                | A full `npm start` starts the root runner when missing and `npm stop` stops it after it drains |
 | `delivery.notify`      | `["games-workspace"]` | Every game's delivery messages also go to the coordinator, besides the game's Tech             |
 
