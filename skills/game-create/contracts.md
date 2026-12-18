@@ -5,7 +5,7 @@ Read the installed Coordination Kit registry and Delivery Kit configuration defi
 ## Coordination store
 
 Game registration uses the coordinator's shared file journal. Use the
-[getting-started guide](../../docs/guides/getting-started.md#initialize-the-coordination-store) for a
+[getting-started guide](../../docs/guides/getting-started.md#register-the-coordinator) for a
 fresh coordinator or to recover an existing store. After verifying scope and activation, each
 owner runs `ck join` in its bound conversation and records approved work using the
 installed store commands. Preserve questions, holds and unresolved worker lineage under their
