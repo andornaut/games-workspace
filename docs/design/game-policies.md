@@ -142,7 +142,7 @@ Apply shared Settings layout and control rules to equivalent controls in Cheats 
 
 - Every card, header, close button, switch, form row, pager, action group and HUD disc comes from Game Kit; a game builds none of them locally, and a missing component is a kit request.
 - Spacing comes from Game Kit tokens applied by the containing group: 16 px between side-by-side buttons, 8 px between stacked standard buttons and 24 px between small buttons. No per-control padding cancelled by negative margins. Archie adopts the tokens with Art, because its geometry is Art-owned on a pixel grid.
-- Each pattern has one layout rule: one centring method, one title pattern, and one footer pattern. A footer with two actions centres them as one group, 16 px apart, with the primary on the right. Paging buttons without a page count are the exception: Previous sits at the left edge and Next at the right, alone or together. A pager with a page count centres Previous, the count and Next on the full row; a primary action in that row sits at its right edge and any other action at its left. Colours and type come from tokens.
+- Each pattern has one layout rule: one centring method, one title pattern, and one footer pattern. A footer with two actions centres them as one group, 16 px apart, with the primary on the right. Paging buttons without a page count are the exception: Previous sits at the left edge and Next at the right, alone or together. A pager with a page count centres Previous, the count and Next on the full row; a primary action in that row sits at its right edge and any other action at its left. A pager whose decorative page dots carry an accessible page count uses the same layout. Colours and type come from tokens.
 - Keyboard focus moves through a row of buttons left to right, in the order they show, and a modal's close X comes last. This applies to card footers, dialogue and opening navigation and every other button row. A surface's declared default action, such as Enter on a card that holds focus itself, is unchanged.
 - On pages and dialogs, holding a focus-move key (arrows, W/A/S/D, H/J/K/L, Tab) repeats the focus move. Activation keys do not repeat. Game Kit's foreground router provides this by default.
 - A change a player can see is approved from before and after captures; a restructuring is pixel-identical.
@@ -180,6 +180,8 @@ Every discrete click/tap control defaults to the same action on hold unless a di
 A hold on a discrete control fires after 500 ms in every game. Archie keeps its tuned hold timing only for drag input where no control is targeted. Use the canonical published kit action and gesture APIs through one shared binding, with the hold duration supplied by the game. Preserve explicit overrides, availability, focus, foreground and modal scopes, readiness guards, pointer and drag cancellation, and disposal. Continuous controls, dragging and native editable input retain their existing semantics; do not suppress scrolling or selection globally.
 
 Each game audits all current control bindings and migrates bypasses to that shared binding, with a meaningful construction or architecture guard against future bypasses. Before changing a kit, distinguish an existing published hold fallback from a caller that bypasses it.
+
+When a detached label or other separate visual shows a control's press feedback, derive it from the owning action's shared press state, never from `:active` on the visual alone.
 
 #### Rectangular button lips
 
