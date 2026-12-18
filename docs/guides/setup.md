@@ -131,10 +131,10 @@ location, pins, roles and approvals.
 1. Create or prepare the game repository on `main`. Commit its source, checks and kit pins,
    a lockfile and schema-1 `delivery-kit.json` with `app` set to the game ID. Games do not
    pin the Delivery Kit runner. See the
-   [Delivery Kit configuration reference](https://github.com/andornaut/delivery-kit/blob/v18.0.1/docs/reference/configuration.md)
+   [Delivery Kit configuration reference](https://github.com/andornaut/delivery-kit/blob/v18.1.0/docs/reference/configuration.md)
    for the shape. The display name comes from the coordinator's app entry.
    Delivery messages go to the game's default role and the `delivery.notify` addresses in
-   `workspace-kit.json`. List actual required CI names in `ci.requiredNames`. Set `cron` to
+   `workspace-kit.json`. Omit `ci`: delivery waits for every push workflow on the commit. Set `cron` to
    an approved unused minute, such as `"30 * * * *"`, keep `deploy.mode: "none"` until
    separately approved and leave other schedules intact. Omit `loadLimit` for the default 30.
    Set `gate` to a list of the game's Make targets, which run its own check container; start

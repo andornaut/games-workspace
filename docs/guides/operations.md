@@ -8,10 +8,10 @@ The [development and delivery policy](../design/game-policies.md#development-and
 
 1. Art and Gameplay hand Tech an exact branch and commit. Tech reviews it and merges it into the game's local `main` once its tests pass. Kit owners integrate their approved work the same way. The integrating owner handles [task branch cleanup](#task-branch-cleanup) as part of landing.
 2. One root Delivery Kit runner schedules every game from the `cron` expression in its `delivery-kit.json`, in the system time zone (America/Toronto): Ada the Navigator `"0 * * * *"`, Archie `"10 * * * *"` and Chibi `"20 * * * *"`. The operational owner can submit a user-authorized ad hoc delivery to the same runner. Each game's delivery control enables or pauses both kinds of delivery.
-3. A delivery captures the game's default branch (`main`, the branch its only remote's HEAD names), runs the game's `gate` commands on the host in a worktree of that exact commit and pushes the commit by fast-forward. GitHub Actions builds the admitted commit and deploys its artifact to Cloudflare after the checks in `ci.requiredNames` pass. The runner tracks CI and deployment for that same commit. When the range changes only paths under `docs/` and the runner has no pending deployment, it skips the gate and deployment, pushes the exact commit and watches required CI.
+3. A delivery captures the game's default branch (`main`, the branch its only remote's HEAD names), runs the game's `gate` commands on the host in a worktree of that exact commit and pushes the commit by fast-forward. GitHub Actions builds the admitted commit and deploys its artifact to Cloudflare after every push workflow run on that commit passes (skipped jobs count as passed), so any failing push workflow blocks the delivery. The runner tracks CI and deployment for that same commit. When the range changes only paths under `docs/` and the runner has no pending deployment, it skips the gate and deployment, pushes the exact commit and watches its push workflows.
 4. Failures are fixed forward with a new change on `main`. Failed trees are never retried unchanged, and nothing is reverted.
 
-Each game's `delivery-kit.json` sets `app`, `cron`, `gate`, `ci.requiredNames` and `deploy`. The display name comes from `apps.<id>.name` in [coordination-kit.json](../../coordination-kit.json), and the remote, delivered branch and GitHub repository from the checkout's only remote. `loadLimit` is omitted, so deliveries start below the default load of 30. See the [Delivery Kit configuration reference](https://github.com/andornaut/delivery-kit/blob/v18.0.1/docs/reference/configuration.md) and [resource admission](../design/game-policies.md#resource-admission).
+Each game's `delivery-kit.json` sets `app`, `cron`, `gate` and `deploy`. The display name comes from `apps.<id>.name` in [coordination-kit.json](../../coordination-kit.json), and the remote, delivered branch and GitHub repository from the checkout's only remote. `loadLimit` is omitted, so deliveries start below the default load of 30. See the [Delivery Kit configuration reference](https://github.com/andornaut/delivery-kit/blob/v18.1.0/docs/reference/configuration.md) and [resource admission](../design/game-policies.md#resource-admission).
 
 Delivery Kit runs no gate container. `gate` is an ordered list of host
 commands, each run with `sh -c`, and the first failure stops the gate. Build it
@@ -21,8 +21,8 @@ suite as the starting point. Keep app-specific checks locally when hosted
 checks lack equivalent coverage. The normal Make targets remain available for
 full local verification. GitHub Actions owns full required lint and tests and
 builds the artifact for the admitted commit. Hosted delivery follows the
-repository's default branch and reads its required checks from the admitted
-commit's `ci.requiredNames`.
+repository's default branch and waits for every push workflow run on the
+admitted commit.
 
 Read delivery state with Delivery Kit or Workspace Kit `status`. The runner
 sends no hourly status message.
