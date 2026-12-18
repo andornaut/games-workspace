@@ -107,7 +107,7 @@ Every Claude and Codex handoff starts one fresh root conversation for each selec
 5. If the coordinator moves, address COMPLETE to the exact outgoing conversation after activation, using its verified idle pane when needed, with the handoff IDs, registry revision and a shared exit receipt path under the handoff checkpoint. It replies in the shared receipt. Preserve pending questions and drafts if a conversation is guarded.
 6. Exit held source frontends through their supported idle exit. Record the source roles exited, any blocked exits and owned MCP cleanup. A moving coordinator's source writes that evidence and exits last. The bound coordinator checks each selected source frontend for an actual exit before marking the handoff completed. Preserve runners, their gates and unrelated services.
 
-If the target lacks quota, leave prepared targets idle and keep routing unchanged. If a source session has ended, use the [recovery prepare](../../skills/game-handoff/SKILL.md#recovery-prepare-source-cannot-act). A handoff never starts tests, builds or releases only to move ownership.
+If the target lacks quota, leave prepared targets idle and keep routing unchanged. If a source session has ended, use the [recovery prepare](../../skills/game-handoff/recovery.md). A handoff never starts tests, builds or releases only to move ownership.
 
 ## Rename the coordinator
 
