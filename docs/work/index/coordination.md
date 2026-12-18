@@ -47,3 +47,4 @@ Work records for the [coordination design](../../design/coordination.md) area.
 | gc-0088 | Replace review coverage with event-driven recovery and escalation      | [gc-0088.md](../gc-0088.md) |
 | gc-0089 | Adopt Delivery Kit 16 and Workspace Kit 0.13                           | [gc-0089.md](../gc-0089.md) |
 | gc-0090 | Adopt Coordination Kit 20.3 and Workspace Kit 0.16                     | [gc-0090.md](../gc-0090.md) |
+| gc-0091 | Adopt Coordination Kit 20.3.3, Delivery Kit 18 and Workspace Kit 0.19  | [gc-0091.md](../gc-0091.md) |
