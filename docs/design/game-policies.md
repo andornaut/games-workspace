@@ -90,7 +90,7 @@ Run tests and harnesses in isolated containers with only the project checkout an
 
 ### Resource admission
 
-Use only the one-minute load average for admission. Ordinary containers start below 20. Scheduled and ad hoc deliveries start below 30 ([`loadLimit`](https://github.com/andornaut/delivery-kit/blob/main/docs/reference/configuration.md#app-delivery-kitjson)). Keep at most four CPUs and four test workers per container. Set the memory ceiling to 4 GiB for containers launched for the games-workspace, including the check containers that gate commands run, other checks, browser tools and previews. Apply the ceiling at the next clean launch, or at an idle, drained boundary for a resident that needs replacement. These execution caps add no admission conditions.
+Use only the one-minute load average for admission. Ordinary containers start below 20. Scheduled and ad hoc deliveries start below Delivery Kit's default [`loadLimit`](https://github.com/andornaut/delivery-kit/blob/main/docs/reference/configuration.md#app-delivery-kitjson), twice the CPU count; games do not set it. Keep at most four CPUs and four test workers per container. Set the memory ceiling to 4 GiB for containers launched for the games-workspace, including the check containers that gate commands run, other checks, browser tools and previews. Apply the ceiling at the next clean launch, or at an idle, drained boundary for a resident that needs replacement. These execution caps add no admission conditions.
 
 ## Testing
 
