@@ -1,6 +1,6 @@
 # Configuration
 
-Each kit's configuration reference owns the keys and their validation; this page records the values this workspace uses.
+This page records the values this workspace uses. Each kit's configuration reference defines its keys and defaults.
 
 | File                    | Location             | Owner            | Reference                                                                                                       |
 | ----------------------- | -------------------- | ---------------- | --------------------------------------------------------------------------------------------------------------- |
@@ -14,16 +14,14 @@ Configure art assets in each game's asset declarations and build entry points (A
 
 ## `coordination-kit.json`
 
-| Key                    | Value                                                                                                                            |
-| ---------------------- | -------------------------------------------------------------------------------------------------------------------------------- |
-| `schema`               | `2`                                                                                                                              |
-| `briefRoot`            | `docs/roles`: [role briefs](../roles/README.md) as `<role>.md` for each game role and `<app id>.md` for a kit or the coordinator |
-| `apps.games-workspace` | `{"path": "."}`: the single-role coordinator app, whose role receives wake failure reports                                       |
-| `apps.<kit>`           | `{"path": "../<kit>"}` for `art-kit`, `coordination-kit`, `delivery-kit`, `game-kit` and `workspace-kit`                         |
-| `apps.<game>`          | `name`, `short`, `path`, `roles` (`art`, `gameplay`, `tech`) and `"defaultRole": "tech"`                                         |
-| `renamed`              | `{"game-coordinator": "games-workspace"}`, so records under the former coordinator ID resolve                                    |
+| Key                                                                                                                        | Value                                                                |
+| -------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------- |
+| [`schema`](https://github.com/andornaut/coordination-kit/blob/main/docs/reference/configuration.md#the-configuration-file) | `2`                                                                  |
+| [`briefRoot`](https://github.com/andornaut/coordination-kit/blob/main/docs/reference/configuration.md#role-briefs)         | `docs/roles` ([role briefs](../roles/README.md))                     |
+| [`apps`](https://github.com/andornaut/coordination-kit/blob/main/docs/reference/configuration.md#apps-and-roles)           | `games-workspace` at `.`; each kit at `../<kit>`; each game as below |
+| [`renamed`](https://github.com/andornaut/coordination-kit/blob/main/docs/reference/configuration.md#renamed)               | `{"game-coordinator": "games-workspace"}`                            |
 
-Paths are relative to this checkout. Each game's `short` names its tmux windows (`<short>-<role>`); a kit or the coordinator uses its app ID.
+The kits are `art-kit`, `coordination-kit`, `delivery-kit`, `game-kit` and `workspace-kit`. Each game has the roles `art`, `gameplay` and `tech`, with `"defaultRole": "tech"`.
 
 | Game ID             | `name`            | `short`  | `path`                 |
 | ------------------- | ----------------- | -------- | ---------------------- |
@@ -33,26 +31,26 @@ Paths are relative to this checkout. Each game's `short` names its tmux windows 
 
 ## `workspace-kit.json`
 
-| Key                    | Value                 | Effect                                                                                         |
-| ---------------------- | --------------------- | ---------------------------------------------------------------------------------------------- |
-| `schema`               | `4`                   |                                                                                                |
-| `namespace`            | `"games"`             | Sessions run in tmux sessions `claude-games` and `codex-games` and are titled `games: WINDOW`  |
-| `claude.remoteControl` | `true`                | Claude launches with Remote Control under its session title                                    |
-| `delivery.managed`     | `true`                | A full `npm start` starts the root runner when missing and `npm stop` stops it after it drains |
-| `delivery.notify`      | `["games-workspace"]` | Every game's delivery messages also go to the coordinator, besides the game's Tech             |
+| Key                                                                                                                   | Value                 |
+| --------------------------------------------------------------------------------------------------------------------- | --------------------- |
+| [`schema`](https://github.com/andornaut/workspace-kit/blob/main/docs/reference/configuration.md#keys)                 | `4`                   |
+| [`namespace`](https://github.com/andornaut/workspace-kit/blob/main/docs/reference/configuration.md#namespace)         | `"games"`             |
+| [`claude.remoteControl`](https://github.com/andornaut/workspace-kit/blob/main/docs/reference/configuration.md#claude) | `true`                |
+| [`delivery.managed`](https://github.com/andornaut/workspace-kit/blob/main/docs/reference/configuration.md#delivery)   | `true`                |
+| [`delivery.notify`](https://github.com/andornaut/workspace-kit/blob/main/docs/reference/configuration.md#delivery)    | `["games-workspace"]` |
 
 ## `delivery-kit.json`
 
-Each game commits a schema 1 `delivery-kit.json`. The display name comes from the game's `name` in `coordination-kit.json`, and the remote, delivered branch and GitHub repository from the checkout's only remote and its HEAD.
+Each game commits a schema 1 [`delivery-kit.json`](https://github.com/andornaut/delivery-kit/blob/main/docs/reference/configuration.md#app-delivery-kitjson).
 
-| Key         | Value in this workspace                                                                                                      |
-| ----------- | ---------------------------------------------------------------------------------------------------------------------------- |
-| `app`       | The game ID                                                                                                                  |
-| `cron`      | The game's hourly minute in the system time zone (America/Toronto)                                                           |
-| `gate`      | The game's Make targets, which run its own check container: type checking and a small boot smoke suite                       |
-| `deploy`    | `"mode": "cloudflare"`, with a game-owned `skipPattern` for paths that need no deployment                                    |
-| `loadLimit` | Omitted: deliveries start below the default load of 30 ([resource admission](../design/game-policies.md#resource-admission)) |
-| `ci`        | Omitted: delivery waits for every push workflow run on the commit                                                            |
+| Key         | Value in this workspace                                                                                |
+| ----------- | ------------------------------------------------------------------------------------------------------ |
+| `app`       | The game ID                                                                                            |
+| `cron`      | The game's hourly minute, below, in the system time zone (America/Toronto)                             |
+| `gate`      | The game's Make targets, which run its own check container: type checking and a small boot smoke suite |
+| `deploy`    | `"mode": "cloudflare"`, with a game-owned `skipPattern` for paths that need no deployment              |
+| `loadLimit` | Omitted ([resource admission](../design/game-policies.md#resource-admission))                          |
+| `ci`        | Omitted                                                                                                |
 
 | Game              | `cron`         |
 | ----------------- | -------------- |
@@ -60,4 +58,4 @@ Each game commits a schema 1 `delivery-kit.json`. The display name comes from th
 | Archie            | `"10 * * * *"` |
 | Chibi             | `"20 * * * *"` |
 
-The runner loads each file when it starts. Apply a change through [the package-set procedure](../guides/operations.md#change-the-package-set).
+Apply a change through [the package-set procedure](../guides/operations.md#change-the-package-set).
