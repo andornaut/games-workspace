@@ -58,10 +58,9 @@ Games Workspace tracks this instance's configuration, kit pins, role briefs and 
 | `node_modules/`                                         | no      | The installed kits                                                                                                              |
 | `.worktrees/`                                           | no      | Worker checkouts; commits belong to this repository                                                                             |
 | `.coordination-kit/`                                    | no      | Coordination Kit [state](https://github.com/andornaut/coordination-kit/blob/main/docs/reference/store.md#location)              |
-| `.coordination-kit/handoffs/<role>/current.md`          | no      | Each role's live checkpoint, keyed by registry role (`<app-id>/<role>`, `<kit>` or `games-workspace`)                           |
 | `.delivery-kit/`                                        | no      | Delivery Kit [state](https://github.com/andornaut/delivery-kit/blob/main/docs/reference/state.md)                               |
 | `.workspace-kit/`                                       | no      | Workspace Kit [state](https://github.com/andornaut/workspace-kit/blob/main/docs/design/architecture.md#state-and-configuration) |
-| `var/handoffs/`                                         | no      | Review receipts, retained evidence and checkpoint history; app handoff evidence under `apps/<app-id>/`                          |
+| `var/handoffs/`                                         | no      | Review receipts and retained evidence; app handoff evidence under `apps/<app-id>/`                                              |
 | `var/transactions/<repository>/<work-id>/<attempt>/`    | no      | Generated [handoff data](../guides/operations.md#transaction-scratch), removed after closure and the last consumer              |
 | `var/reviews/`, `var/scratch/`                          | no      | Retained review evidence and temporary output                                                                                   |
 | `.claude/`, `.codex/`, `.agents/`                       | no      | Harness-local files, project skill links and Coordination Kit's managed skills                                                  |

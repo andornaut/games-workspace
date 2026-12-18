@@ -18,7 +18,7 @@ Run the prepare, send and complete phases for the selected roles or the whole wo
 
 ## prepare (source)
 
-1. Follow the generic READY procedure. Before READY, each owner integrates checked work, parks unfinished work and workers by branch and SHA, records consumer adoption waits and releases unused containers and scratch. Kit owners finish the current release boundary or park the exact candidate with its SHA and archive digest. Preserve exact prompt options and recommendations. Link revisions and evidence per the [coordination storage rule](../../docs/guides/operations.md#coordination-storage).
+1. Follow the generic READY procedure. Before READY, each owner integrates checked work, commits unfinished work to its `<work-id>` branch, records each wait, including consumer adoption, with `ck work block` and releases unused containers and scratch. Kit owners finish the current release boundary or park the exact candidate with its SHA and archive digest. Preserve exact prompt options and recommendations. Link revisions and evidence per the [coordination storage rule](../../docs/guides/operations.md#coordination-storage).
 2. With every selected role READY, request delivery for each selected game whose `main` is ahead of `origin/main` with `dk deliver G --key KEY`. Wait for COMPLETE, route red checks to Tech and keep delivery pauses. The root runner serves every game and resolves each recipient's harness at send time; leave it running unless the user asks to stop it (`dk stop` at an idle, drained boundary). Stop handoff-owned loops.
 3. Leave source sessions idle for rollback. Send needs a separate user request.
 
@@ -28,7 +28,7 @@ If a source session cannot run its checklist (quota exhausted, crashed, unreacha
 
 1. Check source and target quota: Claude `7d:N%`, Codex `weekly N% left`. If the target has none, keep the handoff preparing without `handoff send`, report and start nothing. If the source cannot finish `complete` or rollback, continue only after a user-approved recovery prepare.
 2. Create one fresh conversation per selected role with the [fresh destination procedure](../../docs/guides/operations.md#prepare-fresh-handoff-destinations); each runs `ck join ADDRESS` to register as the handoff target. Reuse a destination ID only to retry this exact handoff.
-3. Start each destination with its current checkpoint, the exact handoff ID and a held instruction that forbids work and inbox collection but allows the registering `ck join ADDRESS`. After `ck handoff complete ID`, each target collects its inbox with `ck msg inbox` and resumes work. On Claude, confirm only the exact "Loading development channels" prompt with option 1 highlighted, the role channel listed and no draft text. Report a directory-trust prompt to the user.
+3. Start each destination with the exact handoff ID, a link to [Resume a role](../../docs/guides/operations.md#resume-a-role) and a held instruction that forbids work and inbox collection but allows the registering `ck join ADDRESS`. After `ck handoff complete ID`, each target collects its inbox with `ck msg inbox` and resumes work. On Claude, confirm only the exact "Loading development channels" prompt with option 1 highlighted, the role channel listed and no draft text. Report a directory-trust prompt to the user.
 4. Start the destination workspace coordinator last with "run `game-handoff complete` for the scope". Run `ck handoff send ID` (every role must be ready).
 
 ## complete (target)

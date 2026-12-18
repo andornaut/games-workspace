@@ -90,21 +90,31 @@ Each role runs in its app's primary checkout on the default branch; the three ro
 
 Run `npm start` after a reboot, a crash or a partial start to resume the same conversations, and `npm stop` before rebooting or to put the workspace idle. Pass addresses to start or stop only those sessions. Workspace Kit's [session operations](https://github.com/andornaut/workspace-kit/blob/main/docs/guides/operations.md#start-and-recover-sessions) define the behavior. A harness change goes through [game-handoff](../../skills/game-handoff/SKILL.md).
 
+### Resume a role
+
+A role keeps no checkpoint file. At startup and when it takes over a role in a handoff, it rebuilds its state from three records:
+
+1. `git worktree list` in its repository: each worker worktree is `<repo>/.worktrees/<work-id>` on branch `<work-id>`.
+2. `ck work list`: the open work items it owns, with milestone and block.
+3. `ck status ADDRESS`: its pending questions, active holds and unread messages.
+
+Record a wait on another role with `ck work block WORK --reason TEXT --owner ADDRESS` and clear it with `ck work unblock WORK`. A branch with no open work item becomes a work item or is deleted after the [task branch cleanup](#task-branch-cleanup) checks.
+
 ### Prepare fresh handoff destinations
 
-Every Claude and Codex handoff starts one fresh root conversation for each selected role, with context from the checkpoint and durable work records, following Workspace Kit's [handoff target procedure](https://github.com/andornaut/workspace-kit/blob/main/docs/guides/operations.md#prepare-a-handoff-target). The outgoing sessions stay held until the new ones activate.
+Every Claude and Codex handoff starts one fresh root conversation for each selected role, which [resumes the role](#resume-a-role) from its records, following Workspace Kit's [handoff target procedure](https://github.com/andornaut/workspace-kit/blob/main/docs/guides/operations.md#prepare-a-handoff-target). The outgoing sessions stay held until the new ones activate.
 
 1. Record the handoff ID, scope and each role's source ID in its handoff evidence. Inspect the selected roles with `workspace-kit status ADDRESS`. If an old destination occupies the canonical pane, verify its recorded identity and idle exit before clearing the pane. Preserve any live turn, pending prompt or draft and report that blocker.
 2. Launch one fresh target conversation per role with Remote Control, and run `ck join ADDRESS` in each while the handoff is open. Record the registered ID. After `handoff complete`, exit each hand-started Codex destination at an idle boundary and relaunch it with `workspace-kit start ADDRESS`.
-3. Supply the exact role and handoff ID, the current checkpoint location and the instruction to stay held. The checkpoint links approved work, branches and proof, unresolved originals, questions and holds. Obtain the destination's acceptance before switching the harness.
+3. Supply the exact role and handoff ID, a link to [Resume a role](#resume-a-role) and the instruction to stay held. Obtain the destination's acceptance before switching the harness.
 
 ### Verify and complete a handoff
 
-1. Verify native identities, source HOLDs, checkpoints, owned jobs and pending questions. Commit unfinished work to named branches and preserve all independent holds. Keep checkpoints concise, and archive replaced state unchanged in sibling history before removing spent receipts.
+1. Verify native identities, source HOLDs, owned jobs and pending questions. Commit unfinished work to its `<work-id>` branch, record each wait with `ck work block` and preserve all independent holds.
 2. Use the destination IDs recorded for this handoff. A retry may reuse the matching live panes or resume these exact IDs. Verify effective Remote Control separately from launch flags and actual receipt. Leave directory-trust prompts to the user.
 3. Obtain each target's exact marker, role and ID acceptance. On a retry, reconcile matching existing acceptance instead of repeating activation. Delivery acceptance alone is not handling.
 4. The coordinator runs `ck handoff complete ID`. The target then runs `ck role check ADDRESS`. Preserve delivery controls and cadence.
-5. If the coordinator moves, address COMPLETE to the exact outgoing conversation after activation, using its verified idle pane when needed, with the handoff IDs, registry revision and a shared exit receipt path under the handoff checkpoint. It replies in the shared receipt. Preserve pending questions and drafts if a conversation is guarded.
+5. If the coordinator moves, address COMPLETE to the exact outgoing conversation after activation, using its verified idle pane when needed, with the handoff IDs, registry revision and a shared exit receipt path in the handoff evidence. It replies in the shared receipt. Preserve pending questions and drafts if a conversation is guarded.
 6. Exit held source frontends through their supported idle exit. Record the source roles exited, any blocked exits and owned MCP cleanup. A moving coordinator's source writes that evidence and exits last. The bound coordinator checks each selected source frontend for an actual exit before marking the handoff completed. Preserve runners, their gates and unrelated services.
 
 If the target lacks quota, leave prepared targets idle and keep routing unchanged. If a source session has ended, use the [recovery prepare](../../skills/game-handoff/recovery.md). A handoff never starts tests, builds or releases only to move ownership.
