@@ -22,7 +22,7 @@ Game Kit and Art Kit are optional game development libraries.
 | Component        | Owns                                                                                                                                                                          |
 | ---------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Coordination Kit | The role registry and durable records for work, messages, decisions, holds and handoffs. It sends wakes and wake failure reports.                                             |
-| Delivery Kit     | One root runner per workspace: schedules, delivery requests, isolated gates, exact-commit pushes, observation of CI and deployment, and delivery messages.                    |
+| Delivery Kit     | One root runner per workspace: schedules, delivery requests, exact-commit gates, pushes, observation of CI and deployment, and delivery messages.                             |
 | Workspace Kit    | Starting, stopping and recovering registered agent sessions and their startup briefs. It starts and stops the workspace's Delivery Kit runner when `delivery.managed` is set. |
 | Games Workspace  | The three games' role configuration, shared policy, schedules and operational coordination.                                                                                   |
 | App repository   | Product design, source, gate commands and the CI workflow that builds its release artifact.                                                                                   |
@@ -31,15 +31,19 @@ Game Kit and Art Kit are optional game development libraries.
 
 - Delivery Kit reads the apps from `coordination-kit role list`. Every app
   whose checkout holds `delivery-kit.json` is a delivery app, and one root
-  runner schedules them all. Each `delivery-kit.json` names its `app` and
-  `name`. Delivery Kit is installed only at the workspace root.
+  runner schedules them all. Each `delivery-kit.json` names its `app`; the
+  display name comes from `role list`, and the remote, delivered branch and
+  GitHub repository from the checkout's only remote and its HEAD. Delivery Kit
+  is installed only at the workspace root.
 - The runner sends each delivery event as a Coordination Kit message from
   `delivery-kit` to the app's default role (Tech) and to each `--notify`
-  address. Routine local calls rely on the trusted workspace.
+  address. Workspace Kit passes the `delivery.notify` addresses as the
+  runner's complete `--notify` set. Routine local calls rely on the trusted
+  workspace.
 - Workspace Kit uses only the Coordination Kit and Delivery Kit CLIs. It reads
   roles and bindings with `role list`, guards each launch with `role check` and
   runs the root Delivery Kit. Follow the
-  [runner replacement procedure](../guides/operations.md#update-a-runner).
+  [package-set procedure](../guides/operations.md#change-the-package-set).
 
 ## Coordinator naming and migration
 
@@ -101,8 +105,9 @@ and the [retention policy](game-policies.md#message-retention) for closure.
 ## delivery-kit: how games ship
 
 One root runner runs the Delivery Kit installed at the games-workspace root.
-For each game it gates and pushes the exact local `main` commit, watches hosted
-CI and deployment, and sends delivery messages through Coordination Kit.
+For each game it runs the game's gate commands on the exact commit of its
+default branch (`main`), pushes that commit, watches hosted CI and deployment,
+and sends delivery messages through Coordination Kit.
 GitHub Actions builds and deploys each admitted commit to Cloudflare. The
 [delivery workflow](../guides/operations.md#delivery) owns the schedule,
 documentation-only path and recovery procedure.

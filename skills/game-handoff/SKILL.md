@@ -48,4 +48,4 @@ Verify every target role’s exact identity and acceptance using the [handoff pr
 
 `ck handoff cancel ID` (keeps every role on its source harness and releases the holds), `npm start` if the root runner was stopped, and `/exit` any started target frontend. After a recovery prepare, rollback waits until the source can act again.
 
-Never touch another owner's pending question, the gate containers, or anything outside the games-workspace and its games and kits. Run no tests, builds or releases only to transfer ownership.
+Never touch another owner's pending question, the Delivery Kit runner and its gates, or anything outside the games-workspace and its games and kits. Run no tests, builds or releases only to transfer ownership.

@@ -48,8 +48,8 @@ checkout. Resolve them against that checkout when an interface requires an absol
 
 Use the Node version in `.nvmrc` to install the pinned packages from the coordinator checkout.
 Use the repository's pinned check image for source checks. Session operations need
-Git, `flock`, tmux and the authorized native harness. Scheduled delivery also needs its
-configured gate image and existing GitHub authentication.
+Git, `flock`, tmux and the authorized native harness. Scheduled delivery also needs the
+container runtime that each game's gate targets use and existing GitHub authentication.
 
 ```bash
 COORDINATOR_ROOT="$(pwd -P)"
@@ -118,7 +118,7 @@ wake and channel files and artifacts. There is no external state root: a
 `.coordination-kit/work-protocol.json` pointer is refused with `external-state-root`. Preserve the
 existing journal, receipt and independent backups when recovering a workspace.
 
-See the [store layout](https://github.com/andornaut/coordination-kit/blob/v20.1.0/docs/reference/store.md#location)
+See the [store layout](https://github.com/andornaut/coordination-kit/blob/v20.3.3/docs/reference/store.md#location)
 for the state directory.
 
 ## Add a game
@@ -129,17 +129,19 @@ coordinated writes. If a checked repository already exists, start with its verif
 location, pins, roles and approvals.
 
 1. Create or prepare the game repository on `main`. Commit its source, checks and kit pins,
-   a lockfile and schema-1 `delivery-kit.json` with `app` set to the game ID and `name` to its
-   display name. Games do not pin Delivery Kit. See the
-   [Delivery Kit configuration reference](https://github.com/andornaut/delivery-kit/blob/v16.0.0/docs/reference/configuration.md)
-   for the shape. Set the same display name in the coordinator's app entry.
+   a lockfile and schema-1 `delivery-kit.json` with `app` set to the game ID. Games do not
+   pin the Delivery Kit runner. See the
+   [Delivery Kit configuration reference](https://github.com/andornaut/delivery-kit/blob/v18.0.1/docs/reference/configuration.md)
+   for the shape. The display name comes from the coordinator's app entry.
    Delivery messages go to the game's default role and the `delivery.notify` addresses in
-   `workspace-kit.json`. Use existing shared checks and actual required CI names. Pick an
-   approved unused minute for `schedule.minutes`, keep
-   `deploy.mode: "none"` until separately approved and leave other schedules intact.
-   When enabling hosted delivery, use the ordered `gate.steps` array for type
-   checking and a small boot smoke suite. Keep any check that hosted CI does not
-   cover. See [delivery](operations.md#delivery) for the pre-push boundary.
+   `workspace-kit.json`. List actual required CI names in `ci.requiredNames`. Set `cron` to
+   an approved unused minute, such as `"30 * * * *"`, keep `deploy.mode: "none"` until
+   separately approved and leave other schedules intact. Omit `loadLimit` for the default 30.
+   Set `gate` to a list of the game's Make targets, which run its own check container; start
+   hosted delivery with type checking and a small boot smoke suite, such as
+   `["make typecheck", "make smoke"]`. Keep any check that hosted CI does not cover. Give the
+   checkout exactly one GitHub remote with a remote HEAD (`git remote set-head origin --auto`).
+   See [delivery](operations.md#delivery) for the pre-push boundary.
 2. Create distinct role branches and ignored `.worktrees/art`, `.worktrees/gameplay` and
    `.worktrees/tech`, the worktrees Coordination Kit derives for the roles. Workspace Kit
    `start` creates any that are missing. Verify the native project and each persistent root

@@ -18,8 +18,8 @@ Bring the workspace up with `npm start` from the games-workspace checkout, or `n
 
 ## Resume existing sessions
 
-1. From the games-workspace checkout run `./node_modules/.bin/workspace-kit status` for all registered roles, or pass addresses to narrow the read-only inventory. Use `--root` to select a checkout. It reports each session's pane and conversation and `coordination-kit role check`; a role with no conversation is `unbound`. Preserve blocked sessions and report their reasons.
-2. Verify the exact native ID and cwd. `npm start -- ADDRESS` starts missing or exited sessions and leaves the runner alone. Use the [runner replacement procedure](../../docs/guides/operations.md#update-a-runner) when a runner needs an intentional replacement.
+1. From the games-workspace checkout run `./node_modules/.bin/workspace-kit status` for all registered roles, or pass addresses to narrow the read-only inventory. Use `--root` to select a checkout. It reports each session's pane and conversation and `coordination-kit role check`; a role with no conversation is `unbound`. A live Claude session whose wake channel predates the installed Coordination Kit needs `/mcp` Reconnect or a restart, then an inbox read. Preserve blocked sessions and report their reasons.
+2. Verify the exact native ID and cwd. `npm start -- ADDRESS` starts missing or exited sessions and leaves the runner alone. Use the [package-set procedure](../../docs/guides/operations.md#change-the-package-set) when a runner needs an intentional replacement.
 3. On Claude, the launcher confirms only the exact "Loading development channels" prompt with option 1 selected, the role channel listed and no draft. Report any directory-trust prompt to the user.
 4. The resumed role runs `ck join` and follows the bundled session verification. If a recorded decision no longer has a visible form, its owner re-prompts with the same options. The record stays pending until the user explicitly answers or cancels.
 
