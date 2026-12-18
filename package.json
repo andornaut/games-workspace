@@ -5,7 +5,7 @@
     "prepare": "husky",
     "start": "workspace-kit start --all",
     "stop": "workspace-kit stop --all",
-    "handoffs:check": "node scripts/handoff-storage.mjs"
+    "storage:check": "node scripts/storage-check.mjs"
   },
   "devDependencies": {
     "@andornaut/coordination-kit": "https://github.com/andornaut/coordination-kit/releases/download/v21.1.0/coordination-kit-21.1.0.tgz",

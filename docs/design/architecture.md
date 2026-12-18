@@ -52,7 +52,7 @@ Games Workspace tracks this instance's configuration, kit pins, role instruction
 | `coordination-kit.json`, `workspace-kit.json`, `.nvmrc` | yes     | [Configuration](../reference/configuration.md)                                                                                  |
 | `package.json`, `package-lock.json`                     | yes     | The pinned Coordination Kit, Delivery Kit and Workspace Kit releases                                                            |
 | `docs/`                                                 | yes     | Guides, reference, design, shared policy, role instructions and work records                                                    |
-| `scripts/`, `tests/container/`, `Makefile`              | yes     | The handoff storage check and the isolated `make check` wrappers                                                                |
+| `scripts/`, `tests/container/`, `Makefile`              | yes     | The storage check and the isolated `make check` wrappers                                                                        |
 | `.agents/skills/`, `.claude/skills`                     | yes     | The game-create skill, Coordination Kit's and Workspace Kit's managed skills and the Claude Code link                           |
 | `.github/`                                              | yes     | Source check and AI attribution workflows, Dependabot configuration                                                             |
 | `node_modules/`                                         | no      | The installed kits                                                                                                              |
@@ -60,9 +60,6 @@ Games Workspace tracks this instance's configuration, kit pins, role instruction
 | `.coordination-kit/`                                    | no      | Coordination Kit [state](https://github.com/andornaut/coordination-kit/blob/main/docs/reference/store.md#location)              |
 | `.delivery-kit/`                                        | no      | Delivery Kit [state](https://github.com/andornaut/delivery-kit/blob/main/docs/reference/state.md)                               |
 | `.workspace-kit/`                                       | no      | Workspace Kit [state](https://github.com/andornaut/workspace-kit/blob/main/docs/design/architecture.md#state-and-configuration) |
-| `var/handoffs/`                                         | no      | Review receipts and retained evidence; app handoff evidence under `apps/<app-id>/`                                              |
-| `var/transactions/<repository>/<work-id>/<attempt>/`    | no      | Generated [handoff data](../guides/operations.md#transaction-scratch), removed after closure and the last consumer              |
-| `var/reviews/`, `var/scratch/`                          | no      | Retained review evidence and temporary output                                                                                   |
 | Other `.agents/` and `.claude/` entries, `.codex/`      | no      | Harness-local files                                                                                                             |
 
 Each other repository tracks its source, tests, configuration, lockfiles, design, approved work specifications and public decision lines, and keeps worker checkouts in its ignored `.worktrees/` (such as `archies-dog-walks/.worktrees/adw-0123/`). Independent backups and restore evidence live outside the coordinator checkout. GitHub releases hold the exact kit archives that consumer lockfiles pin and verify by checksum.
