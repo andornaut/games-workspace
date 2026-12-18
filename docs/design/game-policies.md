@@ -19,7 +19,7 @@ Implement requested or approved scope only; a question is not authorization. The
 
 Route dependencies to the role that can clear them. Never answer, cancel or clear another owner's question. Preserve file ownership maps, WIP, exact pins, recipient guards and independent holds. Unavailable question state is not clearance.
 
-Proceed when the work, its current owner and its state are clear and the records agree. A current owner's confirmation or an operator instruction can establish ownership. Add notes to the existing work record. A separate commission, worker link or reconstructed history is optional and gates neither routing, ordinary work nor asking a known worker to finish or pause.
+Proceed when the work, its current owner and its state are clear and the available records agree. A current owner's confirmation or an operator instruction can establish ownership. Add notes to the existing work record. A separate commission, worker link or reconstructed history is optional and gates neither routing, ordinary work nor asking a known worker to finish or pause.
 
 An action on live state needs its own precondition: a checkout move needs affected writers stopped and delivery drained; a transfer, the owner's release and the recipient's acceptance; a native queue action, a supported binding. Ownership evidence says whom to ask; current runtime evidence says whether the action is ready.
 
@@ -38,24 +38,26 @@ Every role, on either harness, uses the one Coordination Kit store in the games-
 
 Recipient guards, including parent-owned worker guards, cover everything a message asks for. A held recipient pulls at its next boundary; reading or closing a message does not activate it. Communication authorizes no activation, interruption, restart or routing change. Adding or changing a workspace trigger or schedule requires user approval.
 
-The coordinator owns communication health and escalation; it is not a relay. It handles `coordination-kit/watchdog` [wake failure reports](https://github.com/andornaut/coordination-kit/blob/main/docs/reference/store.md#wake-failure-reports) with other notices at existing inbox boundaries under the [review procedure](../guides/operations.md#monitoring), sends one escalation per owner with exact IDs and required actions, and carries it forward until the blocker, owner or action changes. Unresolved work is tracked on the original or its verified successor. Frontend bridge and authentication repair belong to the integration owner.
+The coordinator owns communication health and escalation and receives `coordination-kit/watchdog` [wake failure reports](https://github.com/andornaut/coordination-kit/blob/main/docs/reference/store.md#wake-failure-reports); it is not a relay. Frontend bridge and authentication repair belong to the integration owner.
+
+Every role handles incoming notices, including wake failure reports, at existing inbox boundaries under the [review procedure](../guides/operations.md#monitoring), sends one escalation per owner with exact IDs and required actions, carries it forward until the blocker, owner or action changes, and tracks unresolved work on the original or its verified successor.
 
 ### Message retention
 
 A message follows the rule for what its recipient must do; a status note that requests action or holds the sole evidence of a decision follows that work or decision.
 
-| Class                                           | Retention                                                                                                                                                                                                  |
-| ----------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Status query, factual reply or routine notice   | Answer from current records; discard a queued body after use. Generated review prose may expire once its dispositions are recorded.                                                                        |
-| Request, handoff or other transaction           | Keep the body while action, delivery reconciliation or verification needs it; once handled, discard it after recording lasting evidence.                                                                   |
-| Superseded message                              | Once the recipient verifies the successor covers the remaining intent, move evidence still in use to a durable record and discard the body, regardless of age. Links resolve through IDs and dispositions. |
-| Decision, approval, design or material evidence | Keep the fact and provenance with the owning work or decision, then apply the matching rule above.                                                                                                         |
+| Class                                           | Retention                                                                                                                                                                                                                                     |
+| ----------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Status query, factual reply or routine notice   | Answer from current records; discard a queued body after use. Generated review prose may expire once its dispositions are recorded.                                                                                                           |
+| Request, handoff or other transaction           | Keep the body while action, delivery reconciliation or verification needs it; once handled, discard it after recording lasting evidence.                                                                                                      |
+| Superseded message                              | Once the recipient verifies the successor covers the remaining intent, move evidence still in use to a verified durable record and discard the body, regardless of age or recent-history windows. Links resolve through IDs and dispositions. |
+| Decision, approval, design or material evidence | Keep the authoritative fact and provenance with the owning work or decision, then apply the matching rule above.                                                                                                                              |
 
 Preserve unresolved questions, holds, open originals and ambiguous delivery. Once queues drain and routine pruning runs, the target is zero message bodies without a live dependency, keeping only metadata that resolves an ID or deduplicates a retry. Routine cleanup keeps a compact receipt and discards eligible closed metadata without backup or restore. `store prune` runs under standing approval. See the [coordination storage budget](../guides/operations.md#coordination-storage).
 
 ## Session startup
 
-Every interactive owner (game roles, kits and the coordinator) starts in its managed tmux session and window per the [session layout](../guides/operations.md#sessions-and-handoffs). Regrouping never duplicates owners, changes no ownership and preserves identities, processes, working directories, worktrees, WIP, providers and questions. Backend workers stay parent-managed, without interactive frontends.
+Every interactive owner (game roles, kits and the coordinator) starts in its managed tmux session and window per the [session layout](../guides/operations.md#sessions-and-handoffs). Preserve existing owners' identities, processes, working directories, worktrees, WIP, providers and questions; this rule never duplicates owners, changes ownership or makes regrouping activation. Backend workers stay parent-managed; do not create interactive frontends solely for this policy.
 
 ## Development and delivery
 
@@ -64,18 +66,18 @@ Every interactive owner (game roles, kits and the coordinator) starts in its man
 - Kit owners may publish after required CI passes on the exact release commit. Live pin changes follow their own authorization.
 - Working games that pass mandatory gates ship on the normal cadence despite known visual or design regressions, unfinished approved refinements or missing final acceptance. Fix forward, without rollback or polish-based delivery holds. Game-breaking failures, required red gates and explicit user delivery pauses still block. Unknown feature authority limits that feature, not unrelated releases.
 - Scheduled and user-authorized ad hoc releases use the existing Delivery Kit runner and the [same exact-commit workflow](../guides/operations.md#delivery); the operational owner submits ad hoc releases through its request command.
-- Acceptance stays open until its clauses are proved, even after deployment. Worker READY, source presence and a successful deployment do not prove complete behavior.
+- Acceptance stays open until its clauses are proved, even after deployment. Worker READY, source presence and a successful deployment alone do not prove complete behavior.
 - Tests and harnesses run in isolated containers with only the checkout and scratch writable. Fingerprint dirty paths and contents before and after; discard results from a changed tree. Run long checks in the background, preserve evidence and release finished owned resources.
 
 ### Resource admission
 
-Admission uses only the one-minute load average: containers start below 20, scheduled and ad hoc deliveries below Delivery Kit's default [`loadLimit`](https://github.com/andornaut/delivery-kit/blob/main/docs/reference/configuration.md#app-delivery-kitjson), twice the CPU count; games do not set it. A container keeps at most four CPUs and four test workers. Every container launched for the games-workspace (gate check containers, other checks, browser tools, previews) has a 4 GiB memory ceiling, applied at its next clean launch or, for a resident needing replacement, at an idle, drained boundary. These caps add no admission conditions.
+Admission uses only the one-minute load average: ordinary containers start below 20, scheduled and ad hoc deliveries below Delivery Kit's default [`loadLimit`](https://github.com/andornaut/delivery-kit/blob/main/docs/reference/configuration.md#app-delivery-kitjson), twice the CPU count; games do not set it. A container keeps at most four CPUs and four test workers. Every container launched for the games-workspace (gate check containers, other checks, browser tools, previews) has a 4 GiB memory ceiling, applied at its next clean launch or, for a resident needing replacement, at an idle, drained boundary. These caps add no admission conditions.
 
 ## Testing
 
 Each game's complete routine test suite finishes in under 10 minutes of wall time in both the local delivery gate and hosted CI, from the start of routine test setup through the final result, including integration tests and retries. Runner queue, dependency installation, lint and production build are recorded separately. Splitting the suite across commands or jobs keeps the same end-to-end limit.
 
-- Reduce expensive integration coverage substantially: a few checks for critical wiring and user flows, cheap data-driven tests for distinct behavior and failure modes, broad proofs only for changes that need them. Keep indispensable checks in the routine gate. No fixed case-count target.
+- Reduce expensive integration coverage substantially: keep a few checks for critical wiring and user flows and prefer cheap, data-driven tests for distinct behavior and failure modes. Run broad proofs for the changes that need them. Keep indispensable checks in the routine gate. No fixed case-count target.
 - Routine tests check shipped artwork, inventory and relevant integrity in place. An asset input or producer change regenerates and checks only affected outputs; a full deterministic art rebuild is a targeted one-off check when warranted.
 - Record baseline and after case counts and runtime with comparable scope and settings; report the changes and document accepted coverage losses in low-risk, low-churn areas.
 - Enforce the limit at the existing test stage once both environments have headroom; a timeout fails the gate. Never delete failing tests to get green, weaken timeouts, run mass mutation campaigns or add a test matrix to cut runtime.
@@ -116,7 +118,7 @@ A UI rule keeps everything it does not name, including labels, callbacks, safety
 
 ### Controls and input
 
-Shared Settings layout and control rules also cover equivalent controls in Cheats and other views. Check wrapping, scrolling and hit areas at narrow sizes.
+Shared Settings layout and control rules also cover equivalent controls in Cheats and other views. Use existing components, actions and focus behavior. Check wrapping, scrolling and hit areas at narrow sizes.
 
 - Every card, header, close button, switch, form row, pager, action group and HUD disc comes from Game Kit; games build none locally, and a missing component is a kit request.
 - Game Kit tokens, applied by the containing group, set spacing (16 px between side-by-side buttons, 8 px between stacked standard buttons, 24 px between small buttons), colours and type. No per-control padding cancelled by negative margins. Archie adopts the tokens with Art.
@@ -129,13 +131,13 @@ Shared Settings layout and control rules also cover equivalent controls in Cheat
 
 - The form stack owns the gap between visible field groups: 25 logical px preferred, reduced uniformly across the form to avoid scrolling. Rows position fields relative to the row with balanced vertical padding.
 - An optional icon sits in a left column, top-aligned with the label, 8 logical px (the Game Kit gap) from the text column. Label, description and any text-aligned slider track share one start. The control sits in the right column, state text beneath. Keep existing iconless insets and slider track alignment.
-- Visible clearance: 8 logical px label to description (Art may approve small native text rendering differences when captures confirm readability, alignment and fit) and control to state. A painted switch-to-state check rounds 8 × rendered UI scale × device pixel ratio to the nearest device pixel.
+- Visible clearance: target 8 logical px label to description (Art may approve small native text rendering differences when captures confirm readability, alignment and fit); 8 logical px control to state. A painted switch-to-state check rounds 8 × rendered UI scale × device pixel ratio to the nearest device pixel.
 - One Game Kit rule gives existing horizontal and vertical dividers, in any view, 12 logical px of visible clearance each side, perpendicular to the stroke; locations and stroke styles stay. Check wrapping, fit and hit areas in narrow native layouts.
 - Form dividers go only between adjacent rows, centred in the gap: no leading or trailing divider, no per-field spacing overrides.
 - State text: **Shown**/**Hidden** for display visibility, **On**/**Off** where those describe the setting. Archie's top-bar Sound toggle has none.
 - Form field hit areas are at least 24 CSS px each way on supported phone layouts, measured independently of visible spacing, and may extend into free space without overlapping another target. Other targets keep their requirements.
 
-**Buttons.** Game Kit renders standard text and icon buttons in menus, modals, HUDs and standalone controls and owns rendering, control states and discrete input; games supply skin, labels, placement and callbacks. The shared loading-safe Retry presentation, where applicable, is its label plus standard horizontal padding wide and keeps its height and recovery behaviour. Continuous steering, dragging, sliders and native editing keep their semantics.
+**Buttons.** Game Kit renders standard text and icon buttons in menus, modals, HUDs and standalone controls and owns rendering, control states and discrete input; games supply skin, labels, placement and callbacks. Use the shared loading-safe Retry presentation where applicable, sized to its label plus standard horizontal padding, keeping its height and recovery behaviour. Continuous steering, dragging, sliders and native editing keep their semantics.
 
 **Keyboard.** Every game is playable by keyboard alone. Each game's Tech owns its bindings through published Game Kit APIs, reports missing shared capabilities to Game Kit and verifies a full keyboard-only route through gameplay, nested UI and recovery.
 
@@ -157,7 +159,7 @@ Shared Settings layout and control rules also cover equivalent controls in Cheat
 
 Each game audits its control bindings and migrates bypasses to the shared binding, with a meaningful construction or architecture guard against new ones. Before changing a kit, distinguish a published hold fallback from a caller that bypasses it.
 
-A detached label or other visual showing a control's press feedback derives it from the owning action's shared press state, never from `:active` on the visual.
+A detached label or other visual showing a control's press feedback derives it from the owning action's shared press state, never from `:active` on the visual alone.
 
 #### Rectangular button lips
 
@@ -181,7 +183,7 @@ Every game homepage has these sections, in order:
 
 Chibi and Archie also omit the homepage navigation bar. Archie omits all public Tuning and Gallery pages but keeps the asset paths the game uses.
 
-Keep the reading order and one content column at every width; the hero may pair art and copy when wide and stack them when narrow. Use comparable hierarchy and density across homepages, with each game's own assets and identity in its existing site build.
+Keep the reading order and one content column at every width; the hero may pair art and copy when wide and stack them when narrow. Use comparable hierarchy and density across homepages, with each game's own assets and identity in its existing site build. Preserve functionality and page metadata.
 
 ### Game website controls
 
@@ -195,13 +197,13 @@ A click on the background inside the game viewport invokes the top modal's one-l
 
 ### Analytics
 
-No analytics in playable-game HTML or runtime, including authored, bundled and edge-injected beacons; surrounding websites and landing pages may keep them. Verify generated and actually served game HTML and runtime network requests.
+No analytics in playable-game HTML or runtime, including authored, bundled and edge-injected beacons; surrounding websites and landing pages may keep them. Verify generated and actually served game HTML and runtime network requests; preserve offline integrity, cache and security contracts.
 
 ### Pause and Menu navigation
 
 Settings lives in the Pause/Menu modal with navigation; remove standalone Settings icons. The entry control keeps one position and function across screens: Pause wherever the current runtime context supports pausing, a hamburger Menu elsewhere, including Start/title and nonpausable Maps or story screens. Derive this from actual pause applicability, not whether the game has started. Center screen and modal titles; controls never occlude them.
 
-Pause and Menu are one modal. On Start/title the entry is Menu and the bottom button Close; in game, Pause and Resume. The bottom button is the primary action. Every Pause/Menu outside Start/title, including Ada's Earth narrative Menu, has Back to title directly above its bottom Resume or Close; only Start/title omits it. Ordinary dialogs and choice cards keep their actions. Actions may sit in one or two columns. Game callers own this policy, including pausability, settlement and exit-confirmation guards.
+Pause and Menu are one modal. On Start/title the entry is Menu and the bottom button Close; in game, Pause and Resume. The bottom button is the primary action. Every Pause/Menu outside Start/title, including Ada's Earth narrative Menu, has Back to title directly above its bottom Resume or Close; only Start/title omits it. Ordinary dialogs and choice cards keep their actions. Actions may sit in one or two columns. Game callers own this policy and preserve actual pausability, save/progress, settlement and exit-confirmation guards.
 
 Start/title shows the Menu control and an Exit button. Exit appears only where exiting actually closes the app in the current runtime, such as the installed Chrome app (PWA) on Android, and nowhere else, including plain browser tabs. Exit never navigates elsewhere. Detect this at runtime, not per game or build.
 
@@ -219,7 +221,7 @@ Start/title shows the Menu control and an Exit button. Exit appears only where e
   - Otherwise, when dismissal is allowed: the topmost modal or page's **X**, **Back** or **Close**. Settings opened by Pause returns to Pause; the next press invokes Pause's **Resume** when available.
   - Focus returns as above; mandatory choices and the restored view's pause state stay. Consume key repeats and presses the topmost surface handles or blocks.
   - If no surface handles, blocks or offers dismissal, Escape opens Pause in active gameplay where available. On an uncovered non-play view with a **Menu** action, such as Start, it invokes that action once.
-- A click or tap in letterbox outside the game viewport invokes the topmost active page or modal's **Back**, **Close** or **X** once (never **Previous**) and is consumed. A blocking surface without an available dismissal stops it reaching a lower surface.
+- A click or tap in letterbox outside the game viewport invokes **Back**, **Close** or **X** once (never **Previous**) on the topmost active page or modal that offers one and is consumed. A blocking surface without an available dismissal stops it reaching a lower surface.
 - Archie's full-screen pages (Cheats, Help, Logbook, Pet Shop, Settings) ignore letterbox taps; leave them with **Back**, Escape or system Back ([Archie decision adw-0262](https://github.com/andornaut/archies-dog-walks/blob/main/docs/work/adw-0262.md)).
 - A modal without a valid cancellation keeps its blocking behaviour until the user approves a specific safe cancellation path for it. The X never accepts a decision or advances a story choice.
 
@@ -240,7 +242,7 @@ Settings structure, labels, state text and help are consistent across games. Lab
 
 Version or build label, live graphics status and the underlined **Copy diagnostics** action come first, second and third in reading and keyboard order, inline or stacked. Copy is silent on success; if clipboard access fails, offer the existing manual copy field.
 
-The **FPS counter** toggle sits at the top of the right column, inline and aligned with the other settings (the top-right position in a two-column layout, swapping settings if needed), with the help text “Shows FPS in the bottom right.” in every game. It is a device preference, Off by default and independent of the save. Game Kit places the readout for every game at the bottom right of the window, 8 px from the bottom and right safe-area edges, not in a turned game frame; it may overlap the letterbox. In Archie, **FPS counter** is the last Settings option, label left-aligned with the others, switch and state label on the right.
+The **FPS counter** toggle sits at the top of the right column, inline and aligned with the other settings (the top-right position in a two-column layout, swapping settings if needed), with the help text “Shows FPS in the bottom right.” below its label in every game. It is a device preference, Off by default and independent of the save. Game Kit places the readout for every game at the bottom right of the window, 8 px from the bottom and right safe-area edges, not in a turned game frame; it may overlap the letterbox. In Archie, **FPS counter** is the last Settings option, label left-aligned with the others, switch and state label on the right.
 
 ### Installs
 
@@ -258,9 +260,9 @@ Prefer fewer than 100 physical files per game in the complete deployable output,
 
 The shared distribution target is prebuilt static archives for first install and updates, at most 100 archive groups per game. Only bootstrap, site assets and assets intentionally needed at a direct URL are standalone files; loose copies of archive members are limited to a small overlap that bootstrap or offline use needs. Each archive migration reports the hosted loose file list, count and total bytes, total archive bytes, bytes duplicated between loose files and archive members, and why each loose file is served.
 
-Use the smallest useful stable packs, measuring encoded and decoded bytes and the download cost of a representative small change. Preserve required stable URLs, integrity checks and complete offline play after installation, within existing approvals and delivery rules.
+Use the smallest useful stable packs, within existing approvals and delivery rules, measuring encoded and decoded bytes and the download cost of a representative small change. Preserve required stable URLs, integrity checks and complete offline play after installation.
 
-Before game version 1.0, host only the current build's required assets and bank, pack and index endpoints, with no predecessor copies or aliases kept for earlier clients; save data and normal release checks stay. From 1.0, preserve original URLs and access for retained builds. Archie uses sound banks; add art banks only when necessary.
+Before game version 1.0, host only the current build's required assets and bank, pack and index endpoints, with no predecessor copies or aliases used solely by earlier clients; save data and normal release checks stay. From 1.0, preserve original URLs and access for retained builds. Archie uses sound banks; add art banks only when necessary.
 
 - One sheet with frame data per asset set, not one file per frame, within texture limits verified on mid-range Android.
 - Each shared asset stored once and referenced, except justified archive overlap.
@@ -272,7 +274,7 @@ Before game version 1.0, host only the current build's required assets and bank,
 
 ### Loading failures
 
-Check for Service Worker and Cache Storage before starting the production installer or entering the game. If either is missing, stop loading progress and show one readable failure panel with no action. Adopt the shared startup path through published Game Kit support after per-game qualification.
+Check for Service Worker and Cache Storage before starting the production installer or entering the game. If either is missing, stop loading progress and show one readable failure panel with no action. Adopt the shared startup path through published Game Kit support after per-game qualification, preserving each game's loading layout, development launch, saves and update activation behavior.
 
 Required assets load before game entry. A recoverable failure shows **Loading failed**, **Some game files could not load. Try again.** and **Retry** through the published game-kit loading-failure presentation, readable even if the normal font fails, with the Retry label in the visible text colour of the game's primary Start button. Retry is explicit, at most one load attempt in flight, on the single top loading bar like new loads; success continues and another failure returns to the same error. Saves and optional-asset placeholders stay.
 
@@ -370,7 +372,7 @@ Work files and their coordination-store records are the single source of truth f
 - **Reporting.** Report exact revisions, checks, limitations and next owners. Proposed, approved, implemented, checked, integrated, deployed and accepted stay distinct: approval does not prove runtime behavior, and source READY, `work ready` and transport acceptance are not completion.
 - **Closure.** The owner records the integrated revision with `work commit WORK SHA --stage merged`, then runs `work verify WORK`, linking the release tag or runner receipt covering it. Source-only work records `verified` for the checked revision on published `main`. Useful product or design outcomes go in the work file. Follow Coordination Kit's [close-on-shipment rule](https://github.com/andornaut/coordination-kit/blob/main/docs/reference/work-files.md#close-on-shipment).
 - **Questions.** A user decision is a structured prompt in the owner's own pane plus a `question open` record whose `--work` names the item it decides (its parent if the item has no ID yet). The owner records the explicit answer with `question answer` as soon as it is given, or a cancellation with `question cancel`. End no turn while an answered question is still pending ([questions](https://github.com/andornaut/coordination-kit/blob/main/docs/reference/store.md#questions)).
-- **Holds.** Coordination Kit defines [hold scope](https://github.com/andornaut/coordination-kit/blob/main/docs/reference/store.md#holds). An imported hold with no registered owner goes to the user through the games-workspace coordinator. Only the owner answers, cancels or releases its own records.
+- **Holds.** Coordination Kit defines [hold scope](https://github.com/andornaut/coordination-kit/blob/main/docs/reference/store.md#holds). An imported hold with no registered owner goes to the user through the games-workspace coordinator. Only the owner answers, cancels or releases its own records; never answer, cancel or clear another owner's question or hold.
 - **Status and audit.** Read open work, questions, holds and decisions with Coordination Kit's [`status`](https://github.com/andornaut/coordination-kit/blob/main/docs/reference/commands.md#status) and list commands; report unavailable output explicitly.
 
 ### Art review
@@ -388,7 +390,7 @@ To move a legacy worktree, the owner verifies that the checkout has no current u
 - Use a reference whenever the consumer can resolve the exact bytes or record for the required lifetime: repository, commit and path; published asset and digest; or the existing authoritative evidence or decision ID. Verify the match and consumer access before releasing a copy. A scratch path or a Git object without durable custody is insufficient.
 - Keep a separate payload only when no usable reference serves a verified current need, recording the reason, work or original ID, owner, exact path, consumer and removal boundary; keep one authoritative copy when possible. Materialize bytes in scratch only for a check or operation that needs local files, and remove them after use.
 - Retain a coordination payload only while it has an exact live work, message or operation ID, or a verified current purpose with a named owner; record its path and retention boundary at creation. An ID alone does not justify keeping derived files after closure. Remove unassociated payloads with no verified current use.
-- Generated handoff data goes in the [transaction scratch tree](../guides/operations.md#transaction-scratch). At verified shipment, the owning role records the shipped repository and Git revision, then removes the work's proof archives, logs, screenshots, input snapshots and build outputs once their use ends. The shipped source traces back to the work; the historical proof bundle need not be reproducible.
+- Generated handoff data goes in the [transaction scratch tree](../guides/operations.md#transaction-scratch). At verified shipment, the owning role records the exact shipped repository and Git revision, then removes the work's proof archives, logs, screenshots, input snapshots and build outputs once their use ends. The shipped source traces back to the work; the historical proof bundle need not be reproducible byte for byte.
 - Keep one compact record: work or original message ID, owner, Git reference, outcome, relevant check and delivery IDs and the canonical design or decision reference. Before disposing of scratch, move durable decisions to their owning records and land required source changes. A retained file needs a specific open consumer, an active recovery need or an explicit hold with a removal boundary.
 - Delete merged, superseded and abandoned branches and their worktrees once the owner releases them and no live process, job, handoff or follow-up uses them. Resolve uncommitted edits first; keep work in progress. Catch missed cleanup at safe boundaries.
-- Skip routine recovery copies of transient data; an exception records the current consumer or recovery need, the smallest necessary payload and the removal boundary. Preserve authoritative distribution artifacts, live runtime data, backups an active policy requires and evidence protected by existing decisions.
+- Skip routine recovery copies of transient data; an exception records the current consumer or recovery need, the smallest necessary payload and the removal boundary. Preserve authoritative distribution artifacts, live runtime data, scheduled backups an active policy requires and evidence protected by existing decisions.
