@@ -1,6 +1,9 @@
 {
-  "schema": 4,
+  "schema": 5,
   "namespace": "games",
-  "claude": { "remoteControl": true },
+  "harnesses": {
+    "claude": { "mode": "bypass", "remoteControl": true },
+    "codex": { "mode": "bypass" }
+  },
   "delivery": { "managed": true, "notify": ["games-workspace"] }
 }

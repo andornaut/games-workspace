@@ -30,13 +30,15 @@ The kits are `art-kit`, `coordination-kit`, `delivery-kit`, `game-kit` and `work
 
 ## `workspace-kit.json`
 
-| Key                                                                                                                   | Value                 |
-| --------------------------------------------------------------------------------------------------------------------- | --------------------- |
-| [`schema`](https://github.com/andornaut/workspace-kit/blob/main/docs/reference/configuration.md#keys)                 | `4`                   |
-| [`namespace`](https://github.com/andornaut/workspace-kit/blob/main/docs/reference/configuration.md#namespace)         | `"games"`             |
-| [`claude.remoteControl`](https://github.com/andornaut/workspace-kit/blob/main/docs/reference/configuration.md#claude) | `true`                |
-| [`delivery.managed`](https://github.com/andornaut/workspace-kit/blob/main/docs/reference/configuration.md#delivery)   | `true`                |
-| [`delivery.notify`](https://github.com/andornaut/workspace-kit/blob/main/docs/reference/configuration.md#delivery)    | `["games-workspace"]` |
+| Key                                                                                                                                | Value                 |
+| ---------------------------------------------------------------------------------------------------------------------------------- | --------------------- |
+| [`schema`](https://github.com/andornaut/workspace-kit/blob/main/docs/reference/configuration.md#keys)                              | `5`                   |
+| [`namespace`](https://github.com/andornaut/workspace-kit/blob/main/docs/reference/configuration.md#namespace)                      | `"games"`             |
+| [`harnesses.claude.mode`](https://github.com/andornaut/workspace-kit/blob/main/docs/reference/configuration.md#launch-modes)       | `"bypass"`            |
+| [`harnesses.claude.remoteControl`](https://github.com/andornaut/workspace-kit/blob/main/docs/reference/configuration.md#harnesses) | `true`                |
+| [`harnesses.codex.mode`](https://github.com/andornaut/workspace-kit/blob/main/docs/reference/configuration.md#launch-modes)        | `"bypass"`            |
+| [`delivery.managed`](https://github.com/andornaut/workspace-kit/blob/main/docs/reference/configuration.md#delivery)                | `true`                |
+| [`delivery.notify`](https://github.com/andornaut/workspace-kit/blob/main/docs/reference/configuration.md#delivery)                 | `["games-workspace"]` |
 
 ## `delivery-kit.json`
 
