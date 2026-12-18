@@ -4,7 +4,7 @@ Set up the games-workspace coordinator checkout, register its roles and add a ga
 
 ## Prerequisites
 
-- [Getting started with Workspace Kit](https://github.com/andornaut/workspace-kit/blob/v0.20.0/docs/guides/getting-started.md), which builds on Delivery Kit and Coordination Kit.
+- [Getting started with Workspace Kit](https://github.com/andornaut/workspace-kit/blob/main/docs/guides/getting-started.md), which builds on Delivery Kit and Coordination Kit.
 - The Node version in `.nvmrc`, Git, `flock`, tmux and an authorized Claude or Codex harness.
 - For delivery, the container runtime that each game's gate targets use and existing GitHub authentication.
 - The game and kit checkouts next to this one, at the paths in [`coordination-kit.json`](../../coordination-kit.json).
@@ -61,7 +61,7 @@ Workspace Kit writes each Claude conversation's MCP configuration to ignored `.w
 
 ### Initialize the coordination store
 
-The first `join` creates the file journal. After a restart, the coordinator resumes its binding with `ck join` and no address. Coordination Kit keeps every record, including the journal, its authority receipt, wake and channel state and artifacts, in this checkout's ignored [`.coordination-kit/`](https://github.com/andornaut/coordination-kit/blob/v20.4.0/docs/reference/store.md#location). When recovering a workspace, preserve the existing journal, receipt and independent backups.
+The first `join` creates the file journal. After a restart, the coordinator resumes its binding with `ck join` and no address. Coordination Kit keeps every record, including the journal, its authority receipt, wake and channel state and artifacts, in this checkout's ignored [`.coordination-kit/`](https://github.com/andornaut/coordination-kit/blob/main/docs/reference/store.md#location). When recovering a workspace, preserve the existing journal, receipt and independent backups.
 
 ## Add a game
 

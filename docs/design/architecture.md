@@ -37,11 +37,11 @@ Each role's brief in [docs/roles/](../roles/README.md) defines its responsibilit
 
 ## Coordination
 
-All roles use the [workspace-pinned CLI](../reference/commands.md#kit-clis) with Games Workspace as its root. The registry binds role addresses to native conversations, and the file journal under `.coordination-kit/` holds work and message state. Messages follow Coordination Kit's [message design](https://github.com/andornaut/coordination-kit/blob/v20.4.0/docs/design/messages.md): the store holds each original, a wake only asks the recipient to collect its inbox, and the recipient closes or transfers what it handled. Native prompt visibility and durable decision state are separate observations. [Role messaging](../guides/operations.md#role-messaging) gives the procedure and [message retention](game-policies.md#message-retention) the closure rules.
+All roles use the [workspace-pinned CLI](../reference/commands.md#kit-clis) with Games Workspace as its root. The registry binds role addresses to native conversations, and the file journal under `.coordination-kit/` holds work and message state. Messages follow Coordination Kit's [message design](https://github.com/andornaut/coordination-kit/blob/main/docs/design/messages.md): the store holds each original, a wake only asks the recipient to collect its inbox, and the recipient closes or transfers what it handled. Native prompt visibility and durable decision state are separate observations. [Role messaging](../guides/operations.md#role-messaging) gives the procedure and [message retention](game-policies.md#message-retention) the closure rules.
 
 ## Delivery
 
-One root runner runs the Delivery Kit installed at the games-workspace root, as Delivery Kit's [runner design](https://github.com/andornaut/delivery-kit/blob/v18.1.0/docs/design/runner.md) describes. For each game it gates the exact commit of `main`, pushes it, watches hosted CI and deployment and sends delivery messages through Coordination Kit. GitHub Actions builds and deploys each admitted commit to Cloudflare. [Delivery](../guides/operations.md#delivery) gives the workflow, the documentation-only path and recovery.
+One root runner runs the Delivery Kit installed at the games-workspace root, as Delivery Kit's [runner design](https://github.com/andornaut/delivery-kit/blob/main/docs/design/runner.md) describes. For each game it gates the exact commit of `main`, pushes it, watches hosted CI and deployment and sends delivery messages through Coordination Kit. GitHub Actions builds and deploys each admitted commit to Cloudflare. [Delivery](../guides/operations.md#delivery) gives the workflow, the documentation-only path and recovery.
 
 ## How work flows
 

@@ -16,11 +16,11 @@ Husky runs lint-staged with Prettier on the host before each commit.
 
 ## Kit CLIs
 
-| Kit              | Invocation                                                                       | Syntax                                                                                                          |
-| ---------------- | -------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------- |
-| Coordination Kit | `node ROOT/node_modules/@andornaut/coordination-kit/dist/cli.js --root ROOT ...` | [Commands](https://github.com/andornaut/coordination-kit/blob/v20.4.0/docs/reference/commands.md)               |
-| Delivery Kit     | `node ROOT/node_modules/@andornaut/delivery-kit/dist/cli.js --root ROOT ...`     | [Commands](https://github.com/andornaut/delivery-kit/blob/v18.1.0/docs/reference/commands.md)                   |
-| Workspace Kit    | `ROOT/node_modules/.bin/workspace-kit ... [--root ROOT]`                         | [Session operations](https://github.com/andornaut/workspace-kit/blob/v0.20.0/docs/guides/session-operations.md) |
+| Kit              | Invocation                                                                       | Syntax                                                                                         |
+| ---------------- | -------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
+| Coordination Kit | `node ROOT/node_modules/@andornaut/coordination-kit/dist/cli.js --root ROOT ...` | [Commands](https://github.com/andornaut/coordination-kit/blob/main/docs/reference/commands.md) |
+| Delivery Kit     | `node ROOT/node_modules/@andornaut/delivery-kit/dist/cli.js --root ROOT ...`     | [Commands](https://github.com/andornaut/delivery-kit/blob/main/docs/reference/commands.md)     |
+| Workspace Kit    | `ROOT/node_modules/.bin/workspace-kit ... [--root ROOT]`                         | [Commands](https://github.com/andornaut/workspace-kit/blob/main/docs/reference/commands.md)    |
 
 `ROOT` is the absolute path of the primary games-workspace checkout. Every role, including workers in a worktree, uses the CLIs installed there, never `npx` or a game-local copy. The guides abbreviate the first two as `ck` and `dk`, and run Workspace Kit as `./node_modules/.bin/workspace-kit` from the checkout (`workspace-kit` in prose):
 
@@ -30,7 +30,7 @@ ck() { node "$root/node_modules/@andornaut/coordination-kit/dist/cli.js" --root 
 dk() { node "$root/node_modules/@andornaut/delivery-kit/dist/cli.js" --root "$root" "$@"; }
 ```
 
-Addresses follow Coordination Kit's [address rules](https://github.com/andornaut/coordination-kit/blob/v20.4.0/docs/reference/commands.md#addresses): `games-workspace` for the coordinator, the app ID for a kit and `APP/ROLE` (such as `ada-the-navigator/tech`) for a game role. Delivery Kit commands take the game's app ID.
+Addresses follow Coordination Kit's [address rules](https://github.com/andornaut/coordination-kit/blob/main/docs/reference/commands.md#addresses): `games-workspace` for the coordinator, the app ID for a kit and `APP/ROLE` (such as `ada-the-navigator/tech`) for a game role. Delivery Kit commands take the game's app ID.
 
 ## Coordination Kit
 

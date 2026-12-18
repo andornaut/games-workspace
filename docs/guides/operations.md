@@ -37,7 +37,7 @@ The operational owner submits a user-authorized ad hoc delivery with `dk deliver
 
 ### Change the package set
 
-Use this procedure for a new Coordination Kit, Delivery Kit or Workspace Kit release, a `delivery-kit.json` change and any intentional runner replacement. It applies Workspace Kit's [package-set procedure](https://github.com/andornaut/workspace-kit/blob/v0.20.0/docs/guides/getting-started.md#change-the-package-set) to this workspace. Change the pins together, in one window, with the runner stopped; `workspace-kit check` verifies Workspace Kit's peer ranges, and each release's notes list its configuration changes.
+Use this procedure for a new Coordination Kit, Delivery Kit or Workspace Kit release, a `delivery-kit.json` change and any intentional runner replacement. It applies Workspace Kit's [package-set procedure](https://github.com/andornaut/workspace-kit/blob/main/docs/guides/operations.md#change-the-package-set) to this workspace. Change the pins together, in one window, with the runner stopped; `workspace-kit check` verifies Workspace Kit's peer ranges, and each release's notes list its configuration changes.
 
 1. The [operational owner](../design/architecture.md#ownership-and-authority) records the pins, delivery controls, schedules, pending decisions and holds, and compares the installed and running Delivery Kit versions (`runner.deliveryKitVersion` in `workspace-kit status`).
 2. Wait until `dk status` reports every game idle, then run `dk stop`, which waits for every app to be idle and verifies that both root locks are free. A full `npm stop` also stops the runner, but pauses wakes and exits every frontend, including the coordinator running the window.
@@ -61,7 +61,7 @@ env -u SSH_AUTH_SOCK timeout 8s git -C "$APP_CHECKOUT" \
 
 ## Role messaging
 
-Every role, in Claude and Codex, runs `ck` from the primary games-workspace checkout, including from a worker worktree. Follow the [communication policy](../design/game-policies.md#communication) and Coordination Kit's [message model](https://github.com/andornaut/coordination-kit/blob/v20.4.0/docs/reference/messages.md). [Commands](../reference/commands.md#coordination-kit) lists the verbs.
+Every role, in Claude and Codex, runs `ck` from the primary games-workspace checkout, including from a worker worktree. Follow the [communication policy](../design/game-policies.md#communication) and Coordination Kit's [message model](https://github.com/andornaut/coordination-kit/blob/main/docs/reference/messages.md). [Commands](../reference/commands.md#coordination-kit) lists the verbs.
 
 - Every message is committed to the file journal under `.coordination-kit/coordination/` before any native wake. Native session messages and channel notifications only direct recipients to `ck msg inbox`.
 - Identity comes from the session binding. A registered conversation sends as its role (`verified`). A plain shell sends as `coordination-kit/operator`, or with `--from ADDRESS` as `declared`. An unregistered conversation is refused `caller-unbound`. Codex child threads and Claude subagents act as their parent role.
@@ -69,7 +69,7 @@ Every role, in Claude and Codex, runs `ck` from the primary games-workspace chec
 - Pull the inbox once after startup or activation, on a Coordination Kit notice or on an explicit operator request. If a supported check shows unread originals, pull once at the next safe boundary.
 - When a send is ambiguous or a wake is coalesced, guarded or delayed, inspect the original with `ck msg peek ID`. Report its ID and state with the wake outcome, any blocker and the next safe action. A coalesced wake relies on an existing notice, so leave the original for the recipient's next pull. Reconcile before resending with the same `--key`, and escalate repeated delays by original ID and owner.
 - `ck role check ADDRESS` checks a binding and its managed endpoint without sending. Verify native question clearance in the presenting session.
-- Close a collected original with `msg close` or `msg transfer`. Follow the [transfer contract](https://github.com/andornaut/coordination-kit/blob/v20.4.0/docs/reference/store.md#transferring-an-unresolved-message) for target links and cross-role acceptance.
+- Close a collected original with `msg close` or `msg transfer`. Follow the [transfer contract](https://github.com/andornaut/coordination-kit/blob/main/docs/reference/store.md#transferring-an-unresolved-message) for target links and cross-role acceptance.
 
 ```sh
 ck msg send --to games-workspace --key gc-0123-review \
@@ -151,7 +151,7 @@ npm start -- --harness claude
 - Start confirms only the exact Claude "Loading development channels" prompt. A directory-trust prompt or any other prompt is left for the user.
 - Start runs the root Delivery Kit runner with the `delivery.notify` addresses and keeps a verified running runner. The runner starts without `SSH_AUTH_SOCK`, so its pushes use each checkout's SSH configuration.
 
-Workspace Kit's [session operations](https://github.com/andornaut/workspace-kit/blob/v0.20.0/docs/guides/session-operations.md) define the JSON report and exit codes.
+Workspace Kit's [session operations](https://github.com/andornaut/workspace-kit/blob/main/docs/guides/operations.md) define the JSON report and exit codes.
 
 Run `npm stop` before rebooting or to put the workspace idle. It pauses automatic wakes, requests a drained stop from the runner and asks registered frontends to exit. Messages keep queueing and known pending prompts stay open. `npm stop -- ADDRESS` exits only the selected sessions and leaves wakes and the runner alone. If the runner or a frontend remains active, check it and retry. A successful full `npm start` resumes wakes.
 
