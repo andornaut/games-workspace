@@ -75,7 +75,7 @@ Admission uses only the one-minute load average: ordinary containers start below
 
 ## Testing
 
-Each game's complete routine test suite finishes in under 10 minutes of wall time in both the local delivery gate and hosted CI, from the start of routine test setup through the final result, including integration tests and retries. Runner queue, dependency installation, lint and production build are recorded separately. Splitting the suite across commands or jobs keeps the same end-to-end limit.
+Each game's complete routine test suite finishes in under 10 minutes of wall time in both the local delivery gate and hosted CI, from the start of routine test setup through the final result, including integration tests and retries. Runner queue, dependency installation, lint and production build are recorded separately. Splitting the suite across commands or jobs keeps the same end-to-end limit. A timeout fails the gate.
 
 - Keep a few integration checks for critical wiring and user flows and prefer cheap, data-driven tests for distinct behavior and failure modes. Run broad proofs for the changes that need them. Keep indispensable checks in the routine gate.
 - Routine tests check shipped artwork, inventory and relevant integrity in place. An asset input or producer change regenerates and checks only affected outputs; a full deterministic art rebuild is a targeted one-off check when warranted.
@@ -200,7 +200,7 @@ No analytics in playable-game HTML or runtime, including authored, bundled and e
 
 Settings lives in the Pause/Menu modal with navigation. The entry control keeps one position and function across screens: Pause wherever the current runtime context supports pausing, a hamburger Menu elsewhere, including Start/title and nonpausable Maps or story screens. Derive this from actual pause applicability, not whether the game has started. Center screen and modal titles; controls never occlude them.
 
-Pause and Menu are one modal. On Start/title the entry is Menu and the bottom button Close; in game, Pause and Resume. The bottom button is the primary action. Every Pause/Menu outside Start/title, including Ada's Earth narrative Menu, has Back to title directly above its bottom Resume or Close; only Start/title omits it. Ordinary dialogs and choice cards keep their actions. Actions may sit in one or two columns. Game callers own this policy and preserve actual pausability, save/progress, settlement and exit-confirmation guards.
+Pause and Menu are one modal. The Pause entry ends in Resume and the Menu entry ends in Close. The bottom button is the primary action. Every Pause/Menu outside Start/title, including Ada's Earth narrative Menu, has Back to title directly above its bottom Resume or Close; only Start/title omits it. Ordinary dialogs and choice cards keep their actions. Actions may sit in one or two columns. Game callers own this policy and preserve actual pausability, save/progress, settlement and exit-confirmation guards.
 
 Start/title shows the Menu control and an Exit button. Exit appears only where exiting actually closes the app in the current runtime, such as the installed Chrome app (PWA) on Android, and nowhere else, including plain browser tabs. Exit never navigates elsewhere. Detect this at runtime, not per game or build.
 
