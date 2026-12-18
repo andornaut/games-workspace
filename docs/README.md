@@ -23,4 +23,4 @@ Start with the [README](../README.md) for the stack, projects and delivery sched
 
 ## Work
 
-- [Coordinator work records](work/README.md): one `gc-*` record per coordinator request, indexed by the [Coordination](work/index/coordination.md) and [Policies](work/index/policies.md) areas.
+- [Coordinator work records](work/README.md): one `gc-*` record per coordinator request.

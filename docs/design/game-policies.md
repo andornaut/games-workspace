@@ -348,10 +348,9 @@ Every game and kit repository records design and approved work as committed file
 
 - The root README is a short project summary with documentation links. `docs/README.md` is the only file directly under `docs/` and explains and links the subfolders in use; each subfolder has a README describing its contents and how to find them.
 - Choose design topics that fit the repository. Each current requirement and its rationale has one authoritative place under `docs/design/` or in a clearly linked guide.
-- Each work item appears once in its design area's `ID | Title | Link` table, in `docs/design/<area>.md` or in `docs/work/index/<area>.md` linked from the design area, with the same IDs and links either way.
 - Every user request is `docs/work/<id>.md`, approved or not, in Coordination Kit's [work-file format](https://github.com/andornaut/coordination-kit/blob/main/docs/reference/work-files.md), `proposed` until the user approves it.
 - Live progress (started, blocked, ready, released commit, retained items) is coordination-store records written by the [work lifecycle](#work-lifecycle) verbs, not work-file content. The work file's `status` records `done`, `cancelled` or `superseded`.
-- Only `main` edits index tables and approved scope. Approval commits the work-file stub and its index row (`work new`) on `main`, which allocates the ID. Workers edit only their own work file and the design prose shipping with their feature.
+- Only `main` edits approved scope. Approval commits the work-file stub (`work new`) on `main`, which allocates the ID; `owner` names the role in an app with several roles. Workers edit only their own work file and the design prose shipping with their feature.
 - A changed or reverted decision is a new work item with `supersedes`; never rewrite a finished item's outcome.
 - Work files are public: short approval references such as "user, 2026-11-18, option b"; never session IDs, hostnames or quoted conversation.
 - Stable `rule-` anchors mark consequential requirements ([audit a requirement](https://github.com/andornaut/coordination-kit/blob/main/docs/guides/project-documentation.md#audit-a-requirement)).
