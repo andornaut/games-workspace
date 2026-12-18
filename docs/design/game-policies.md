@@ -100,7 +100,7 @@ Applies to level generation, spawn planning, and encounter or enemy logic.
 
 Prefer simple, explicit designs and consistent behavior across games: treat like cases alike and keep a difference only for a concrete current requirement. Review controls, readability, layout and navigation against actual use. Preserve approved details and disclose unverified behavior rather than claiming completion.
 
-A UI rule keeps everything it does not name, including labels, callbacks, safety roles, hidden-control identities; story, choice, save, readiness, foreground, modal and confirmation guards; focus behavior and restoration, tab order, native editing, selection and IME; keys owned by controls such as sliders; pointer, touch and drag handling; disposal, hit targets, control-state styling and accessible state. Use canonical published kit APIs where available; never fork a local controller or assume an unpublished API. Policy approval does not establish consumer implementation or acceptance.
+A UI rule keeps everything it does not name, including labels, callbacks, safety roles, hidden-control identities; story, choice, save, readiness, foreground, modal and confirmation guards; focus behavior and restoration, tab order, native editing, selection and IME; keys owned by controls such as sliders; pointer, touch and drag handling; disposal, hit targets, control-state styling and accessible state.
 
 - Disable text selection in noneditable UI, including mobile long-press on counters.
 - Labeled rectangular action buttons share typography, standard height and text padding within each game:
@@ -191,7 +191,7 @@ Every game website has a short, visible **Controls** section: concise semantic t
 
 All game content outside the top modal, including top controls, HUD and lower cards, stays painted, laid out, visibly dimmed and inactive. Only the top modal is interactive: no live-topbar exemption, and no hiding, removing or reparenting background content.
 
-A click on the background inside the game viewport invokes the top modal's one-layer X dismissal exactly once when dismissal is allowed and is consumed, so it cannot activate the restored view. Mandatory choices stay nondismissible.
+A click on the background inside the game viewport invokes the top modal's one-layer X dismissal exactly once when dismissal is allowed and is consumed, so it cannot activate the restored view. Mandatory choices stay nondismissible. Use canonical published kit ports when available; never fork a local controller or assume an unpublished API. Policy approval alone does not establish consumer implementation or acceptance.
 
 ### Analytics
 
