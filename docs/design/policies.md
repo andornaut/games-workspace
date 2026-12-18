@@ -1,5 +1,5 @@
 # Policies
 
-Shared product and development rules that apply to every game. The canonical text is [docs/design/game-policies.md](game-policies.md); per-game adoption is tracked by each owning game.
+Design area for shared product and development rules. The canonical text is [Cross-game policies](game-policies.md); each game tracks its own adoption.
 
-[Policies work items](../work/index/policies.md) list the work records for this area.
+[Policies work items](../work/index/policies.md) lists the records for this area.
