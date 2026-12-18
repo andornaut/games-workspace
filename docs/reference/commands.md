@@ -4,13 +4,15 @@ Run every command from the primary games-workspace checkout, or pass its absolut
 
 ## Repository scripts
 
-| Command                   | Runs                               | Use                                                                                                  |
-| ------------------------- | ---------------------------------- | ---------------------------------------------------------------------------------------------------- |
-| `npm ci --ignore-scripts` | npm                                | Install the pinned kits with the Node version in `.nvmrc`                                            |
-| `npm start [-- ARGS]`     | `workspace-kit start`              | [Start or resume](../guides/operations.md#start-and-stop-the-workspace) sessions and the root runner |
-| `npm stop [-- ARGS]`      | `workspace-kit stop`               | Stop the workspace, or only the given sessions                                                       |
-| `npm run handoffs:check`  | `node scripts/handoff-storage.mjs` | Report [coordination storage](../guides/operations.md#coordination-storage) usage by owner           |
-| `make check`              | `tests/container/check-stock`      | ShellCheck and Markdown lint in isolated containers, locally and in CI                               |
+| Command                   | Runs                               | Use                                                                                                       |
+| ------------------------- | ---------------------------------- | --------------------------------------------------------------------------------------------------------- |
+| `npm ci --ignore-scripts` | npm                                | Install the pinned kits with the Node version in `.nvmrc`                                                 |
+| `npm start`               | `workspace-kit start --all`        | [Start or resume](../guides/operations.md#start-and-stop-the-workspace) every session and the root runner |
+| `npm stop`                | `workspace-kit stop --all`         | Stop the workspace                                                                                        |
+| `npm run handoffs:check`  | `node scripts/handoff-storage.mjs` | Report [coordination storage](../guides/operations.md#coordination-storage) usage by owner                |
+| `make check`              | `tests/container/check-stock`      | ShellCheck and Markdown lint in isolated containers, locally and in CI                                    |
+
+`npm start` and `npm stop` take no addresses: `--all` with an `ADDRESS` is a usage error. To start or stop only some sessions, run `./node_modules/.bin/workspace-kit start ADDRESS...` or `stop ADDRESS...`.
 
 Husky runs lint-staged with Prettier on the host before each commit.
 

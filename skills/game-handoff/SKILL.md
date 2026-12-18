@@ -11,7 +11,7 @@ Run the prepare, send and complete phases for the selected roles or the whole wo
 
 ## Launch rules
 
-- Launch every session through `npm start` or the Workspace Kit CLI; a hand-started frontend has no `coordination-kit` wake channel and gets no wakes. Exception: a fresh Codex destination starts by hand until `handoff complete`, then is relaunched through Workspace Kit ([fresh destinations](../../docs/guides/operations.md#prepare-fresh-handoff-destinations)).
+- Launch every session through `npm start` or the Workspace Kit CLI (`start ADDRESS...`, or `start --handoff ID` for held targets); a hand-started frontend has no `coordination-kit` wake channel and gets no wakes. Exception: a fresh Codex destination starts by hand until `handoff complete`, then is relaunched through Workspace Kit ([fresh destinations](../../docs/guides/operations.md#prepare-fresh-handoff-destinations)).
 - Every launch uses Remote Control (Claude: `claude.remoteControl: true` in `workspace-kit.json` adds `--remote-control <window>`; Codex attaches to the Remote Control app-server socket, which Workspace Kit does not manage) and runs in the role's window of `claude-games` or `codex-games` ([session layout](../../docs/guides/operations.md#sessions-and-handoffs)).
 - Before recording acceptance, verify each destination pane's session, window, `--remote-control` flag and live Remote Control connection. Relaunch a pane missing any of them.
 - Title each destination conversation after its role (`games-workspace`, the kit slug, or the game role key such as `ada-the-navigator/tech`) and use its exact role address for messages and the handoff scope.
@@ -27,7 +27,7 @@ If a source session cannot run its checklist (quota exhausted, crashed, unreacha
 ## send (source to target)
 
 1. Check source and target quota: Claude `7d:N%`, Codex `weekly N% left`. If the target has none, keep the handoff preparing without `handoff send`, report and start nothing. If the source cannot finish `complete` or rollback, continue only after a user-approved recovery prepare.
-2. Create one fresh conversation per selected role with the [fresh destination procedure](../../docs/guides/operations.md#prepare-fresh-handoff-destinations); each runs `ck join ADDRESS` to register as the handoff target. Reuse a destination ID only to retry this exact handoff.
+2. Create one fresh conversation per selected role with the [fresh destination procedure](../../docs/guides/operations.md#prepare-fresh-handoff-destinations) (`workspace-kit start --handoff ID --new` for Claude targets); each runs `ck join ADDRESS` to register as the handoff target. Reuse a destination ID only to retry this exact handoff.
 3. Start each destination with the exact handoff ID, a link to [Resume a role](../../docs/guides/operations.md#resume-a-role) and a held instruction that forbids work and inbox collection but allows the registering `ck join ADDRESS`. After `ck handoff complete ID`, each target collects its inbox with `ck msg inbox` and resumes work. On Claude, confirm only the exact "Loading development channels" prompt with option 1 highlighted, the role channel listed and no draft text. Report a directory-trust prompt to the user.
 4. Start the destination workspace coordinator last with "run `game-handoff complete` for the scope". Run `ck handoff send ID` (every role must be ready).
 

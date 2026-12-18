@@ -9,7 +9,7 @@ Read-only. `<root>` is the games-workspace checkout; use its `.nvmrc` Node versi
 
 ## Collect
 
-1. `<root>/node_modules/.bin/workspace-kit status --root <root>`: each role's session, pane, conversation and `role check`, the wake pause, the runner, each game's last delivery, a `coordination` block with per-role `pendingQuestions`, `activeHolds` and `unread`, and `problems`.
+1. `<root>/node_modules/.bin/workspace-kit status --root <root>`: each role's session, pane, conversation and `role check`, the wake pause, the runner, each game's last delivery, a `coordination` block with per-role `pendingQuestions`, `activeHolds` and `unread`, and `problems` as `{code, message, subject}` entries.
 2. `ck work list` for open work and open requests no work file names; `ck work list --closed --since DATE` for completions (`--audit` for user-originated items only). For nonzero counts, `ck question list --state pending` and `ck hold list --state active`. `ck status` covers only questions, unread originals, holds and `staleChannels`, with no Git or work items. Read records as the pinned `skills/coordination-status/SKILL.md` describes.
 
 ## Report

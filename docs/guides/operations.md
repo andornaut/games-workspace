@@ -24,7 +24,7 @@ The game's operational owner pauses, resumes and submits ad hoc deliveries with 
 Use Workspace Kit's [package-set procedure](https://github.com/andornaut/workspace-kit/blob/main/docs/guides/operations.md#change-the-package-set) for a new Coordination Kit, Delivery Kit or Workspace Kit release, a `delivery-kit.json` change and any intentional runner replacement. In this workspace:
 
 - The [operational owner](../design/architecture.md#ownership-and-authority) runs the window and records the pins, delivery controls, schedules, pending decisions and holds.
-- Change the pins together, in one window. Stop only the runner with `dk stop` once every game is idle; a full `npm stop` also exits every frontend, including the coordinator running the window.
+- Change the pins together, in one window. Stop only the runner with `dk stop` once every game is idle; `npm stop` also exits every frontend, including the coordinator running the window.
 - Install with `npm ci --ignore-scripts` and the `.nvmrc` Node version, then restart with `npm start`.
 - Preserve the desired delivery control and schedule, and verify the next normal deliveries.
 
@@ -88,7 +88,7 @@ Each role runs in its app's primary checkout on the default branch; the three ro
 
 ### Start and stop the workspace
 
-Run `npm start` after a reboot, a crash or a partial start to resume the same conversations, and `npm stop` before rebooting or to put the workspace idle. Pass addresses to start or stop only those sessions. Workspace Kit's [session operations](https://github.com/andornaut/workspace-kit/blob/main/docs/guides/operations.md#start-and-recover-sessions) define the behavior. A harness change goes through [game-handoff](../../skills/game-handoff/SKILL.md).
+Run `npm start` after a reboot, a crash or a partial start to resume the same conversations, and `npm stop` before rebooting or to put the workspace idle. To start or stop only some sessions, run `./node_modules/.bin/workspace-kit start ADDRESS...` or `stop ADDRESS...`, which leave wakes and the runner alone. Workspace Kit's [session operations](https://github.com/andornaut/workspace-kit/blob/main/docs/guides/operations.md#start-and-recover-sessions) define the behavior. A harness change goes through [game-handoff](../../skills/game-handoff/SKILL.md).
 
 ### Resume a role
 
@@ -104,8 +104,8 @@ Record a wait on another role with `ck work block WORK --reason TEXT --owner ADD
 
 Every Claude and Codex handoff starts one fresh root conversation for each selected role, which [resumes the role](#resume-a-role) from its records, following Workspace Kit's [handoff target procedure](https://github.com/andornaut/workspace-kit/blob/main/docs/guides/operations.md#prepare-a-handoff-target). The outgoing sessions stay held until the new ones activate.
 
-1. Record the handoff ID, scope and each role's source ID in its handoff evidence. Inspect the selected roles with `workspace-kit status ADDRESS`. If an old destination occupies the canonical pane, verify its recorded identity and idle exit before clearing the pane. Preserve any live turn, pending prompt or draft and report that blocker.
-2. Launch one fresh target conversation per role with Remote Control, and run `ck join ADDRESS` in each while the handoff is open. Record the registered ID. After `handoff complete`, exit each hand-started Codex destination at an idle boundary and relaunch it with `workspace-kit start ADDRESS`.
+1. Record the handoff ID, scope and each role's source ID in its handoff evidence. Inspect the targets with `workspace-kit status --handoff ID`. If an old destination occupies the canonical pane, verify its recorded identity and idle exit before clearing the pane. Preserve any live turn, pending prompt or draft and report that blocker.
+2. Launch one fresh target conversation per role with Remote Control. `workspace-kit start --handoff ID --new` launches each Claude target held, with a fresh conversation for a role that has none on Claude, and marks its pane with the handoff ID. A Codex target with no registered conversation is reported as blocked; launch Codex in its window by hand. Each target runs `ck join ADDRESS` while the handoff is open. Record the registered ID. After `handoff complete`, exit each hand-started Codex destination at an idle boundary and relaunch it with `workspace-kit start ADDRESS`.
 3. Supply the exact role and handoff ID, a link to [Resume a role](#resume-a-role) and the instruction to stay held. Obtain the destination's acceptance before switching the harness.
 
 ### Verify and complete a handoff
