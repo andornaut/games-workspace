@@ -71,7 +71,7 @@ Every interactive owner (game roles, kits and the coordinator) starts in its man
 
 ### Resource admission
 
-Admission uses only the one-minute load average, below twice the CPU count: Delivery Kit's default [`loadLimit`](https://github.com/andornaut/delivery-kit/blob/main/docs/reference/configuration.md#app-delivery-kitjson) for scheduled and ad hoc deliveries, which games do not set, and the same limit for every other container. A container keeps at most four CPUs and four test workers. Every container launched for the games-workspace (gate check containers, other checks, browser tools, previews) has a 4 GiB memory ceiling, applied at its next clean launch or, for a resident needing replacement, at an idle, drained boundary. These caps add no admission conditions.
+Admission uses only the one-minute load average, below twice the CPU count: Delivery Kit's default [`loadLimit`](https://github.com/andornaut/delivery-kit/blob/main/docs/reference/configuration.md#app-delivery-kitjson) for scheduled and ad hoc deliveries, which games do not set, and the same limit for every other container. Every game and kit that starts check containers admits them through an identical `tests/container/admit` script, which exits 75 at or above the limit. A container keeps at most four CPUs and four test workers. Every container launched for the games-workspace (gate check containers, other checks, browser tools, previews) has a 4 GiB memory ceiling, applied at its next clean launch or, for a resident needing replacement, at an idle, drained boundary. These caps add no admission conditions.
 
 ## Testing
 
