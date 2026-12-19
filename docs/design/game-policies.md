@@ -68,6 +68,7 @@ Every interactive owner (game roles, kits and the coordinator) starts in its man
 - Scheduled and user-authorized ad hoc releases use the existing Delivery Kit runner and the [same exact-commit workflow](../guides/operations.md#delivery); the operational owner submits ad hoc releases through its request command.
 - Acceptance stays open until its clauses are proved, even after deployment. Worker READY, source presence and a successful deployment alone do not prove complete behavior.
 - Tests and harnesses run in isolated containers with only the checkout and scratch writable. Fingerprint dirty paths and contents before and after; discard results from a changed tree. Run long checks in the background, preserve evidence and release finished owned resources.
+- Hosted CI runs the same make targets as local checks, so both use one container, admission script and command set. Release packaging that must leave its archive on the runner is exempt.
 
 ### Resource admission
 
