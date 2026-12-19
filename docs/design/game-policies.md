@@ -113,7 +113,7 @@ A UI rule keeps everything it does not name, including labels, callbacks, safety
 - A row with one visible button centres it (Close, Back, Retry or a primary). Hidden buttons and native wrappers do not count. Keep bottom dismissal footers unless they duplicate a decision dialog's cancellation.
 - At most one primary-styled action per active screen context; a modal over a base screen is its own context. In Ada’s base Station screen, Undock is the sole primary across tabs, and the Station pager’s Next is secondary at the right edge. The primary is last in a vertical stack (Resume below [Back to title](#pause-and-menu-navigation)) and rightmost in a horizontal row; secondary actions keep their order.
 - Modal width families with a 16 logical px screen margin; height follows content; fonts stay full size. Ada and Chibi: Large 688, Medium 500, Small 400. Archie: Large 328, Medium 264.
-- Whole-dialog actions share one pinned footer, one row whenever padded labels, minimum targets and standard gaps fit, with the shared Game Kit fallback when constrained; a two-action footer follows the [footer pattern](#controls-and-input). Controls stay inline in the scrollable body only when they act on a specific field or item there.
+- Whole-dialog actions share one pinned footer, one row whenever padded labels, minimum targets and standard gaps fit, with the shared Game Kit fallback when constrained; the row follows the [footer pattern](#controls-and-input). Controls stay inline in the scrollable body only when they act on a specific field or item there.
 - Where version/build metadata and a bottom Close or dismissal footer both appear, the metadata sits above and the footer stays last. Rows-only scrolling layouts keep both fixed.
 
 ### Controls and input
@@ -244,7 +244,7 @@ The **FPS counter** toggle sits at the top of the right column, inline and align
 
 ### Installs
 
-When **Install** is available, the Settings footer is a [two-action footer](#controls-and-input) of secondary **Install** and primary **Back**; Back is centred alone when Install is hidden. Install has the standard size and existing decorative down-arrow-to-tray icon. The footer is visible on initial load at supported phone sizes without scrolling. Existing eligibility rules apply, and the installed game hides Install. Activation opens the native install prompt or shows browser-specific steps. No duplicate captions or standing help.
+When **Install** is available, the Settings [footer](#controls-and-input) holds secondary **Install** and primary **Back**; Back is centred alone when Install is hidden. Install has the standard size and existing decorative down-arrow-to-tray icon. The footer is visible on initial load at supported phone sizes without scrolling. Existing eligibility rules apply, and the installed game hides Install. Activation opens the native install prompt or shows browser-specific steps. No duplicate captions or standing help.
 
 Every game follows one install model through the shared game-kit loader:
 
