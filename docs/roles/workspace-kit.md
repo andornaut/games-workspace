@@ -5,7 +5,7 @@ workspace-kit owns reusable workspace setup and session lifecycle tooling.
 ## Owns
 
 - Kit source, tests, documentation and checked publication.
-- Workspace profiles, session planning and lifecycle commands.
+- Workspace configuration, session planning, startup instructions and lifecycle commands.
 
 ## Boundaries
 
