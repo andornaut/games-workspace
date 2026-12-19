@@ -10,13 +10,13 @@ Set up the games-workspace coordinator checkout after [Workspace Kit's getting s
 
 ## Install
 
-From the primary games-workspace checkout, install the pinned kits. [Commands](../reference/commands.md#kit-clis) defines `ck` and `dk`.
+From the primary games-workspace checkout, install the pinned kits. [Commands](../reference/commands.md#kit-clis) defines `ck`.
 
 ```sh
 npm ci --ignore-scripts
 ```
 
-The project skills, including Coordination Kit's managed skills that `ck role join` installs, are committed in `.agents/skills/`, which Codex reads; the committed `.claude/skills` link points Claude Code at the same folder. `role join` refuses any other skill layout with `skills-layout-invalid`.
+The project skills, including Coordination Kit's and Workspace Kit's managed skills, are committed in `.agents/skills/` with the `.claude/skills` link, the [skill layout](https://github.com/andornaut/coordination-kit/blob/main/docs/guides/getting-started.md#link-the-project-skills) that `ck role join` requires.
 
 ## Register the coordinator
 
@@ -24,7 +24,7 @@ The committed `coordination-kit.json` describes this workspace ([values](../refe
 
 1. Through the approved harness, create or select the coordinator project and conversation in this checkout. Verify the returned project and conversation IDs, working directory and parentage, and reconcile an ambiguous creation before retrying.
 2. In that conversation, run `ck role join games-workspace`. Each other role joins with `ck role join APP/ROLE` from its own conversation.
-3. Run `./node_modules/.bin/workspace-kit check` and `dk check`. Verify a Codex control socket or Claude Remote Control connection separately.
+3. Run `./node_modules/.bin/workspace-kit check`, which also runs Coordination Kit's and Delivery Kit's checks. Verify a Codex control socket or Claude Remote Control connection separately.
 
 When recovering a workspace, preserve the existing `.coordination-kit/` store and independent backups.
 
@@ -32,7 +32,7 @@ When recovering a workspace, preserve the existing `.coordination-kit/` store an
 
 Use [game-create](../../.agents/skills/game-create/SKILL.md) for authorized creation and its [registration contract](../../.agents/skills/game-create/contracts.md#coordinated-registration) for the coordinated writes. For an existing repository, start from its verified location, pins, roles and approvals.
 
-1. Prepare the game repository on `main` with its source, checks, kit pins, lockfile and a schema 1 `delivery-kit.json` ([values](../reference/configuration.md#delivery-kitjson)). For a new game, set `cron` to an approved unused minute, keep `deploy.mode` `"none"` until separately approved, and start `gate` with type checking and a small boot smoke suite, keeping any check that hosted CI does not cover. Meet Delivery Kit's [Git settings](https://github.com/andornaut/delivery-kit/blob/main/docs/reference/configuration.md#git-settings).
+1. Prepare the game repository on `main` with its source, checks, kit pins, lockfile and a schema 1 `delivery-kit.json` ([values](../reference/configuration.md#delivery-kitjson)). For a new game, set `cron` to an approved unused minute, omit `deploy` until deployment is separately approved, and start `gate` with type checking and a small boot smoke suite, keeping any check that hosted CI does not cover. Meet Delivery Kit's [Git settings](https://github.com/andornaut/delivery-kit/blob/main/docs/reference/configuration.md#git-settings).
 2. Add `.worktrees/` to the game's `.gitignore`, and keep project skills in `.agents/skills/` with a committed `.claude/skills` link to `../.agents/skills`. Every role runs in the game's primary checkout on `main`, so verify that the native project and each persistent root conversation start there.
 3. Add the game's entry, such as the object below as `apps.example-app`, to this checkout's `coordination-kit.json`. Art, Gameplay and Tech use the shared role instructions in [docs/roles/](../roles/README.md). Each role's conversation then runs `ck role join APP/ROLE`, which installs Coordination Kit's skills in the game's `.agents/skills/`; commit them in the game.
 4. Install the game's locked dependencies in its primary checkout. From this checkout, check the game and inspect each role's startup instructions. Start each role with `./node_modules/.bin/workspace-kit start ADDRESS`, which sends them, and verify actual replies and harness capability.
@@ -50,7 +50,6 @@ Use [game-create](../../.agents/skills/game-create/SKILL.md) for authorized crea
 
 ```sh
 APP_ID=example-app
-dk check "$APP_ID"
 ./node_modules/.bin/workspace-kit check "$APP_ID"
 ./node_modules/.bin/workspace-kit instructions "$APP_ID"
 ```

@@ -24,7 +24,7 @@ The game's operational owner pauses, resumes and submits ad hoc deliveries with 
 Use Workspace Kit's [package-set procedure](https://github.com/andornaut/workspace-kit/blob/main/docs/guides/operations.md#change-the-package-set) for a new Coordination Kit, Delivery Kit or Workspace Kit release, a `delivery-kit.json` change and any intentional runner replacement. In this workspace:
 
 - The [operational owner](../design/architecture.md#ownership-and-authority) runs the window and records the pins, delivery controls, schedules, pending decisions and holds.
-- Change the pins together, in one window. Stop only the runner with `dk runner stop` once every game is idle; `npm stop` also exits every frontend, including the coordinator running the window.
+- Change the pins together, in one window. Stop only the runner with `dk runner stop`, which waits until every game is idle; `npm stop` also exits every frontend, including the coordinator running the window.
 - Install with `npm ci --ignore-scripts` and the `.nvmrc` Node version, then restart with `npm start`.
 - Preserve the desired delivery control and schedule, and verify the next normal deliveries.
 
@@ -81,8 +81,8 @@ Every build input belongs in the repository or an immutable published dependency
 
 Each role runs in its app's primary checkout on the default branch; the three roles of a game share its checkout. A role edits there only to integrate (fast-forward) and for bookkeeping; all other changes happen in [worker worktrees](#start-a-task-in-a-worktree).
 
-- Conversation titles are lowercase: the app ID for the coordinator and kits (`games-workspace`, `delivery-kit`) and the full role key for game roles (`ada-the-navigator/tech`).
-- Every role's window belongs in tmux session `claude-games` or `codex-games`, in alphabetical order. A game role's window is its app's `short` plus the role (`ada-tech`, `archie-art`, `chibi-gameplay`); a kit or the coordinator uses its app ID. Moving windows preserves processes and does not activate a role.
+- Workspace Kit [names each session](https://github.com/andornaut/workspace-kit/blob/main/docs/design/architecture.md#session-names): a game role's window is its app's `short` plus the role (`ada-tech`, `archie-art`, `chibi-gameplay`) and a kit's or the coordinator's is its app ID, in tmux session `claude-games` or `codex-games` in alphabetical order. The conversation title is `games: WINDOW`, such as `games: ada-tech`.
+- Moving windows preserves processes and does not activate a role.
 
 ### Start and stop the workspace
 
@@ -93,7 +93,7 @@ Run `npm start` after a reboot, a crash or a partial start to resume the same co
 A role keeps no checkpoint file. At startup and when it takes over a role in a handoff, it rebuilds its state from three records:
 
 1. `git worktree list` in its repository: each worker worktree is `<repo>/.worktrees/<work-id>` on branch `<work-id>`.
-2. `ck work list`: the open work items it owns, with milestone and block.
+2. `ck work list`: the open work items of every app, with owner, milestone and block; it takes those it owns.
 3. `ck status ADDRESS`: its pending questions, active holds and unread messages.
 
 Record a wait on another role with `ck work block WORK --reason TEXT --owner ADDRESS` and clear it with `ck work unblock WORK`. A branch with no open work item becomes a work item or is deleted after the [task branch cleanup](#task-branch-cleanup) checks.
@@ -102,17 +102,15 @@ Record a wait on another role with `ck work block WORK --reason TEXT --owner ADD
 
 Workspace Kit's `workspace-handoff` skill, which `workspace-kit start` installs in `.agents/skills/`, sets the [rules](https://github.com/andornaut/workspace-kit/blob/main/skills/workspace-handoff/SKILL.md#rules) and the phases [prepare](https://github.com/andornaut/workspace-kit/blob/main/skills/workspace-handoff/SKILL.md#prepare), with the [recovery prepare](https://github.com/andornaut/workspace-kit/blob/main/skills/workspace-handoff/SKILL.md#recovery-prepare) for a source that cannot act, [send](https://github.com/andornaut/workspace-kit/blob/main/skills/workspace-handoff/SKILL.md#send), [complete](https://github.com/andornaut/workspace-kit/blob/main/skills/workspace-handoff/SKILL.md#complete) and [cancel](https://github.com/andornaut/workspace-kit/blob/main/skills/workspace-handoff/SKILL.md#cancel). In this workspace:
 
-- A handoff selects explicit games and any included kit roles or the coordinator; unselected roles keep their owners. A game moves with its Art, Gameplay and Tech: name its app ID in `ck handoff open`.
 - Before send, deliver each selected game whose `main` is ahead of `origin/main` and route a red check to its Tech.
 - Check quota on both harnesses before send: Claude `7d:N%`, Codex `weekly N% left`. If the target has none, keep the handoff preparing and start nothing.
-- Launch each target in its role's window, titled as above. The coordinator transfers last: its target starts last and its source exits last.
 - Apply the [coordination storage rule](#coordination-storage) to handoff evidence and generated payloads.
 
 ## Rename the coordinator
 
 A display-name change updates the conversation and project labels, tmux window, skills and documentation, keeps the registry ID and checkout path, and needs no outage.
 
-To change the coordinator's app ID, finish or cancel any open handoff of the coordinator, then follow Coordination Kit's [rename procedure](https://github.com/andornaut/coordination-kit/blob/main/docs/guides/operations.md#rename-an-app-or-a-role). Commit `coordination-kit.json`, run `ck role join` in the coordinator's session, rename the coordinator's role instructions in `docs/roles/` and update scripts and other kits' configuration that name the old ID.
+To change the coordinator's app ID, follow Coordination Kit's [rename procedure](https://github.com/andornaut/coordination-kit/blob/main/docs/guides/operations.md#rename-an-app-or-a-role), then rename the coordinator's instructions, `docs/roles/games-workspace.md`, to the new ID.
 
 To rename the repository and checkout, prepare everything before opening one maintenance window:
 
@@ -139,7 +137,7 @@ From the owning repository's primary checkout, create the worker branch, named a
 git worktree add -b gc-0123 .worktrees/gc-0123 main
 ```
 
-Start an interactive worker as a local Claude Code or Codex session in that directory. Claude Code's `--worktree` and Codex's desktop Worktree mode create harness-managed checkouts under their own roots instead.
+Start an interactive worker as a local Claude Code or Codex session in that directory. Claude Code's and Codex's `--worktree` options and Codex's desktop Worktree mode create harness-managed checkouts under their own roots instead.
 
 ### Task branch cleanup
 

@@ -11,7 +11,7 @@ Games Workspace configures Workspace Kit, Delivery Kit and Coordination Kit (the
 
 ## Kit pins
 
-Games consume kits as dev dependencies pinned to GitHub release tarballs. Coordination Kit, Delivery Kit and Workspace Kit are pinned and run only at the games-workspace root. Games call Delivery Kit's hosted workflow and actions at the commit of the root's Delivery Kit release.
+Games pin Game Kit as a dependency and Art Kit as a dev dependency, both to GitHub release tarballs. Coordination Kit, Delivery Kit and Workspace Kit are pinned and run only at the games-workspace root. Games call Delivery Kit's hosted workflow and actions at the commit of the root's Delivery Kit release.
 
 ## Roles and sessions
 
@@ -24,7 +24,7 @@ Every game has three permanent roles, Art, Gameplay and Tech. Each registered ki
 
 Substantive work goes to short-lived workers, each in its own worktree at `.worktrees/<work-id>` on branch `<work-id>`. The parent role reviews and integrates their results by fast-forward.
 
-Each role's instructions in [docs/roles/](../roles/README.md) defines its responsibilities, boundaries and tools.
+Each role's instructions in [docs/roles/](../roles/README.md) define its responsibilities, boundaries and tools.
 
 ## How work flows
 

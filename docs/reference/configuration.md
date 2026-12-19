@@ -46,7 +46,6 @@ Each game commits a schema 1 [`delivery-kit.json`](https://github.com/andornaut/
 
 | Key         | Value in this workspace                                                                                |
 | ----------- | ------------------------------------------------------------------------------------------------------ |
-| `app`       | The game ID                                                                                            |
 | `cron`      | The game's hourly minute, below, in the system time zone (America/Toronto)                             |
 | `gate`      | The game's Make targets, which run its own check container: type checking and a small boot smoke suite |
 | `deploy`    | `"mode": "cloudflare"`, with a game-owned `skipPattern` for paths that need no deployment              |

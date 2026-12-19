@@ -12,7 +12,7 @@ Run every command from the primary games-workspace checkout, or pass its absolut
 | `npm run storage:check`   | `node scripts/storage-check.mjs` | Report [coordination storage](../guides/operations.md#coordination-storage) usage by folder               |
 | `make check`              | `tests/container/check-stock`    | ShellCheck and Markdown lint in isolated containers, locally and in CI                                    |
 
-`npm start` and `npm stop` take no addresses: `--all` with an `ADDRESS` is a usage error. To start or stop only some sessions, run `./node_modules/.bin/workspace-kit start ADDRESS...` or `stop ADDRESS...`.
+`npm start` and `npm stop` take no addresses: `--all` with an `ADDRESS` is a usage error. [Start and stop the workspace](../guides/operations.md#start-and-stop-the-workspace) covers starting or stopping only some sessions.
 
 Husky runs lint-staged with Prettier on the host before each commit.
 
