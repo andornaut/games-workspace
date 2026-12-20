@@ -100,10 +100,11 @@ Record a wait on another role with `ck work block WORK --reason TEXT --owner ADD
 
 ### Hand off roles
 
-Workspace Kit's `workspace-handoff` skill, which `workspace-kit start` installs in `.agents/skills/`, sets the [rules](https://github.com/andornaut/workspace-kit/blob/main/skills/workspace-handoff/SKILL.md#rules) and the phases [prepare](https://github.com/andornaut/workspace-kit/blob/main/skills/workspace-handoff/SKILL.md#prepare), with the [recovery prepare](https://github.com/andornaut/workspace-kit/blob/main/skills/workspace-handoff/SKILL.md#recovery-prepare) for a source that cannot act, [send](https://github.com/andornaut/workspace-kit/blob/main/skills/workspace-handoff/SKILL.md#send), [complete](https://github.com/andornaut/workspace-kit/blob/main/skills/workspace-handoff/SKILL.md#complete) and [cancel](https://github.com/andornaut/workspace-kit/blob/main/skills/workspace-handoff/SKILL.md#cancel). In this workspace:
+Make one request naming the target harness and role scope, from either the source or the target. The request covers the transfer through completion. Use Workspace Kit's [handoff guide](https://github.com/andornaut/workspace-kit/blob/main/docs/guides/operations.md#prepare-a-handoff-target) and its [workspace-handoff skill](https://github.com/andornaut/workspace-kit/blob/main/skills/workspace-handoff/SKILL.md#request), which `workspace-kit start` installs in `.agents/skills/`.
 
-- Before send, deliver each selected game whose `main` is ahead of `origin/main` and route a red check to its Tech.
-- Check quota on both harnesses before send: Claude `7d:N%`, Codex `weekly N% left`. If the target has none, keep the handoff preparing and start nothing.
+Only the target harness needs to be available and have any required quota. The target rebuilds its state from the [role records](#resume-a-role). A source note is optional for context that those records lack.
+
+- Follow the skill's delivery step for each selected game whose `main` is ahead of `origin/main`. Route a failed check to the game's Tech and keep the existing delivery controls.
 - Apply the [coordination storage rule](#coordination-storage) to handoff evidence and generated payloads.
 
 ## Rename the coordinator
