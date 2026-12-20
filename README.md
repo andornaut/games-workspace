@@ -24,7 +24,7 @@ npm start
 
 [Getting started](docs/guides/getting-started.md) covers this workspace's setup and adding a game.
 
-## Codex conversations
+## Agent conversations
 
 Across harnesses, group single-role projects under Games Workspace and
 multi-role projects under their own checkout's project wherever the harness
@@ -33,6 +33,9 @@ directory for the coordinator and the five kit conversations so they appear
 together on mobile. Ada the Navigator, Archie and Chibi each use their own
 checkout for their Art, Gameplay and Tech group. Run repository commands with
 the role's registered checkout as the working directory.
+
+From a shell in tmux, run `npm exec -- workspace-kit pick` at the workspace
+root to switch to a verified live conversation in any harness.
 
 ## Documentation
 
