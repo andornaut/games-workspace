@@ -24,6 +24,15 @@ npm start
 
 [Getting started](docs/guides/getting-started.md) covers this workspace's setup and adding a game.
 
+## Codex conversations
+
+Across harnesses, group single-role projects under Games Workspace and
+multi-role projects under their own checkout's project wherever the harness
+supports assigning conversations to projects. Every conversation runs commands
+in its registered checkout. In Codex and on mobile, the coordinator and the
+five kit conversations appear under Games Workspace. Ada the Navigator, Archie
+and Chibi each have their own Art, Gameplay and Tech group.
+
 ## Documentation
 
 | Section                               | Contents                                                   |
