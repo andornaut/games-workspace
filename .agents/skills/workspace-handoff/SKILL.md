@@ -53,7 +53,10 @@ Open, join, ready, send and complete are internal steps of that request.
    live frontend and report the missing native step if this cannot be done safely. Each target keeps
    the handoff hold. Verify
    the recorded target conversation and live frontend, pane, checkout, launch mode and remote
-   configuration. Preserve any live target whose ownership or ability to act cannot be verified;
+   configuration. Follow the
+   [native project verification steps](https://github.com/andornaut/workspace-kit/blob/main/docs/guides/operations.md#verify-native-project-membership)
+   for the exact conversation, retaining its registered checkout. Preserve any live target whose
+   ownership or ability to act cannot be verified;
    report the specific missing client step.
 5. Each target asks its source once for context that cannot be reconstructed from the durable
    state, such as an immediate unresolved action or an unrecorded prompt, if the source can act.
@@ -106,7 +109,11 @@ When its state is unknown or work remains in flight, resolve the specific blocke
 4. After a completed Codex handoff, run `wk start --handoff ID` from outside the selected target panes
    at an idle boundary (another session or a plain shell). This preserves or relaunches the exact
    accepted target with the configured launch mode and remote socket. Reconcile any reported blocked
-   target as the handoff target steps describe, then retry.
+   target as the handoff target steps describe, then retry. Verify any requested native project
+   with `wk project-check --project ID ADDRESS...` using its existing UUID and exact effective Codex
+   addresses. Preserve existing membership and report any needed explicit reconciliation. Run
+   `wk project-assign --project ID ADDRESS...` only when the operator requests that assignment
+   and the required stable Coordination Kit release is installed.
 5. Restart a stopped runner with `wk start --all` and check the next delivery with `dk status`.
    Report the effective harness and exact conversation, and any remaining concrete blocker.
 
