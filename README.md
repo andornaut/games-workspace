@@ -28,10 +28,11 @@ npm start
 
 Across harnesses, group single-role projects under Games Workspace and
 multi-role projects under their own checkout's project wherever the harness
-supports assigning conversations to projects. Every conversation runs commands
-in its registered checkout. In Codex and on mobile, the coordinator and the
-five kit conversations appear under Games Workspace. Ada the Navigator, Archie
-and Chibi each have their own Art, Gameplay and Tech group.
+supports assigning conversations to projects. Codex uses the Games Workspace
+directory for the coordinator and the five kit conversations so they appear
+together on mobile. Ada the Navigator, Archie and Chibi each use their own
+checkout for their Art, Gameplay and Tech group. Run repository commands with
+the role's registered checkout as the working directory.
 
 ## Documentation
 
