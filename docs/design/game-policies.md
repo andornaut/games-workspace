@@ -207,13 +207,13 @@ Start/title shows the Menu control and an Exit button. Exit appears only where e
 
 ### Back, Close and Resume
 
-- **Back** returns one step to the view that opened the page. Pages opened from Menu or Pause (Help, Logbook, Settings and others) return to it with its state and pause status. Back to title is an explicitly named destination.
-- **Close** dismisses one standalone dialog and restores the view underneath: the title from the title Menu, gameplay from a HUD-opened dialog, the immediate parent from a nested dialog.
+- **Back** returns one step to the parent that opened a page or detail view, including a parent modal. Pages opened from Menu or Pause (Help, Logbook, Settings and others) return to it with its state and pause status. Back to title is an explicitly named destination.
+- **Close** dismisses a standalone dialog and restores the underlying view, such as the title from the title Menu or gameplay from a HUD-opened dialog.
 - **Resume** leaves Pause for active play. Leaving a page opened from Pause stays paused until Resume.
 - In active, pausable play, mobile browser Back and installed PWA system Back may open Pause or start the existing End walk flow. On the bare Start or home screen, including after returning from play, platform Back opens an **Exit**/**Cancel** prompt: Exit releases the Back guard and proceeds with normal platform Back; Cancel stays on Start. Nested menus and pages keep one-layer Back; the standalone Exit button keeps its visibility rule. Escape, in-game buttons and letterbox dismissal follow their own rules.
 - All games use one checked, published Game Kit API for the native Back guard and confirmed departure. Game Kit owns native continuation in browser and installed app, including when it is unavailable; each game owns its scene and foreground rules, copy and modal UI.
-- When each decision action closes the modal (such as Buy and Cancel), the existing cancellation is the action area's sole dismissal button, labelled Cancel, Close or Back by purpose and destination. The top-right X is separate.
-- Every modal has a top-right X routed to the same cancellation exactly once; when dismissal is allowed, the backdrop uses that one-layer dismissal. Focus returns to the invoking control when available, else a logical target in the restored view.
+- **Cancel** leaves a confirmation without taking the proposed action. A detail or inspection view uses **Back** when it has a parent and **Close** when standalone, even when it offers actions. Name the inspected entity in the title and add information in the body. Label each action with what it does.
+- Use a single dismissal button in the action area when one is available. Every modal has a separate top-right X. When dismissal is allowed, X and the backdrop invoke the same one-layer dismissal exactly once. Focus returns to the invoking control when available, else a logical target in the restored view.
 - Each distinct Escape press goes to the topmost visible foreground surface and dismisses one layer:
   - Dialogue with a visible, available **Skip**: Skip once, ahead of **X**, **Back**, **Close** or Pause/Menu.
   - Otherwise, when dismissal is allowed: the topmost modal or page's **X**, **Back** or **Close**. Settings opened by Pause returns to Pause; the next press invokes Pause's **Resume** when available.
