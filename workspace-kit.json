@@ -1,6 +1,6 @@
 {
-  "schema": 5,
-  "namespace": "games",
+  "schema": 6,
+  "tmuxSessionSuffix": "games",
   "harnesses": {
     "claude": { "mode": "bypass", "remoteControl": true },
     "codex": { "mode": "bypass" }

@@ -81,7 +81,7 @@ Every build input belongs in the repository or an immutable published dependency
 
 Each role runs in its app's primary checkout on the default branch; the three roles of a game share its checkout. A role edits there only to integrate (fast-forward) and for bookkeeping; all other changes happen in [worker worktrees](#start-a-task-in-a-worktree).
 
-- Workspace Kit [names each session](https://github.com/andornaut/workspace-kit/blob/main/docs/design/architecture.md#session-names): a game role's window is its app's `short` plus the role (`ada-tech`, `archie-art`, `chibi-gameplay`) and a kit's or the coordinator's is its app ID, in tmux session `claude-games` or `codex-games` in alphabetical order. The conversation title is `games: WINDOW`, such as `games: ada-tech`.
+- Workspace Kit [names each session](https://github.com/andornaut/workspace-kit/blob/main/docs/design/architecture.md#session-names): a game role's window is its app's `short` plus the role (`ada-tech`, `archie-art`, `chibi-gameplay`) and a kit's or the coordinator's is its app ID, in tmux session `claude-games` or `codex-games` in alphabetical order. The conversation title matches the window name. The Codex tmux title can append the final 12 characters of the verified thread ID.
 - Moving windows preserves processes and does not activate a role.
 
 ### Start and stop the workspace

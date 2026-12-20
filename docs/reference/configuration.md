@@ -32,8 +32,8 @@ The kits are `art-kit`, `coordination-kit`, `delivery-kit`, `game-kit` and `work
 
 | Key                                                                                                                                | Value                 |
 | ---------------------------------------------------------------------------------------------------------------------------------- | --------------------- |
-| [`schema`](https://github.com/andornaut/workspace-kit/blob/main/docs/reference/configuration.md#keys)                              | `5`                   |
-| [`namespace`](https://github.com/andornaut/workspace-kit/blob/main/docs/reference/configuration.md#namespace)                      | `"games"`             |
+| [`schema`](https://github.com/andornaut/workspace-kit/blob/main/docs/reference/configuration.md#keys)                              | `6`                   |
+| [`tmuxSessionSuffix`](https://github.com/andornaut/workspace-kit/blob/main/docs/reference/configuration.md#tmuxsessionsuffix)      | `"games"`             |
 | [`harnesses.claude.mode`](https://github.com/andornaut/workspace-kit/blob/main/docs/reference/configuration.md#launch-modes)       | `"bypass"`            |
 | [`harnesses.claude.remoteControl`](https://github.com/andornaut/workspace-kit/blob/main/docs/reference/configuration.md#harnesses) | `true`                |
 | [`harnesses.codex.mode`](https://github.com/andornaut/workspace-kit/blob/main/docs/reference/configuration.md#launch-modes)        | `"bypass"`            |

@@ -27,18 +27,22 @@
       "defaultRole": "tech"
     },
     "coordination-kit": {
+      "short": "coord",
       "path": "../coordination-kit"
     },
     "delivery-kit": {
+      "short": "delivery",
       "path": "../delivery-kit"
     },
     "game-kit": {
       "path": "../game-kit"
     },
     "games-workspace": {
+      "short": "games",
       "path": "."
     },
     "workspace-kit": {
+      "short": "ws-kit",
       "path": "../workspace-kit"
     }
   }
