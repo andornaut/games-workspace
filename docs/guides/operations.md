@@ -15,7 +15,7 @@ The gate is a fast subset run through the game's Make targets, which run its own
 
 ### Delivery control
 
-The game's operational owner pauses, resumes and submits ad hoc deliveries with Delivery Kit's [delivery controls](https://github.com/andornaut/delivery-kit/blob/main/docs/guides/operations.md#pause-and-resume), naming the requester in the reason. Tech readiness and blockers stay separate from desired control. Workspace Kit manages [authority transfers](#sessions-and-handoffs).
+The game's operational owner pauses, resumes and submits ad hoc deliveries with Delivery Kit's [delivery controls](https://github.com/andornaut/delivery-kit/blob/main/docs/guides/operations.md#pause-and-resume), naming the requester in the reason. Tech readiness and blockers stay separate from desired control.
 
 <a id="update-a-runner"></a>
 
@@ -30,7 +30,7 @@ Use Workspace Kit's [package-set procedure](https://github.com/andornaut/workspa
 
 ## Monitoring
 
-Review on inbox notices, owner updates and explicit review requests. Use `dk status` and the exact CI or deployment receipt for routine results. Treat delivery failures, unexpected skips, unresolved work and decisions as action items. Lead reports with user decisions, fresh failures, overdue handoffs and each owner's next action, and group repeated visibility limits by cause.
+Review on inbox notices, owner updates and explicit review requests. Use `dk status` and the exact CI or deployment receipt for routine results. Treat delivery failures, unexpected skips, unresolved work and decisions as action items. Lead reports with user decisions, fresh failures, overdue waits and each owner's next action, and group repeated visibility limits by cause.
 
 ### Reconciliation evidence
 
@@ -41,85 +41,78 @@ Review on inbox notices, owner updates and explicit review requests. Use `dk sta
 
 ### Review pass
 
-1. Inventory open messages and ready handoffs for every registered game, kit and coordinator role, including verified workers through supported queue reads and parent evidence. An idle session can still have a backlog.
+1. Inventory open messages and ready work items for every registered game, kit and coordinator crew, including verified workers through supported queue reads and parent evidence. An idle session can still have a backlog.
 2. Work from exact originals and owner dispositions. Prioritize user replies and dependency unblockers, then independent work.
-3. Use the existing owner pull or handoff for unread, unconfirmed or ambiguous cases. Send new confirmed unblockers as role messages. Reconcile ambiguity before any retry and preserve guarded originals.
+3. Use the existing owner pull for unread, unconfirmed or ambiguous cases. Send new confirmed unblockers as crew messages. Reconcile ambiguity before any retry and preserve guarded originals.
 4. Surface pending user decisions through their owning session's structured prompt. Never answer or cancel another owner's question, interrupt or restart its turn, or treat silence as a decision. Route release failures and cross-role dependencies to the role that can resolve them.
 5. Escalate open items and watchdog wake failure reports in one packet per owner with each exact ID, blocker and next action, and reuse it while those facts are unchanged. Ask owners to close finished or stalled jobs after preserving diagnostics. Retain protected live resources and unresolved ownership.
 6. Close the input notice after handling it, linking existing dispositions on the originals, work records or accepted successors. Record a new receipt only for a result the existing records cannot express.
 7. Report current counts from Coordination Kit with each unresolved item's owner and next boundary, including unavailable scopes. Claim a drained backlog only when no open messages remain and visibility is complete.
 
-Adding or changing a workspace trigger or schedule requires user approval. Preserve handoff and activation guards when communicating with held owners.
+Adding or changing a workspace trigger or schedule requires user approval. Preserve hold and activation guards when communicating with held owners.
 
 ## Coordination storage
 
-| Limit | Rule                                                                                                           |
-| ----- | -------------------------------------------------------------------------------------------------------------- |
-| 10 GB | Ceiling for coordination bookkeeping: journal, shared state, runner bookkeeping, handoffs, backups and scratch |
-| 8 GB  | Prioritize verified cleanup and defer discretionary allocations that would exceed the ceiling                  |
+| Limit | Rule                                                                                                 |
+| ----- | ---------------------------------------------------------------------------------------------------- |
+| 10 GB | Ceiling for coordination bookkeeping: journal, shared state, runner bookkeeping, backups and scratch |
+| 8 GB  | Prioritize verified cleanup and defer discretionary allocations that would exceed the ceiling        |
 
 Count each location once and check usage at safe boundaries and before allocating scratch. Inbox handling and delivery continue at any level. `npm run storage:check` reports the largest folders of `.coordination-kit/`, `.delivery-kit/`, `.workspace-kit/` and `.worktrees/`, sets `cleanupRequired` at 8 GB and fails above the 10 GB ceiling or when a directory cannot be measured. Route the largest spent directories to their owners at the same boundary. The check adds no delivery gate.
 
-- Record app handoff receipts in the handoff's Coordination Kit record, linking exact revisions, outcomes and durable decisions. Keep design decisions in their owning records. Use a [verified reference](../design/game-policies.md#resource-cleanup) when the consumer can use one.
+- Record app receipts in the existing work item or message, linking exact revisions, outcomes and durable decisions. Keep design decisions in their owning records. Use a [verified reference](../design/game-policies.md#resource-cleanup) when the consumer can use one.
 - Apply [resource cleanup](../design/game-policies.md#resource-cleanup) at shipment and transaction closure, even below the threshold. While reconciling a backlog, keep full queue, status and history exports in transaction scratch. Close the reconciliation with counts, dispositions and links for unresolved originals, decisions and unavailable scope, then delete its exports and rehearsal copies once references and consumers clear. Record cleanup counts, verification and retained exceptions in a compact receipt. Routine cleanup makes no backup, restore or archive of closed metadata.
 - At safe boundaries, reconcile retained payloads against live work, message and operation records. A folder name or historical reference alone is insufficient. Remove closed derived payloads and unassociated files with no verified current use. Preserve unique unshipped work, unresolved questions and active holds.
 - Prune the store with Coordination Kit's [prune procedure](https://github.com/andornaut/coordination-kit/blob/main/docs/guides/operations.md#prune-the-store) at a verified idle and drained boundary. Account for every bookkeeping location outside the kit's managed roots, including any external backup and restore locations.
 
 ### Transaction scratch
 
-Use `<attempt>/` in the owning role's worker worktree `<repo>/.worktrees/<work-id>/` for disposable handoff data: copied sources, dependency installs, generated builds, full logs, raw traces and captures. Keep it untracked; it goes with the worktree. A transaction without a work file uses its exact original message or operation ID as the work ID.
+Use `<attempt>/` in the owning role's worker worktree `<repo>/.worktrees/<work-id>/` for disposable transaction data: copied sources, dependency installs, generated builds, full logs, raw traces and captures. Keep it untracked; it goes with the worktree. A transaction without a work file uses its exact original message or operation ID as the work ID.
 
 1. Check for a usable exact reference before creating a payload. Materialize local bytes only for the operation that needs them.
-2. When allocating the directory, link it from the existing work, message or operation record with the exact ID, owner and removal boundary. A handoff that needs the payload names its consumer in the same link. Record any verified purpose outside a transaction in the owning record with the path, owner and removal boundary.
+2. When allocating the directory, link it from the existing work, message or operation record with the exact ID, owner and removal boundary. A transaction that needs the payload names its consumer in the same link. Record any verified purpose outside a transaction in the owning record with the path, owner and removal boundary.
 3. For source checks, record the repository, exact commit, pinned build inputs and outcome. Use a temporary checkout or archive only for the check that consumes it. Keep the runner's verified deployment inputs while its attempt can still retry.
 4. Worker checks own their scratch and remove it, including one-off dependency installs and package caches, once the result is routed and the last consumer finishes. The work keeps its ID, source revision and check or deploy result in the existing record, and a receipt that pointed at disposable output points at that record.
-5. Once the work is shipped or closed and the last consumer is done, remove the attempt directory and close the link with a compact outcome in the existing record. Keep live handoffs at their current paths until their consumers finish.
+5. Once the work is shipped or closed and the last consumer is done, remove the attempt directory and close the link with a compact outcome in the existing record. Keep live payloads at their current paths until their consumers finish.
 
 Every build input belongs in the repository or an immutable published dependency pinned there. List any exception with its owner, current consumer and removal boundary. An existing shared gate cache follows its own lifecycle.
 
-## Sessions and handoffs
+## Sessions
 
-Each role runs in its app's primary checkout on the default branch; the three roles of a game share its checkout. A role edits there only to integrate (fast-forward) and for bookkeeping; all other changes happen in [worker worktrees](#start-a-task-in-a-worktree).
+Each role is a Coordination Kit crew. Its sessions run in their app's primary checkout on the default branch; the three crews of a game share its checkout. A crew edits there only to integrate (fast-forward) and for bookkeeping; all other changes happen in [worker worktrees](#start-a-task-in-a-worktree).
 
-- Workspace Kit [names each session](https://github.com/andornaut/workspace-kit/blob/main/docs/design/architecture.md#session-names): a game role's window is its app's `short` plus the role (`ada-tech`, `archie-art`, `chibi-gameplay`) and a kit's or the coordinator's is its app ID, in tmux session `claude-games` or `codex-games` in alphabetical order. The conversation title matches the window name. The Codex tmux title can append the final 12 characters of the verified thread ID.
-- Moving windows preserves processes and does not activate a role.
+- Workspace Kit [names each session](https://github.com/andornaut/workspace-kit/blob/main/docs/design/architecture.md#session-names): a crew's first session is its app's `short` plus the role (`ada-tech`, `archie-art`, `chibi-gameplay`), or the app ID for a kit or the coordinator; later ones add a number (`ada-tech-2`). The name is the conversation title and the window in tmux session `claude-games` or `codex-games`.
+- Moving windows preserves processes and does not activate a session.
 
 ### Start and stop the workspace
 
-Run `npm start` after a reboot, a crash or a partial start to resume the same conversations, and `npm stop` before rebooting or to put the workspace idle. To start or stop only some sessions, run `./node_modules/.bin/workspace-kit start ADDRESS...` or `stop ADDRESS...`, which leave wakes and the runner alone. Workspace Kit's [session operations](https://github.com/andornaut/workspace-kit/blob/main/docs/guides/operations.md#start-and-recover-sessions) define the behavior. To recover one role on its current harness, follow Workspace Kit's [recover a role](https://github.com/andornaut/workspace-kit/blob/main/docs/guides/operations.md#recover-a-role). A harness change is a [handoff](#hand-off-roles).
+Run `npm start` after a reboot, a crash or a partial start to resume the Claude conversations and the root runner, and `npm stop` before rebooting or to put the workspace idle. To start or stop only some sessions, run `./node_modules/.bin/workspace-kit start CREW... --harness HARNESS` or `stop NAME...`, which leave the runner alone. To recover a session, run `start` for its crew. Workspace Kit's [operations guide](https://github.com/andornaut/workspace-kit/blob/main/docs/guides/operations.md) defines the behavior.
+
+To change harness, run `workspace-kit start CREW --harness OTHER`, then `workspace-kit stop --crew CREW --harness HARNESS` for the old one; without `--crew`, `stop` ends every session of that harness. No transfer record is needed: the new session rebuilds its state as below and takes the crew's work items.
 
 ### Resume a role
 
-A role keeps no checkpoint file. At startup and when it takes over a role in a handoff, it rebuilds its state from three records:
+A session keeps no checkpoint file. At startup it rebuilds its state from three records:
 
 1. `git worktree list` in its repository: each worker worktree is `<repo>/.worktrees/<work-id>` on branch `<work-id>`.
-2. `ck work list`: the open work items of every app, with owner, milestone and block; it takes those it owns.
+2. `ck work list`: the open work items of every app, with owner, milestone and block; it takes those of its crew with `ck work take`. An item of a running session stays with that session.
 3. `ck status ADDRESS`: its pending questions, active holds and unread messages.
 
-Record a wait on another role with `ck work block WORK --reason TEXT --owner ADDRESS` and clear it with `ck work unblock WORK`. A branch with no open work item becomes a work item or is deleted after the [task branch cleanup](#task-branch-cleanup) checks.
-
-### Hand off roles
-
-Make one request naming the target harness and role scope, from either the source or the target. The request covers the transfer through completion. Use Workspace Kit's [handoff guide](https://github.com/andornaut/workspace-kit/blob/main/docs/guides/operations.md#prepare-a-handoff-target) and its [workspace-handoff skill](https://github.com/andornaut/workspace-kit/blob/main/skills/workspace-handoff/SKILL.md#request), which `workspace-kit start` installs in `.agents/skills/`.
-
-Only the target harness needs to be available and have any required quota. The target rebuilds its state from the [role records](#resume-a-role). A source note is optional for context that those records lack.
-
-- Follow the skill's delivery step for each selected game whose `main` is ahead of `origin/main`. Route a failed check to the game's Tech and keep the existing delivery controls.
-- Apply the [coordination storage rule](#coordination-storage) to handoff evidence and generated payloads.
+Record a wait on another crew with `ck work block WORK --reason TEXT --owner ADDRESS` and clear it with `ck work unblock WORK`. A branch with no open work item becomes a work item or is deleted after the [task branch cleanup](#task-branch-cleanup) checks.
 
 ## Rename the coordinator
 
 A display-name change updates the conversation and project labels, skills and documentation (tmux window names come from the app's `short` or ID), keeps the registry ID and checkout path, and needs no outage.
 
-To change the coordinator's app ID, follow Coordination Kit's [rename procedure](https://github.com/andornaut/coordination-kit/blob/main/docs/guides/operations.md#rename-an-app-or-a-role), then rename the coordinator's instructions, `docs/crews/games-workspace.md`, to the new ID.
+To change the coordinator's app ID, follow Coordination Kit's [rename procedure](https://github.com/andornaut/coordination-kit/blob/main/docs/guides/operations.md#rename-an-app-or-a-crew), then rename the coordinator's instructions, `docs/crews/games-workspace.md`, to the new ID.
 
 To rename the repository and checkout, prepare everything before opening one maintenance window:
 
-1. Confirm the destination names and paths. Inventory the registered roles, active workers, launch roots, Git remote, delivery recipients and absolute references to the checkout. Record the registry revision, journal head and runner controls, and confirm custody with the current owner or operator.
-2. Rehearse the checkout move on a disposable copy. Verify access to the same journal, originals, work, holds, pending decisions and handoffs. Kit state in `.coordination-kit/`, `.delivery-kit/` and `.workspace-kit/` moves with the checkout. If the public address changes too, rehearse both together. Qualify the reversal before booking the outage.
+1. Confirm the destination names and paths. Inventory the registered crews, active workers, launch roots, Git remote, delivery recipients and absolute references to the checkout. Record the registry revision, journal head and runner controls, and confirm custody with the current owner or operator.
+2. Rehearse the checkout move on a disposable copy. Verify access to the same journal, originals, work, holds and pending decisions. Kit state in `.coordination-kit/`, `.delivery-kit/` and `.workspace-kit/` moves with the checkout. If the public address changes too, rehearse both together. Qualify the reversal before booking the outage.
 3. At the window, quiesce the affected writers, preserve pending prompts and drafts, and drain and stop the root runner. Verify that the processes and locks are gone, and leave unrelated applications and shared infrastructure running. When an approved pause affects a shared Codex endpoint, use the ephemeral Remote Control operation on the pinned server instance, verify that unrelated sessions keep local access, and restore and verify Remote Control before closing the window.
 4. Move the checkout with writers stopped through destination verification. If a check fails, restore the original checkout with the rehearsed procedure. After the move, keep writers fenced and recover at the new checkout.
-5. Rename the GitHub repository if in scope and update the remote and absolute launch references. Start the same registered roles and the root runner from the verified paths. Check pending records, session identities, runner locks, schedules and delivery controls. Verify the next delivery before removing temporary aliases and relocation material.
+5. Rename the GitHub repository if in scope and update the remote and absolute launch references. Start the same registered crews and the root runner from the verified paths. Check pending records, session identities, runner locks, schedules and delivery controls. Verify the next delivery before removing temporary aliases and relocation material.
 
 Keep unrelated kit releases and delivery repairs on their own schedules.
 

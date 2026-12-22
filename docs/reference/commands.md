@@ -4,15 +4,15 @@ Run every command from the primary games-workspace checkout, or pass its absolut
 
 ## Repository scripts
 
-| Command                   | Runs                             | Use                                                                                                       |
-| ------------------------- | -------------------------------- | --------------------------------------------------------------------------------------------------------- |
-| `npm ci --ignore-scripts` | npm                              | Install the pinned kits with the Node version in `.nvmrc`                                                 |
-| `npm start`               | `workspace-kit start --all`      | [Start or resume](../guides/operations.md#start-and-stop-the-workspace) every session and the root runner |
-| `npm stop`                | `workspace-kit stop --all`       | Stop the workspace                                                                                        |
-| `npm run storage:check`   | `node scripts/storage-check.mjs` | Report [coordination storage](../guides/operations.md#coordination-storage) usage by folder               |
-| `make check`              | `tests/container/check-stock`    | ShellCheck and Markdown lint in isolated containers, locally and in CI                                    |
+| Command                   | Runs                                   | Use                                                                                                                     |
+| ------------------------- | -------------------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
+| `npm ci --ignore-scripts` | npm                                    | Install the pinned kits with the Node version in `.nvmrc`                                                               |
+| `npm start`               | `workspace-kit start --harness claude` | [Start or resume](../guides/operations.md#start-and-stop-the-workspace) every crew's Claude session and the root runner |
+| `npm stop`                | `workspace-kit stop --all`             | Stop the workspace                                                                                                      |
+| `npm run storage:check`   | `node scripts/storage-check.mjs`       | Report [coordination storage](../guides/operations.md#coordination-storage) usage by folder                             |
+| `make check`              | `tests/container/check-stock`          | ShellCheck and Markdown lint in isolated containers, locally and in CI                                                  |
 
-`npm start` and `npm stop` take no addresses: `--all` with an `ADDRESS` is a usage error. [Start and stop the workspace](../guides/operations.md#start-and-stop-the-workspace) covers starting or stopping only some sessions.
+[Start and stop the workspace](../guides/operations.md#start-and-stop-the-workspace) covers starting or stopping only some sessions.
 
 Husky runs lint-staged with Prettier on the host before each commit.
 
@@ -32,4 +32,4 @@ ck() { node "$root/node_modules/@andornaut/coordination-kit/dist/cli.js" --root 
 dk() { node "$root/node_modules/@andornaut/delivery-kit/dist/cli.js" --root "$root" "$@"; }
 ```
 
-This workspace's role [addresses](https://github.com/andornaut/coordination-kit/blob/main/docs/reference/commands.md#addresses) are `games-workspace` for the coordinator, the app ID for a kit (`game-kit`) and `APP/ROLE` for a game role (`ada-the-navigator/tech`). Delivery Kit commands take the game's app ID.
+This workspace's crew [addresses](https://github.com/andornaut/coordination-kit/blob/main/docs/reference/commands.md#addresses) are `games-workspace` for the coordinator, the app ID for a kit (`game-kit`) and `APP/CREW` for a game role (`ada-the-navigator/tech`). Delivery Kit commands take the game's app ID.

@@ -2,16 +2,16 @@
 
 [![Source checks](https://github.com/andornaut/games-workspace/actions/workflows/source.yml/badge.svg)](https://github.com/andornaut/games-workspace/actions/workflows/source.yml)
 
-Games Workspace is the configured workspace that coordinates the roles, shared policies and delivery of Ada the Navigator, Archie and Chibi.
+Games Workspace is the configured workspace that coordinates the crews, shared policies and delivery of Ada the Navigator, Archie and Chibi.
 
 ## Stack
 
 | Layer | Project                                                             | Builds on                                         | Provides                                                              |
 | ----- | ------------------------------------------------------------------- | ------------------------------------------------- | --------------------------------------------------------------------- |
-| **4** | **[Games Workspace](https://github.com/andornaut/games-workspace)** | **Workspace Kit, Delivery Kit, Coordination Kit** | **The games workspace: roles, shared policies and operations**        |
+| **4** | **[Games Workspace](https://github.com/andornaut/games-workspace)** | **Workspace Kit, Delivery Kit, Coordination Kit** | **The games workspace: crews, shared policies and operations**        |
 | 3     | [Workspace Kit](https://github.com/andornaut/workspace-kit)         | Delivery Kit, Coordination Kit                    | Agent sessions in tmux, startup instructions and the runner lifecycle |
 | 2     | [Delivery Kit](https://github.com/andornaut/delivery-kit)           | Coordination Kit                                  | Scheduled, gated delivery of each app                                 |
-| 1     | [Coordination Kit](https://github.com/andornaut/coordination-kit)   | None                                              | Roles, registry, messages, wakes and work records                     |
+| 1     | [Coordination Kit](https://github.com/andornaut/coordination-kit)   | None                                              | Crews, registry, messages, wakes and work items                       |
 
 ## Get started
 
@@ -32,7 +32,7 @@ supports assigning conversations to projects. Codex uses the Games Workspace
 directory for the coordinator and the kit conversations so they appear
 together on mobile. Ada the Navigator, Archie and Chibi each use their own
 checkout for their Art, Gameplay and Tech group. Run repository commands with
-the role's registered checkout as the working directory.
+the crew's registered checkout as the working directory.
 
 From a shell in tmux, run `npm exec -- workspace-kit pick` at the workspace
 root to switch to a verified live conversation in any harness.
@@ -43,8 +43,8 @@ root to switch to a verified live conversation in any harness.
 | ------------------------------------- | ---------------------------------------------------------- |
 | [Guides](docs/guides/README.md)       | Getting started and this workspace's operations            |
 | [Reference](docs/reference/README.md) | Scripts, kit CLI invocation and configuration values       |
-| [Design](docs/design/README.md)       | Roles, authority and the canonical cross-game policies     |
-| [Roles](docs/crews/README.md)         | Role instructions that Workspace Kit sends to each session |
+| [Design](docs/design/README.md)       | Crews, authority and the canonical cross-game policies     |
+| [Crews](docs/crews/README.md)         | Crew instructions that Workspace Kit sends to each session |
 | [Work](docs/work/README.md)           | Coordinator work records (`gc-*`)                          |
 
 <a id="choose-a-setup"></a>

@@ -5,7 +5,7 @@ Start with the [README](../README.md) for the stack, projects and delivery sched
 ## Guides
 
 - [Getting started](guides/getting-started.md): this workspace's setup, registration and adding a game.
-- [Operations](guides/operations.md): delivery, monitoring, storage, sessions, handoffs and conventions.
+- [Operations](guides/operations.md): delivery, monitoring, storage, sessions and conventions.
 
 ## Reference
 
@@ -14,12 +14,12 @@ Start with the [README](../README.md) for the stack, projects and delivery sched
 
 ## Design
 
-- [Architecture](design/architecture.md): roles, work flow, authority and where state lives.
+- [Architecture](design/architecture.md): crews, work flow, authority and where state lives.
 - [Cross-game policies](design/game-policies.md): the canonical shared product and development rules.
 
-## Roles
+## Crews
 
-- [Role instructions](crews/README.md): each role's responsibilities, boundaries, handoffs and tools.
+- [Crew instructions](crews/README.md): each crew's responsibilities, boundaries, handoffs and tools.
 
 ## Work
 

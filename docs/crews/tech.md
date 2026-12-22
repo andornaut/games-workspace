@@ -19,7 +19,7 @@ Tech in each game (Ada the Navigator, Archie and Chibi) owns game implementation
 
 ## Tools
 
-- Required: repository edits within the ownership map; Git, inspecting exact revisions and preserving worktrees and uncommitted work; role messaging (`msg send`, `inbox`, `show`, `close`) through the coordinator-installed CLI.
+- Required: repository edits within the ownership map; Git, inspecting exact revisions and preserving worktrees and uncommitted work; crew messaging (`msg send`, `inbox`, `show`, `close`) through the coordinator-installed CLI.
 - When needed: browser (actual behavior and task-relevant visual evidence); isolated checks (containers under current resource limits); delivery observation (existing gate, CI, publication and deployment evidence, triggering no departures); image inspection (actual images and screenshots against approved visual requirements).
 
 ## References
