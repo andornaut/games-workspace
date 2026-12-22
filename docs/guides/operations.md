@@ -1,12 +1,12 @@
 # Operations
 
-Day-to-day operation of this workspace. [Commands](../reference/commands.md) defines `ck` and `dk`, and [Architecture](../design/architecture.md) defines ownership and state. Each kit's operations guide covers its own procedures: [Workspace Kit](https://github.com/andornaut/workspace-kit/blob/main/docs/guides/operations.md), [Delivery Kit](https://github.com/andornaut/delivery-kit/blob/main/docs/guides/operations.md) and [Coordination Kit](https://github.com/andornaut/coordination-kit/blob/main/docs/guides/operations.md).
+Day-to-day operation of this workspace. [Getting started](getting-started.md#install) says how kit commands run, [Architecture](../design/architecture.md) defines ownership and state. Each kit's operations guide covers its own procedures: [Workspace Kit](https://github.com/andornaut/workspace-kit/blob/main/docs/guides/operations.md), [Delivery Kit](https://github.com/andornaut/delivery-kit/blob/main/docs/guides/operations.md) and [Coordination Kit](https://github.com/andornaut/coordination-kit/blob/main/docs/guides/operations.md).
 
 ## Delivery
 
 The [development and delivery policy](../design/game-policies.md#development-and-delivery) defines integration and release eligibility. The [work lifecycle](../design/game-policies.md#work-lifecycle) records progress, evidence and acceptance.
 
-1. Art and Gameplay hand Tech an exact branch and commit. Tech reviews it and merges it into the game's local `main` once its tests pass. Kit owners integrate their approved work the same way. The integrating owner handles [task branch cleanup](#task-branch-cleanup) as part of landing.
+1. Art and Gameplay hand Tech an exact branch and commit. Tech reviews it and merges it into the game's local `main` once its tests pass. Kit owners integrate their approved work the same way. The integrating owner removes the branch and worktree as part of landing.
 2. One root Delivery Kit runner delivers every game on the schedule in the [README](../../README.md#delivery). The operational owner can submit a user-authorized ad hoc delivery to the same runner.
 3. GitHub Actions builds each delivered commit and deploys it to Cloudflare. Delivery Kit's [runner reference](https://github.com/andornaut/delivery-kit/blob/main/docs/reference/runner.md#deliveries) defines the gate, push, CI watch and documentation-only path.
 4. Failures are fixed forward with a new change on `main`. Failed trees are never retried unchanged, and nothing is reverted.
@@ -24,13 +24,13 @@ The game's operational owner pauses, resumes and submits ad hoc deliveries with 
 Use Workspace Kit's [package-set procedure](https://github.com/andornaut/workspace-kit/blob/main/docs/guides/operations.md#change-the-package-set) for a new Coordination Kit, Delivery Kit or Workspace Kit release, a `delivery-kit.json` change and any intentional runner replacement. In this workspace:
 
 - The [operational owner](../design/architecture.md#ownership-and-authority) runs the window and records the pins, delivery controls, schedules, pending decisions and holds.
-- Change the pins together, in one window. Stop only the runner with `dk runner stop`, which waits until every game is idle; `npm stop` also exits every frontend, including the coordinator running the window.
+- Change the pins together, in one window. Stop only the runner with Delivery Kit's `runner stop`, which waits until every game is idle; `npm stop` also exits every frontend, including the coordinator running the window.
 - Install with `npm ci --ignore-scripts` and the `.nvmrc` Node version, then restart with `npm start`.
 - Preserve the desired delivery control and schedule, and verify the next normal deliveries.
 
 ## Monitoring
 
-Review on inbox notices, owner updates and explicit review requests. Use `dk status` and the exact CI or deployment receipt for routine results. Treat delivery failures, unexpected skips, unresolved work and decisions as action items. Lead reports with user decisions, fresh failures, overdue waits and each owner's next action, and group repeated visibility limits by cause.
+Review on inbox notices, owner updates and explicit review requests. Use Delivery Kit's `status` and the exact CI or deployment receipt for routine results. Treat delivery failures, unexpected skips, unresolved work and decisions as action items. Lead reports with user decisions, fresh failures, overdue waits and each owner's next action, and group repeated visibility limits by cause.
 
 ### Reconciliation evidence
 
@@ -79,7 +79,7 @@ Every build input belongs in the repository or an immutable published dependency
 
 ## Sessions
 
-Each role is a Coordination Kit crew. Its sessions run in their app's primary checkout on the default branch; the three crews of a game share its checkout. A crew edits there only to integrate (fast-forward) and for bookkeeping; all other changes happen in [worker worktrees](#start-a-task-in-a-worktree).
+Each role is a Coordination Kit crew. Its sessions run in their app's primary checkout on the default branch; the three crews of a game share its checkout. A crew edits there only to integrate (fast-forward) and for bookkeeping; all other changes happen in [worker worktrees](../design/game-policies.md#worktree-location).
 
 - Workspace Kit [names each session](https://github.com/andornaut/workspace-kit/blob/main/docs/design/architecture.md#session-names): a crew's first session is its app's `short` plus the role (`ada-tech`, `archie-art`, `chibi-gameplay`), or the app ID for a kit or the coordinator; later ones add a number (`ada-tech-2`). The name is the conversation title and the window in tmux session `claude-games` or `codex-games`.
 - Moving windows preserves processes and does not activate a session.
@@ -92,51 +92,15 @@ To change harness, run `workspace-kit start CREW --harness OTHER`, then `workspa
 
 ### Resume a role
 
-A session keeps no checkpoint file. At startup it rebuilds its state from three records:
-
-1. `git worktree list` in its repository: each worker worktree is `<repo>/.worktrees/<work-id>` on branch `<work-id>`.
-2. `ck work list`: the open work items of every app, with owner, milestone and block; it takes those of its crew with `ck work take`. An item of a running session stays with that session.
-3. `ck status ADDRESS`: its pending questions, active holds and unread messages.
-
-Record a wait on another crew with `ck work block WORK --reason TEXT --owner ADDRESS` and clear it with `ck work unblock WORK`. A branch with no open work item becomes a work item or is deleted after the [task branch cleanup](#task-branch-cleanup) checks.
+A session keeps no checkpoint file: it rebuilds its state from `git worktree list` and Coordination Kit's `work list` and `status` ([work files](https://github.com/andornaut/coordination-kit/blob/main/docs/reference/work-files.md)).
 
 ## Rename the coordinator
 
-A display-name change updates the conversation and project labels, skills and documentation (tmux window names come from the app's `short` or ID), keeps the registry ID and checkout path, and needs no outage.
-
-To change the coordinator's app ID, follow Coordination Kit's [rename procedure](https://github.com/andornaut/coordination-kit/blob/main/docs/guides/operations.md#rename-an-app-or-a-crew), then rename the coordinator's instructions, `docs/crews/games-workspace.md`, to the new ID.
-
-To rename the repository and checkout, prepare everything before opening one maintenance window:
-
-1. Confirm the destination names and paths. Inventory the registered crews, active workers, launch roots, Git remote, delivery recipients and absolute references to the checkout. Record the registry revision, journal head and runner controls, and confirm custody with the current owner or operator.
-2. Rehearse the checkout move on a disposable copy. Verify access to the same journal, originals, work, holds and pending decisions. Kit state in `.coordination-kit/`, `.delivery-kit/` and `.workspace-kit/` moves with the checkout. If the public address changes too, rehearse both together. Qualify the reversal before booking the outage.
-3. At the window, quiesce the affected writers, preserve pending prompts and drafts, and drain and stop the root runner. Verify that the processes and locks are gone, and leave unrelated applications and shared infrastructure running. When an approved pause affects a shared Codex endpoint, use the ephemeral Remote Control operation on the pinned server instance, verify that unrelated sessions keep local access, and restore and verify Remote Control before closing the window.
-4. Move the checkout with writers stopped through destination verification. If a check fails, restore the original checkout with the rehearsed procedure. After the move, keep writers fenced and recover at the new checkout.
-5. Rename the GitHub repository if in scope and update the remote and absolute launch references. Start the same registered crews and the root runner from the verified paths. Check pending records, session identities, runner locks, schedules and delivery controls. Verify the next delivery before removing temporary aliases and relocation material.
-
-Keep unrelated kit releases and delivery repairs on their own schedules.
+Follow Coordination Kit's [rename procedure](https://github.com/andornaut/coordination-kit/blob/main/docs/guides/operations.md#rename-an-app-or-a-crew), and rename `docs/crews/games-workspace.md` to the new ID.
 
 ## Conventions
 
+- `make check` runs ShellCheck and Markdown lint in isolated containers. Husky runs lint-staged with Prettier before each commit.
 - Test suites and harnesses run in isolated containers with only the project checkout and scratch writable. Preserve per-job CPU, memory and worker caps.
 - Tooling runs through a CLI or an imported Node module. Shell is limited to thin build wrappers, and there is no Python.
 - Store project file references, including attachment paths, relative to their owning checkout, and resolve them against that checkout where an interface needs an absolute path.
-- Follow the [worktree location policy](../design/game-policies.md#worktree-location) for worker checkouts on both harnesses.
-
-### Start a task in a worktree
-
-From the owning repository's primary checkout, create the worker branch, named after the work ID, from the default branch and give the worker the explicit checkout path.
-
-```sh
-git worktree add -b gc-0123 .worktrees/gc-0123 main
-```
-
-Start an interactive worker as a local Claude Code or Codex session in that directory. Claude Code's and Codex's `--worktree` options and Codex's desktop Worktree mode create harness-managed checkouts under their own roots instead.
-
-### Task branch cleanup
-
-- Delete a merged local task branch after verifying its tip is an ancestor of local `main`. Preserve `main`.
-- For rebased or squashed work, use the recorded integration and verify that no unique changes would be lost before deleting the branch.
-- Before removing a task worktree, verify that it is clean, its essential evidence has a durable reference, its owner has released it and no consumer still uses it. Record an owner and reason for any deferred cleanup.
-- Check integration against published `main` before deleting a merged GitHub task branch. Preserve protected branches and any branch used by an open pull request.
-- Follow the [resource cleanup policy](../design/game-policies.md#resource-cleanup) for abandoned worktrees and branches, evidence retention and recovery archives.

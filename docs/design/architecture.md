@@ -1,6 +1,6 @@
 # Architecture
 
-Games Workspace configures Workspace Kit, Delivery Kit and Coordination Kit (the [stack](../../README.md#stack)) for Ada the Navigator, Archie and Chibi. Each kit documents its own design: [Workspace Kit](https://github.com/andornaut/workspace-kit/blob/main/docs/design/architecture.md), [Delivery Kit](https://github.com/andornaut/delivery-kit/blob/main/docs/design/architecture.md) and [Coordination Kit](https://github.com/andornaut/coordination-kit/blob/main/docs/design/architecture.md).
+Games Workspace configures Workspace Kit, Delivery Kit and Coordination Kit for Ada the Navigator, Archie and Chibi. Each kit documents its own design: [Workspace Kit](https://github.com/andornaut/workspace-kit/blob/main/docs/design/architecture.md), [Delivery Kit](https://github.com/andornaut/delivery-kit/blob/main/docs/design/architecture.md) and [Coordination Kit](https://github.com/andornaut/coordination-kit/blob/main/docs/design/architecture.md).
 
 ## Responsibility boundaries
 
@@ -49,9 +49,9 @@ Games Workspace tracks this instance's configuration, kit pins, crew instruction
 
 | Path in this checkout                                   | Tracked | Contents                                                                                                                        |
 | ------------------------------------------------------- | ------- | ------------------------------------------------------------------------------------------------------------------------------- |
-| `coordination-kit.json`, `workspace-kit.json`, `.nvmrc` | yes     | [Configuration](../reference/configuration.md)                                                                                  |
+| `coordination-kit.json`, `workspace-kit.json`, `.nvmrc` | yes     | Workspace configuration                                                                                                         |
 | `package.json`, `package-lock.json`                     | yes     | The pinned Coordination Kit, Delivery Kit and Workspace Kit releases                                                            |
-| `docs/`                                                 | yes     | Guides, reference, design, shared policy, crew instructions and work records                                                    |
+| `docs/`                                                 | yes     | Guides, design, shared policy, crew instructions and work records                                                               |
 | `scripts/`, `tests/container/`, `Makefile`              | yes     | The storage check and the isolated `make check` wrappers                                                                        |
 | `.agents/skills/`, `.claude/skills`                     | yes     | The game-create skill and the Claude Code link                                                                                  |
 | `.github/`                                              | yes     | Source check and AI attribution workflows, Dependabot configuration                                                             |

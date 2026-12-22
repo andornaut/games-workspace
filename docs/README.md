@@ -1,16 +1,11 @@
 # Games Workspace documentation
 
-Start with the [README](../README.md) for the stack, projects and delivery schedule. Each kit documents its own commands, configuration and protocols.
+Start with the [README](../README.md) for the projects and delivery schedule. Each kit documents its own commands, configuration and protocols.
 
 ## Guides
 
 - [Getting started](guides/getting-started.md): this workspace's setup, registration and adding a game.
 - [Operations](guides/operations.md): delivery, monitoring, storage, sessions and conventions.
-
-## Reference
-
-- [Commands](reference/commands.md): the npm scripts and how roles run the pinned kit CLIs.
-- [Configuration](reference/configuration.md): this workspace's configuration values.
 
 ## Design
 

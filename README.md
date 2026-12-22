@@ -2,16 +2,19 @@
 
 [![Source checks](https://github.com/andornaut/games-workspace/actions/workflows/source.yml/badge.svg)](https://github.com/andornaut/games-workspace/actions/workflows/source.yml)
 
-Games Workspace is the configured workspace that coordinates the crews, shared policies and delivery of Ada the Navigator, Archie and Chibi.
+Games Workspace is the configured workspace that coordinates the crews, shared policies and delivery of Ada the Navigator, Archie and Chibi. It runs on [Workspace Kit](https://github.com/andornaut/workspace-kit), [Delivery Kit](https://github.com/andornaut/delivery-kit) and [Coordination Kit](https://github.com/andornaut/coordination-kit).
 
-## Stack
+<a id="choose-a-setup"></a>
 
-| Layer | Project                                                             | Builds on                                         | Provides                                                              |
-| ----- | ------------------------------------------------------------------- | ------------------------------------------------- | --------------------------------------------------------------------- |
-| **4** | **[Games Workspace](https://github.com/andornaut/games-workspace)** | **Workspace Kit, Delivery Kit, Coordination Kit** | **The games workspace: crews, shared policies and operations**        |
-| 3     | [Workspace Kit](https://github.com/andornaut/workspace-kit)         | Delivery Kit, Coordination Kit                    | Agent sessions in tmux, startup instructions and the runner lifecycle |
-| 2     | [Delivery Kit](https://github.com/andornaut/delivery-kit)           | Coordination Kit                                  | Scheduled, gated delivery of each app                                 |
-| 1     | [Coordination Kit](https://github.com/andornaut/coordination-kit)   | None                                              | Crews, registry, messages, wakes and work items                       |
+## Projects
+
+| Project                                                             | Kind    | Contents                                                     |
+| ------------------------------------------------------------------- | ------- | ------------------------------------------------------------ |
+| [Ada the Navigator](https://github.com/andornaut/ada-the-navigator) | Game    | Source, design, build and CI workflow                        |
+| [Archie](https://github.com/andornaut/archies-dog-walks)            | Game    | Source, design, build and CI workflow                        |
+| [Chibi](https://github.com/andornaut/chibis-way-home)               | Game    | Source, design, build and CI workflow                        |
+| [Game Kit](https://github.com/andornaut/game-kit)                   | Library | Shared TypeScript runtime, input, UI, layout and Phaser code |
+| [Art Kit](https://github.com/andornaut/art-kit)                     | Library | Build-time raster, frame, font and Aseprite asset tools      |
 
 ## Get started
 
@@ -28,25 +31,12 @@ npm stop
 
 ## Documentation
 
-| Section                               | Contents                                                   |
-| ------------------------------------- | ---------------------------------------------------------- |
-| [Guides](docs/guides/README.md)       | Getting started and this workspace's operations            |
-| [Reference](docs/reference/README.md) | Scripts, kit CLI invocation and configuration values       |
-| [Design](docs/design/README.md)       | Crews, authority and the canonical cross-game policies     |
-| [Crews](docs/crews/README.md)         | Crew instructions that Workspace Kit sends to each session |
-| [Work](docs/work/README.md)           | Coordinator work records (`gc-*`)                          |
-
-<a id="choose-a-setup"></a>
-
-## Projects
-
-| Project                                                             | Kind    | Contents                                                     |
-| ------------------------------------------------------------------- | ------- | ------------------------------------------------------------ |
-| [Ada the Navigator](https://github.com/andornaut/ada-the-navigator) | Game    | Source, design, build and CI workflow                        |
-| [Archie](https://github.com/andornaut/archies-dog-walks)            | Game    | Source, design, build and CI workflow                        |
-| [Chibi](https://github.com/andornaut/chibis-way-home)               | Game    | Source, design, build and CI workflow                        |
-| [Game Kit](https://github.com/andornaut/game-kit)                   | Library | Shared TypeScript runtime, input, UI, layout and Phaser code |
-| [Art Kit](https://github.com/andornaut/art-kit)                     | Library | Build-time raster, frame, font and Aseprite asset tools      |
+| Section                         | Contents                                                   |
+| ------------------------------- | ---------------------------------------------------------- |
+| [Guides](docs/guides/README.md) | Getting started and this workspace's operations            |
+| [Design](docs/design/README.md) | Crews, authority and the canonical cross-game policies     |
+| [Crews](docs/crews/README.md)   | Crew instructions that Workspace Kit sends to each session |
+| [Work](docs/work/README.md)     | Coordinator work records (`gc-*`)                          |
 
 ## Delivery
 

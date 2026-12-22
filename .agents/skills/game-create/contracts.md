@@ -20,4 +20,4 @@ Follow [add a game](../../../docs/guides/getting-started.md#add-a-game). In addi
 
 ## Sessions
 
-`wk start APP/CREW --harness HARNESS` creates the crew's conversation, joins it to the crew, launches it in its `<short>-<role>` window and sends its startup instructions. Never create or register a conversation by hand. On `directory-not-trusted`, ask the user before running the reported `--trust` command. A blocked or missing harness capability blocks creation; it does not authorize another daemon. Verify each session with `wk status`; rerunning `start` changes nothing for a running session.
+Workspace Kit's `start APP/CREW --harness HARNESS` creates the crew's conversation, joins it to the crew, launches it in its `<short>-<role>` window and sends its startup instructions. Never create or register a conversation by hand. On `directory-not-trusted`, ask the user before running the reported `--trust` command. A blocked or missing harness capability blocks creation; it does not authorize another daemon. Verify each session with `status`; rerunning `start` changes nothing for a running session.
