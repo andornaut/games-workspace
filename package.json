@@ -8,7 +8,7 @@
     "storage:check": "node scripts/storage-check.mjs"
   },
   "devDependencies": {
-    "@andornaut/coordination-kit": "https://github.com/andornaut/coordination-kit/releases/download/v28.0.0/coordination-kit-28.0.0.tgz",
+    "@andornaut/coordination-kit": "https://github.com/andornaut/coordination-kit/releases/download/v28.0.1/coordination-kit-28.0.1.tgz",
     "@andornaut/delivery-kit": "https://github.com/andornaut/delivery-kit/releases/download/v28.0.0/delivery-kit-28.0.0.tgz",
     "@andornaut/workspace-kit": "https://github.com/andornaut/workspace-kit/releases/download/v7.0.0/workspace-kit-7.0.0.tgz",
     "husky": "^9.1.7",

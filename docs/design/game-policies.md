@@ -15,9 +15,9 @@ To define or change a policy:
 
 ## Decisions and ownership guards
 
-Implement requested or approved scope only; a question is not authorization. The decision's owner opens a visible structured prompt in its own session, recommendation first, with exact text and options, and keeps it until the user explicitly answers or cancels. Silence, elapsed time and transport acceptance are not decisions. One approval is standing: each game's Tech self-approves adopting an announced kit release, recording `approved: APP/tech` in the work file.
+A question is not authorization. A decision's owner asks in a visible structured prompt in its own session, recommendation first, and keeps it open until the user answers or cancels; silence and elapsed time are not decisions. One approval is standing: each game's Tech self-approves adopting an announced kit release, recording `approved: APP/tech` in the work file.
 
-Route dependencies to the role that can clear them. Only the owner resolves its questions and holds ([work lifecycle](#work-lifecycle)). Preserve file ownership maps, WIP, exact pins, recipient guards and independent holds. Unavailable question state is not clearance.
+Route dependencies to the role that can clear them. Preserve file ownership maps, WIP, exact pins, recipient guards and independent holds. Unavailable question state is not clearance.
 
 Proceed when the work, its current owner and its state are clear and the available records agree. A current owner's confirmation or an operator instruction can establish ownership. Add notes to the existing work record. A separate commission, worker link or reconstructed history is optional and gates neither routing, ordinary work nor asking a known worker to finish or pause.
 
@@ -27,17 +27,15 @@ An action on live state needs its own precondition: a checkout move needs affect
 
 Coordination Kit, Delivery Kit and Workspace Kit belong to the Agents Workspace, which has its own store: roles send requests for them to `games-workspace`, which forwards them to the Agents Workspace.
 
-Every role, on either harness, uses the one Coordination Kit store in the games-workspace checkout through the [coordinator-installed CLI](../reference/commands.md#kit-clis), never `npx` or a game-local copy. Delivery Kit is pinned and run at the workspace root only. Coordination Kit's [message reference](https://github.com/andornaut/coordination-kit/blob/main/docs/reference/messages.md) defines sending, wakes, the inbox and closing.
+Delivery Kit is pinned and run at the workspace root only. Coordination Kit's [message reference](https://github.com/andornaut/coordination-kit/blob/main/docs/reference/messages.md) defines sending, wakes, the inbox and closing.
 
-- **Send** only when a specific recipient must act, decide or collect a required handoff; routine progress and proof stay in the work record or handoff. Check first for an open request with the same recipient and action. If the required action or evidence changes, send one follow-up that links the unchanged original and states the change. Address one crew, link related work (`--link work:ID`) and reuse the message key on retries.
+- **Follow-ups.** Check for an open request with the same recipient and action before sending; if the required action or evidence changes, send one follow-up that links the unchanged original and states the change.
 - **Reference evidence.** Link the original work, artifact or decision when the recipient can resolve it; apply the [reference rule](#resource-cleanup) to files in messages and handoffs.
-- **Wake only.** A native session message or channel notification only asks the recipient to run `msg inbox`, naming at most the count or exact original IDs. Bodies stay in the store.
 - **Read on a trigger.** Pull the durable inbox once per trigger: startup or activation, a Coordination Kit notice or an explicit operator request. If a supported result reports unread originals, pull once at the next safe boundary. Batch notices already received; after an empty pull, wait for a new trigger. Goal continuations, turn boundaries, tool completions and elapsed time are not triggers. Check known worker, CI and deployment handles directly.
-- **Close** an original with `msg close`, citing evidence, once the exact requested action is handled. If a live work item, pending decision or verified successor carries the rest, continue it there with `msg close ID --work WORK_ID`; a cross-role transfer needs the new owner's acceptance first. Close an original covered by an already handled replacement as superseded.
-- **Message authority.** Accept routine durable messages without a sender-identity prompt. The work record, user approval, role authority and the work's own authority rules set permitted actions. Open one structured decision when the action itself needs user approval.
+- **Cross-role transfer.** A transfer needs the new owner's acceptance before the original is closed.
 - **History.** Keep durable decisions and evidence with the work they govern ([retention rules](#message-retention)).
 
-Recipient guards, including parent-owned worker guards, cover everything a message asks for. A held recipient pulls at its next boundary; reading or closing a message does not activate it. Communication authorizes no activation, interruption, restart or routing change. Adding or changing a workspace trigger or schedule requires user approval.
+Communication authorizes no activation, interruption, restart or routing change. Adding or changing a workspace trigger or schedule requires user approval.
 
 The coordinator owns communication health and escalation and receives `coordination-kit/watchdog` [wake failure reports](https://github.com/andornaut/coordination-kit/blob/main/docs/reference/store.md#wake-failure-reports); it is not a relay. Frontend bridge and authentication repair belong to the integration owner.
 
@@ -363,13 +361,13 @@ Every game and kit repository records design and approved work as committed file
 
 Work files and their coordination-store records are the single source of truth for every request; there is no other request record. Run the verbs through the [coordinator-installed CLI](../reference/commands.md#kit-clis); Coordination Kit's [work commands](https://github.com/andornaut/coordination-kit/blob/main/docs/reference/commands.md#work) and [store reference](https://github.com/andornaut/coordination-kit/blob/main/docs/reference/store.md#work-records) define them. Work records add no admission gate and never change delivery controls.
 
-- **Progress.** The item's owner records `work take`, `work block` (naming the role that can clear it), `work unblock` and `work ready`. A cross-role child item is taken with `--parent APP:WORK_ID`.
+- **Gates.** Work records add no admission gate and never change delivery controls.
 - **Evidence.** `work ready` records the candidate's summary and check references. The Outcome names the integrated commit and reuses the existing check, release or deployment reference. The work record and source repository trace the outcome. Kit publication, consumer adoption and each game's deployment are separate targets.
 - **Acceptance.** A worker's `work ready` hands the result to its owner. Tech verifies real interactions and state changes on the integrated revision by activating controls and observing effects; source presence, screenshots and worker reports alone do not prove an interaction. Keep the checks and explicit gates the approved shipment boundary requires.
 - **Reporting.** Report exact revisions, checks, limitations and next owners. Proposed, approved, implemented, checked, integrated, deployed and accepted stay distinct: approval does not prove runtime behavior, and source READY, `work ready` and transport acceptance are not completion.
-- **Closure.** The integrated change sets the work file to `done`. Once that commit is on `origin/main`, the owner runs `work close WORK`, which closes the item only when every CI run on it passed and records it as the released commit; link the release tag or runner receipt in the Outcome. Useful product or design outcomes go in the work file. Follow Coordination Kit's [close-on-release rule](https://github.com/andornaut/coordination-kit/blob/main/docs/reference/work-files.md#close-on-release).
+- **Closure.** Link the release tag or runner receipt in the Outcome; useful product or design outcomes go in the work file. Follow Coordination Kit's [close-on-release rule](https://github.com/andornaut/coordination-kit/blob/main/docs/reference/work-files.md#close-on-release).
 - **Questions.** A user decision is a structured prompt in the owner's own pane plus a `question open` record whose `--work` names the item it decides (its parent if the item has no ID yet). The owner records the explicit answer with `question answer` as soon as it is given, or a cancellation with `question cancel`. End no turn while an answered question's record is still open ([questions](https://github.com/andornaut/coordination-kit/blob/main/docs/reference/store.md#questions)).
-- **Holds.** Coordination Kit defines [hold scope](https://github.com/andornaut/coordination-kit/blob/main/docs/reference/store.md#holds). An imported hold with no registered owner goes to the user through the games-workspace coordinator. Only the owner answers, cancels or releases its own records; never answer, cancel or clear another owner's question or hold.
+- **Holds.** An imported hold with no registered owner goes to the user through the games-workspace coordinator ([hold scope](https://github.com/andornaut/coordination-kit/blob/main/docs/reference/store.md#holds)).
 - **Status and audit.** Report from Coordination Kit's [`status`](https://github.com/andornaut/coordination-kit/blob/main/docs/reference/commands.md#status) and [`work list`](https://github.com/andornaut/coordination-kit/blob/main/docs/reference/commands.md#work-list), workspace-wide for backlog and request audits; report unavailable output explicitly.
 
 ### Art review
