@@ -36,10 +36,6 @@
     "games-workspace": {
       "short": "games",
       "path": "."
-    },
-    "workspace-kit": {
-      "short": "ws-kit",
-      "path": "../workspace-kit"
     }
   }
 }
