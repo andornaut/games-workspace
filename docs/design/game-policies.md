@@ -4,7 +4,7 @@ These policies apply to every current and future game. Game-specific rules and e
 
 ## Ownership and communication
 
-The games-workspace coordinator owns cross-game policy coordination, documentation and communication. Shared principles live here, game-specific specifications with their game. Each repository's documentation is the source of truth for its current specifications. The [work lifecycle](#work-lifecycle) records progress, evidence, questions and holds.
+The games-workspace coordinator owns cross-game policy coordination, documentation and communication. Shared principles live here, game-specific specifications with their game. Each repository's documentation is the source of truth for its current specifications.
 
 To define or change a policy:
 
@@ -15,48 +15,21 @@ To define or change a policy:
 
 ## Decisions and ownership guards
 
-A question is not authorization. A decision's owner asks in a visible structured prompt in its own session, recommendation first, and keeps it open until the user answers or cancels; silence and elapsed time are not decisions. One approval is standing: each game's Tech self-approves adopting an announced kit release, recording `approved: APP/tech` in the work file.
+One approval is standing: each game's Tech self-approves adopting an announced kit release, recording `approved: APP/tech` in the work file.
 
 Route dependencies to the role that can clear them. Preserve file ownership maps, WIP, exact pins, recipient guards and independent holds. Unavailable question state is not clearance.
 
-Proceed when the work, its current owner and its state are clear and the available records agree. A current owner's confirmation or an operator instruction can establish ownership. Add notes to the existing work record. A separate commission, worker link or reconstructed history is optional and gates neither routing, ordinary work nor asking a known worker to finish or pause.
-
-An action on live state needs its own precondition: a checkout move needs affected writers stopped and delivery drained; a transfer, the owner's release and the recipient's acceptance; a native queue action, a supported binding. Ownership evidence says whom to ask; current runtime evidence says whether the action is ready.
+An action on live state needs its own precondition: a checkout move needs affected writers stopped and delivery drained; a transfer, the owner's release and the recipient's acceptance; a native queue action, a supported binding.
 
 ## Communication
 
-Coordination Kit, Delivery Kit and Workspace Kit belong to the Agents Workspace, which has its own store: roles send requests for them to `games-workspace`, which forwards them to the Agents Workspace.
-
-Delivery Kit is pinned and run at the workspace root only. Coordination Kit's [message reference](https://github.com/andornaut/coordination-kit/blob/main/docs/reference/messages.md) defines sending, wakes, the inbox and closing.
-
-- **Follow-ups.** Check for an open request with the same recipient and action before sending; if the required action or evidence changes, send one follow-up that links the unchanged original and states the change.
-- **Reference evidence.** Link the original work, artifact or decision when the recipient can resolve it; apply the [reference rule](#resource-cleanup) to files in messages and handoffs.
-- **Read on a trigger.** Pull the durable inbox once per trigger: startup or activation, a Coordination Kit notice or an explicit operator request. If a supported result reports unread originals, pull once at the next safe boundary. Batch notices already received; after an empty pull, wait for a new trigger. Goal continuations, turn boundaries, tool completions and elapsed time are not triggers. Check known worker, CI and deployment handles directly.
-- **Cross-role transfer.** A transfer needs the new owner's acceptance before the original is closed.
-- **History.** Keep durable decisions and evidence with the work they govern ([retention rules](#message-retention)).
+Coordination Kit, Delivery Kit and Workspace Kit belong to the Agents Workspace; send kit requests there with `msg send --workspace /home/andornaut/src/github.com/andornaut/agents-workspace --to CREW`. Delivery Kit is pinned and run at the workspace root only.
 
 Communication authorizes no activation, interruption, restart or routing change. Adding or changing a workspace trigger or schedule requires user approval.
 
 The coordinator owns communication health and escalation and receives `coordination-kit/watchdog` [wake failure reports](https://github.com/andornaut/coordination-kit/blob/main/docs/reference/store.md#wake-failure-reports); it is not a relay. Frontend bridge and authentication repair belong to the integration owner.
 
-Every role handles incoming notices, including wake failure reports, at existing inbox boundaries under the [review procedure](../guides/operations.md#monitoring), sends one escalation per owner with exact IDs and required actions, carries it forward until the blocker, owner or action changes, and tracks unresolved work on the original or its verified successor.
-
-### Message retention
-
-A message follows the rule for what its recipient must do; a status note that requests action or holds the sole evidence of a decision follows that work or decision.
-
-| Class                                           | Retention                                                                                                                                                                                                                                     |
-| ----------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Status query, factual reply or routine notice   | Answer from current records; discard a queued body after use. Generated review prose may expire once its dispositions are recorded.                                                                                                           |
-| Request, handoff or other transaction           | Keep the body while action, delivery reconciliation or verification needs it; once handled, discard it after recording lasting evidence.                                                                                                      |
-| Superseded message                              | Once the recipient verifies the successor covers the remaining intent, move evidence still in use to a verified durable record and discard the body, regardless of age or recent-history windows. Links resolve through IDs and dispositions. |
-| Decision, approval, design or material evidence | Keep the authoritative fact and provenance with the owning work or decision, then apply the matching rule above.                                                                                                                              |
-
-Preserve unresolved questions, holds, open originals and ambiguous delivery. Once queues drain and routine pruning runs, the target is zero message bodies without a live dependency, keeping only metadata that resolves an ID or deduplicates a retry. Routine cleanup keeps a compact receipt and discards eligible closed metadata without backup or restore. `store prune` runs under standing approval. See the [coordination storage budget](../guides/operations.md#coordination-storage).
-
-## Session startup
-
-Every interactive owner (game roles, kits and the coordinator) starts in its managed tmux session and window per the [session layout](../guides/operations.md#sessions). Preserve existing owners' identities, processes, working directories, worktrees, WIP, providers and questions; this rule never duplicates owners, changes ownership or makes regrouping activation. Backend workers stay parent-managed; do not create interactive frontends solely for this policy.
+`store prune` runs under standing approval. See the [coordination storage budget](../guides/operations.md#coordination-storage).
 
 ## Development and delivery
 
@@ -344,46 +317,34 @@ Every game maps its source directories onto these bands, lowest first, keeping a
 
 ## Design and work files
 
-Every game and kit repository records design and approved work as committed files.
-
 - The root README is a short project summary with documentation links. `docs/README.md` is the only file directly under `docs/` and explains and links the subfolders in use; each subfolder has a README describing its contents and how to find them.
 - Choose design topics that fit the repository. Each current requirement and its rationale has one authoritative place under `docs/design/` or in a clearly linked guide.
-- Every user request is `docs/work/<id>.md`, approved or not, in Coordination Kit's [work-file format](https://github.com/andornaut/coordination-kit/blob/main/docs/reference/work-files.md), `proposed` until the user approves it.
-- Live progress (started, blocked, ready, released commit, retained items) is coordination-store records written by the [work lifecycle](#work-lifecycle) verbs, not work-file content. The work file's `status` records `done`, `cancelled` or `superseded`.
-- Approved scope changes only on `main`. Approval commits the work-file stub (`work new`) on `main`, which claims the ID; `crew` names the crew in an app with several crews. Workers edit only their own work file and the design prose shipping with their feature.
-- A changed or reverted decision is a new work item with `supersedes`; never rewrite a finished item's outcome.
+- A user request is a `docs/work/<id>.md` work file, `proposed` until the user approves it.
 - Work files are public: short approval references such as "user, 2026-11-18, option b"; never session IDs, hostnames or quoted conversation.
-- Stable `rule-` anchors mark consequential requirements ([audit a requirement](https://github.com/andornaut/coordination-kit/blob/main/docs/guides/project-documentation.md#audit-a-requirement)).
 - Condense old history only on request, preserving work paths, front matter, decision lines, referenced headings and a link to the original Git revision; verify open work, retained evidence and live links stay accessible.
 - Docs-only changes run only the attribution and lint checks. CI's first job detects changed paths, lint always runs and heavier jobs are skipped by condition; games never serve or package `docs/`.
 
 ## Work lifecycle
 
-Work files and their coordination-store records are the single source of truth for every request; there is no other request record. Run the verbs through the [coordinator-installed CLI](../reference/commands.md#kit-clis); Coordination Kit's [work commands](https://github.com/andornaut/coordination-kit/blob/main/docs/reference/commands.md#work) and [store reference](https://github.com/andornaut/coordination-kit/blob/main/docs/reference/store.md#work-records) define them. Work records add no admission gate and never change delivery controls.
+Work records add no admission gate and never change delivery controls.
 
-- **Gates.** Work records add no admission gate and never change delivery controls.
-- **Evidence.** `work ready` records the candidate's summary and check references. The Outcome names the integrated commit and reuses the existing check, release or deployment reference. The work record and source repository trace the outcome. Kit publication, consumer adoption and each game's deployment are separate targets.
-- **Acceptance.** A worker's `work ready` hands the result to its owner. Tech verifies real interactions and state changes on the integrated revision by activating controls and observing effects; source presence, screenshots and worker reports alone do not prove an interaction. Keep the checks and explicit gates the approved shipment boundary requires.
-- **Reporting.** Report exact revisions, checks, limitations and next owners. Proposed, approved, implemented, checked, integrated, deployed and accepted stay distinct: approval does not prove runtime behavior, and source READY, `work ready` and transport acceptance are not completion.
-- **Closure.** Link the release tag or runner receipt in the Outcome; useful product or design outcomes go in the work file. Follow Coordination Kit's [close-on-release rule](https://github.com/andornaut/coordination-kit/blob/main/docs/reference/work-files.md#close-on-release).
-- **Questions.** A user decision is a structured prompt in the owner's own pane plus a `question open` record whose `--work` names the item it decides (its parent if the item has no ID yet). The owner records the explicit answer with `question answer` as soon as it is given, or a cancellation with `question cancel`. End no turn while an answered question's record is still open ([questions](https://github.com/andornaut/coordination-kit/blob/main/docs/reference/store.md#questions)).
-- **Holds.** An imported hold with no registered owner goes to the user through the games-workspace coordinator ([hold scope](https://github.com/andornaut/coordination-kit/blob/main/docs/reference/store.md#holds)).
-- **Status and audit.** Report from Coordination Kit's [`status`](https://github.com/andornaut/coordination-kit/blob/main/docs/reference/commands.md#status) and [`work list`](https://github.com/andornaut/coordination-kit/blob/main/docs/reference/commands.md#work-list), workspace-wide for backlog and request audits; report unavailable output explicitly.
+- **Evidence.** The Outcome names the integrated commit and reuses the existing check, release or deployment reference. Kit publication, consumer adoption and each game's deployment are separate targets.
+- **Acceptance.** Tech verifies real interactions and state changes on the integrated revision by activating controls and observing effects; source presence, screenshots and worker reports alone do not prove an interaction. Keep the checks and explicit gates the approved shipment boundary requires.
+- **Reporting.** Proposed, approved, implemented, checked, integrated, deployed and accepted stay distinct.
+- **Closure.** Link the release tag or runner receipt in the Outcome; useful product or design outcomes go in the work file.
+- **Holds.** An imported hold with no registered owner goes to the user through the games-workspace coordinator.
 
-### Art review
+## Art review
 
 Art owners and workers inspect each actual mockup and production artifact before presenting it or recording `work ready` or `work close`, against the cumulative latest instructions, applicable approved references and the specification, preserving approved details unless explicitly superseded. Check affected states, views and sizes, including visible pixel geometry and occlusion; DOM bounds alone are insufficient. Record the artifact or source pin and disclose deviations and unverified limits. Present incomplete or nonconforming work as WIP with its differences stated. Art review adds no delivery hold; fix-forward stays in force.
 
 ## Worktree location
 
-Each registered role runs in its app's primary checkout on the default branch (`cwd` in `ck crew list`) and edits there only to integrate (fast-forward only) and for bookkeeping; roles have no worktrees or branches of their own. Every other change happens, on either harness, in a worker worktree created with `git worktree add` at the explicit path `<repo>/.worktrees/<work-id>` on branch `<work-id>` from the default branch, with the worker running there.
+Each role runs in its app's primary checkout on the default branch and edits there only to integrate (fast-forward only) and for bookkeeping. Every other change happens in a worker worktree at `<repo>/.worktrees/<work-id>` on branch `<work-id>`.
 
 ## Resource cleanup
 
-- Use a reference whenever the consumer can resolve the exact bytes or record for the required lifetime: repository, commit and path; published asset and digest; or the existing authoritative evidence or decision ID. Verify the match and consumer access before releasing a copy. A scratch path or a Git object without durable custody is insufficient.
-- Keep a separate payload only when no usable reference serves a verified current need, recording the reason, work or original ID, owner, exact path, consumer and removal boundary; keep one authoritative copy when possible. Materialize bytes in scratch only for a check or operation that needs local files, and remove them after use.
-- Retain a coordination payload only while it has an exact live work, message or operation ID, or a verified current purpose with a named owner; record its path and retention boundary at creation. An ID alone does not justify keeping derived files after closure. Remove unassociated payloads with no verified current use.
-- Generated transaction data goes in the [transaction scratch tree](../guides/operations.md#transaction-scratch). At verified shipment, the owning role records the exact shipped repository and Git revision, then removes the work's proof archives, logs, screenshots, input snapshots and build outputs once their use ends. The shipped source traces back to the work; the historical proof bundle need not be reproducible byte for byte.
-- Keep one compact record: work or original message ID, owner, Git reference, outcome, relevant check and delivery IDs and the canonical design or decision reference. Before disposing of scratch, move durable decisions to their owning records and land required source changes. A retained file needs a specific open consumer, an active recovery need or an explicit hold with a removal boundary.
-- Delete merged, superseded and abandoned branches and their worktrees once the owner releases them and no live process, job, handoff or follow-up uses them. Resolve uncommitted edits first; keep work in progress. Catch missed cleanup at safe boundaries.
-- Skip routine recovery copies of transient data; an exception records the current consumer or recovery need, the smallest necessary payload and the removal boundary. Preserve authoritative distribution artifacts, live runtime data, scheduled backups an active policy requires and evidence protected by existing decisions.
+- Release a copy only once its consumer can resolve the exact bytes or record for the required lifetime; a scratch path or a Git object without durable custody is insufficient.
+- Generated transaction data goes in the [transaction scratch tree](../guides/operations.md#transaction-scratch); remove it at verified shipment once its use ends.
+- Delete branches and worktrees only once the owner releases them and nothing uses them; resolve uncommitted edits first and keep work in progress.
+- Preserve authoritative distribution artifacts, live runtime data, scheduled backups an active policy requires and evidence protected by existing decisions.

@@ -16,7 +16,6 @@ games-workspace coordinates crews, policy, decisions and approved delivery acros
 ## Handoffs
 
 - Route dependencies and record handling evidence.
-- [Forward kit requests](../design/game-policies.md#communication) to the Agents Workspace.
 - Act on each `coordination-kit/watchdog` report (3 guarded or failed wakes for one recipient) by routing it to the role that can clear it.
 - Run `npm run storage:check` at safe boundaries and route spent worktrees, transaction and other local scratch to its owner for removal.
 - Give runners Tech-approved revisions and route failures to Tech.
