@@ -111,7 +111,7 @@ Only the target harness needs to be available and have any required quota. The t
 
 A display-name change updates the conversation and project labels, skills and documentation (tmux window names come from the app's `short` or ID), keeps the registry ID and checkout path, and needs no outage.
 
-To change the coordinator's app ID, follow Coordination Kit's [rename procedure](https://github.com/andornaut/coordination-kit/blob/main/docs/guides/operations.md#rename-an-app-or-a-role), then rename the coordinator's instructions, `docs/roles/games-workspace.md`, to the new ID.
+To change the coordinator's app ID, follow Coordination Kit's [rename procedure](https://github.com/andornaut/coordination-kit/blob/main/docs/guides/operations.md#rename-an-app-or-a-role), then rename the coordinator's instructions, `docs/crews/games-workspace.md`, to the new ID.
 
 To rename the repository and checkout, prepare everything before opening one maintenance window:
 

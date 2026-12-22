@@ -44,7 +44,7 @@ root to switch to a verified live conversation in any harness.
 | [Guides](docs/guides/README.md)       | Getting started and this workspace's operations            |
 | [Reference](docs/reference/README.md) | Scripts, kit CLI invocation and configuration values       |
 | [Design](docs/design/README.md)       | Roles, authority and the canonical cross-game policies     |
-| [Roles](docs/roles/README.md)         | Role instructions that Workspace Kit sends to each session |
+| [Roles](docs/crews/README.md)         | Role instructions that Workspace Kit sends to each session |
 | [Work](docs/work/README.md)           | Coordinator work records (`gc-*`)                          |
 
 <a id="choose-a-setup"></a>

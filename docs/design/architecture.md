@@ -24,7 +24,7 @@ Every game has three permanent roles, Art, Gameplay and Tech. Each registered ki
 
 Substantive work goes to short-lived workers, each in its own worktree at `.worktrees/<work-id>` on branch `<work-id>`. The parent role reviews and integrates their results by fast-forward.
 
-Each role's instructions in [docs/roles/](../roles/README.md) define its responsibilities, boundaries and tools.
+Each role's instructions in [docs/crews/](../crews/README.md) define its responsibilities, boundaries and tools.
 
 ## How work flows
 

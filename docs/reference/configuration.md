@@ -17,7 +17,7 @@ Configure art assets in each game's asset declarations and build entry points (A
 | Key                                                                                                                        | Value                                                                |
 | -------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------- |
 | [`schema`](https://github.com/andornaut/coordination-kit/blob/main/docs/reference/configuration.md#the-configuration-file) | `2`                                                                  |
-| [`instructionsRoot`](https://github.com/andornaut/coordination-kit/blob/main/docs/reference/configuration.md#instructions) | `docs/roles` ([role instructions](../roles/README.md))               |
+| [`instructionsRoot`](https://github.com/andornaut/coordination-kit/blob/main/docs/reference/configuration.md#instructions) | `docs/crews` ([role instructions](../crews/README.md))               |
 | [`apps`](https://github.com/andornaut/coordination-kit/blob/main/docs/reference/configuration.md#apps-and-roles)           | `games-workspace` at `.`; each kit at `../<kit>`; each game as below |
 
 The kits here are `art-kit` and `game-kit`. Each game has the roles `art`, `gameplay` and `tech`, with `"defaultRole": "tech"`.

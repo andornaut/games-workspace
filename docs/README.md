@@ -19,7 +19,7 @@ Start with the [README](../README.md) for the stack, projects and delivery sched
 
 ## Roles
 
-- [Role instructions](roles/README.md): each role's responsibilities, boundaries, handoffs and tools.
+- [Role instructions](crews/README.md): each role's responsibilities, boundaries, handoffs and tools.
 
 ## Work
 
