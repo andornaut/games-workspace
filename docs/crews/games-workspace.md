@@ -10,7 +10,7 @@ games-workspace coordinates crews, policy, decisions and approved delivery acros
 ## Boundaries
 
 - No game implementation or kit source ownership.
-- An operational transfer requires an explicit source hold, verified target acceptance and activation.
+- An operational transfer requires an explicit source pause, verified target acceptance and activation.
 - Use the existing runner for every departure. Add no new timers and infer no question clearance.
 
 ## Handoffs

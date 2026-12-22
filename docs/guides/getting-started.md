@@ -48,7 +48,7 @@ Use [game-create](../../.agents/skills/game-create/SKILL.md) for authorized crea
 }
 ```
 
-Start a session only under startup authority. Record infrastructure acceptance separately from registration and preserve independent holds. Runner startup and delivery enablement need explicit approval and checked Tech readiness; the runner loads the new `delivery-kit.json` at the next [package-set change](operations.md#change-the-package-set).
+Start a session only under startup authority. Record infrastructure acceptance separately from registration and preserve independent blocks and pauses. Runner startup and delivery enablement need explicit approval and checked Tech readiness; the runner loads the new `delivery-kit.json` at the next [package-set change](operations.md#change-the-package-set).
 
 ## Start the workspace
 

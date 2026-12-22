@@ -13,4 +13,4 @@ description: Create a game repository and register its Art, Gameplay and Tech cr
 4. On the explicitly authorized harness, or the verified current one, run Workspace Kit's `start APP/CREW --harness HARNESS` for each of the three crews per the [session contract](contracts.md#sessions). Send infrastructure activation once; on continuation, reuse matching acceptance.
 5. Never activate the new game or change existing schedules or controls implicitly. Prepare deployment configuration and credential names only when requested.
 6. Verify config, scoped readiness, paused status, hooks, smoke tests and build, and track authorized pushes through exact-commit CI. Apply the [coordination storage rule](../../../docs/guides/operations.md#coordination-storage) to scratch and payloads.
-7. Report the added scope to `games-workspace` when another crew runs this skill. Report identities, HOLD and activation evidence, controls and remaining approvals.
+7. Report the added scope to `games-workspace` when another crew runs this skill. Report identities, block and activation evidence, controls and remaining approvals.

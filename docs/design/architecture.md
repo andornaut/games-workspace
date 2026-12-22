@@ -33,13 +33,13 @@ Each role's crew instructions in [docs/crews/](../crews/README.md) define its re
 3. Delivery Kit reports the gate, push, CI and deployment for the captured commit. The coordinator routes failures to Tech.
 4. The owner records acceptance and finishes the [work lifecycle](game-policies.md#work-lifecycle).
 
-Keep design and work specifications in Git with their app. Use the coordination store for current ownership, progress, questions and holds. The coordinator reconciles messages and blocked work on inbox notices, owner updates and requested reviews, following [monitoring](../guides/operations.md#monitoring).
+Keep design and work specifications in Git with their app. Use the coordination store for current ownership, progress and questions. The coordinator reconciles messages and blocked work on inbox notices, owner updates and requested reviews, following [monitoring](../guides/operations.md#monitoring).
 
 ## Ownership and authority
 
 - Only the user makes decisions. Roles ask through structured prompts with a recommendation first, and an unanswered question blocks only the work that depends on it.
 - The registry, crew instructions and tool lists grant no activation, write, publication or delivery authority.
-- Each role writes only in its app's checkout, its workers' worktrees and its own records. Only the owner writes its work, question and hold records. Only Coordination Kit writes the [registry](https://github.com/andornaut/coordination-kit/blob/main/docs/reference/registry.md#how-sessions-change).
+- Each role writes only in its app's checkout, its workers' worktrees and its own records. Only the owner writes its work and question records. Only Coordination Kit writes the [registry](https://github.com/andornaut/coordination-kit/blob/main/docs/reference/registry.md#how-sessions-change).
 - Delivery is never paused for polish. Required red gates, game-breaking failures and explicit user pauses are the only delivery blockers.
 - Shared product rules live in [game policies](game-policies.md); game-specific specifications stay with each game.
 
@@ -64,4 +64,4 @@ Games Workspace tracks this instance's configuration, kit pins, crew instruction
 
 Each other repository tracks its source, tests, configuration, lockfiles, design, approved work specifications and public decision lines, and keeps worker checkouts in its ignored `.worktrees/` (such as `archies-dog-walks/.worktrees/adw-0123/`). Independent backups and restore evidence live outside the coordinator checkout. GitHub releases hold the exact kit archives that consumer lockfiles pin and verify by checksum.
 
-Commit reviewable inputs. Keep live messages, questions, holds, private evidence, native IDs, locks, generated runtime files and secret values out of Git. Keep credential references in an approved configuration where required.
+Commit reviewable inputs. Keep live messages, questions, private evidence, native IDs, locks, generated runtime files and secret values out of Git. Keep credential references in an approved configuration where required.

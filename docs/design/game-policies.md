@@ -1,6 +1,6 @@
 # Cross-game policies
 
-These policies apply to every current and future game. Game-specific rules and explicit user decisions keep their scope. A rule changes only what it states: it authorizes no unapproved feature, releases no independent hold, activates or restarts no owner and keeps existing behavior it does not name. Policy approval alone does not establish consumer implementation or acceptance.
+These policies apply to every current and future game. Game-specific rules and explicit user decisions keep their scope. A rule changes only what it states: it authorizes no unapproved feature, lifts no block or pause, activates or restarts no owner and keeps existing behavior it does not name. Policy approval alone does not establish consumer implementation or acceptance.
 
 ## Ownership and communication
 
@@ -17,7 +17,7 @@ To define or change a policy:
 
 One approval is standing: each game's Tech self-approves adopting an announced kit release, recording `approved: APP/tech` in the work file.
 
-Route dependencies to the role that can clear them. Preserve file ownership maps, WIP, exact pins, recipient guards and independent holds. Unavailable question state is not clearance.
+Route dependencies to the role that can clear them. Preserve file ownership maps, WIP, exact pins, recipient guards, blocks and pauses. Unavailable question state is not clearance.
 
 An action on live state needs its own precondition: a checkout move needs affected writers stopped and delivery drained; a transfer, the owner's release and the recipient's acceptance; a native queue action, a supported binding.
 
@@ -332,7 +332,6 @@ Work records add no admission gate and never change delivery controls.
 - **Acceptance.** Tech verifies real interactions and state changes on the integrated revision by activating controls and observing effects; source presence, screenshots and worker reports alone do not prove an interaction. Keep the checks and explicit gates the approved shipment boundary requires.
 - **Reporting.** Proposed, approved, implemented, checked, integrated, deployed and accepted stay distinct.
 - **Closure.** Link the release tag or runner receipt in the Outcome; useful product or design outcomes go in the work file.
-- **Holds.** An imported hold with no registered owner goes to the user through the games-workspace coordinator.
 
 ## Art review
 

@@ -23,7 +23,7 @@ The game's operational owner pauses, resumes and submits ad hoc deliveries with 
 
 Use Workspace Kit's [package-set procedure](https://github.com/andornaut/workspace-kit/blob/main/docs/guides/operations.md#change-the-package-set) for a new Coordination Kit, Delivery Kit or Workspace Kit release, a `delivery-kit.json` change and any intentional runner replacement. In this workspace:
 
-- The [operational owner](../design/architecture.md#ownership-and-authority) runs the window and records the pins, delivery controls, schedules, pending decisions and holds.
+- The [operational owner](../design/architecture.md#ownership-and-authority) runs the window and records the pins, delivery controls, schedules, pending decisions and blocks.
 - Change the pins together, in one window. Stop only the runner with Delivery Kit's `runner stop`, which waits until every game is idle; `npm stop` also exits every frontend, including the coordinator running the window.
 - Install with `npm ci --ignore-scripts` and the `.nvmrc` Node version, then restart with `npm start`.
 - Preserve the desired delivery control and schedule, and verify the next normal deliveries.
@@ -49,7 +49,7 @@ Review on inbox notices, owner updates and explicit review requests. Use Deliver
 6. Close the input notice after handling it, linking existing dispositions on the originals, work records or accepted successors. Record a new receipt only for a result the existing records cannot express.
 7. Report current counts from Coordination Kit with each unresolved item's owner and next boundary, including unavailable scopes. Claim a drained backlog only when no open messages remain and visibility is complete.
 
-Adding or changing a workspace trigger or schedule requires user approval. Preserve hold and activation guards when communicating with held owners.
+Adding or changing a workspace trigger or schedule requires user approval. Preserve pauses and activation guards when communicating with paused owners.
 
 ## Coordination storage
 
@@ -62,7 +62,7 @@ Count each location once and check usage at safe boundaries and before allocatin
 
 - Record app receipts in the existing work item or message, linking exact revisions, outcomes and durable decisions. Keep design decisions in their owning records. Use a [verified reference](../design/game-policies.md#resource-cleanup) when the consumer can use one.
 - Apply [resource cleanup](../design/game-policies.md#resource-cleanup) at shipment and transaction closure, even below the threshold. While reconciling a backlog, keep full queue, status and history exports in transaction scratch. Close the reconciliation with counts, dispositions and links for unresolved originals, decisions and unavailable scope, then delete its exports and rehearsal copies once references and consumers clear. Record cleanup counts, verification and retained exceptions in a compact receipt. Routine cleanup makes no backup, restore or archive of closed metadata.
-- At safe boundaries, reconcile retained payloads against live work, message and operation records. A folder name or historical reference alone is insufficient. Remove closed derived payloads and unassociated files with no verified current use. Preserve unique unshipped work, unresolved questions and active holds.
+- At safe boundaries, reconcile retained payloads against live work, message and operation records. A folder name or historical reference alone is insufficient. Remove closed derived payloads and unassociated files with no verified current use. Preserve unique unshipped work, unresolved questions and blocked work.
 - Prune the store with Coordination Kit's [prune procedure](https://github.com/andornaut/coordination-kit/blob/main/docs/guides/operations.md#prune-the-store) at a verified idle and drained boundary. Account for every bookkeeping location outside the kit's managed roots, including any external backup and restore locations.
 
 ### Transaction scratch
