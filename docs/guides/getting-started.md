@@ -52,4 +52,4 @@ Start a session only under startup authority. Record infrastructure acceptance s
 
 ## Start the workspace
 
-Run `npm start`. [Operations](operations.md) covers delivery, monitoring, storage and sessions.
+Run `npm start -- --harness claude` to create every crew's session; `npm start` alone resumes existing sessions. [Operations](operations.md) covers delivery, monitoring, storage and sessions.

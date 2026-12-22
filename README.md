@@ -19,7 +19,7 @@ Clone the game and kit repositories next to this checkout at the paths in [`coor
 
 ```sh
 npm ci --ignore-scripts
-npm start
+npm start -- --harness claude
 ```
 
 [Getting started](docs/guides/getting-started.md) covers this workspace's setup and adding a game.

@@ -4,13 +4,13 @@ Run every command from the primary games-workspace checkout, or pass its absolut
 
 ## Repository scripts
 
-| Command                   | Runs                                   | Use                                                                                                                     |
-| ------------------------- | -------------------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
-| `npm ci --ignore-scripts` | npm                                    | Install the pinned kits with the Node version in `.nvmrc`                                                               |
-| `npm start`               | `workspace-kit start --harness claude` | [Start or resume](../guides/operations.md#start-and-stop-the-workspace) every crew's Claude session and the root runner |
-| `npm stop`                | `workspace-kit stop --all`             | Stop the workspace                                                                                                      |
-| `npm run storage:check`   | `node scripts/storage-check.mjs`       | Report [coordination storage](../guides/operations.md#coordination-storage) usage by folder                             |
-| `make check`              | `tests/container/check-stock`          | ShellCheck and Markdown lint in isolated containers, locally and in CI                                                  |
+| Command                   | Runs                             | Use                                                                                                             |
+| ------------------------- | -------------------------------- | --------------------------------------------------------------------------------------------------------------- |
+| `npm ci --ignore-scripts` | npm                              | Install the pinned kits with the Node version in `.nvmrc`                                                       |
+| `npm start`               | `workspace-kit start`            | [Resume](../guides/operations.md#start-and-stop-the-workspace) every existing session and start the root runner |
+| `npm stop`                | `workspace-kit stop --all`       | Stop the workspace                                                                                              |
+| `npm run storage:check`   | `node scripts/storage-check.mjs` | Report [coordination storage](../guides/operations.md#coordination-storage) usage by folder                     |
+| `make check`              | `tests/container/check-stock`    | ShellCheck and Markdown lint in isolated containers, locally and in CI                                          |
 
 [Start and stop the workspace](../guides/operations.md#start-and-stop-the-workspace) covers starting or stopping only some sessions.
 

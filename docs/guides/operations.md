@@ -86,7 +86,7 @@ Each role is a Coordination Kit crew. Its sessions run in their app's primary ch
 
 ### Start and stop the workspace
 
-Run `npm start` after a reboot, a crash or a partial start to resume the Claude conversations and the root runner, and `npm stop` before rebooting or to put the workspace idle. To start or stop only some sessions, run `./node_modules/.bin/workspace-kit start CREW... --harness HARNESS` or `stop NAME...`, which leave the runner alone. To recover a session, run `start` for its crew. Workspace Kit's [operations guide](https://github.com/andornaut/workspace-kit/blob/main/docs/guides/operations.md) defines the behavior.
+Run `npm start` after a reboot, a crash or a partial start to resume every existing session and start the root runner; add `-- --harness claude` to also create missing sessions. Run `npm stop` before rebooting or to put the workspace idle. To start or stop only some sessions, run `./node_modules/.bin/workspace-kit start CREW... --harness HARNESS` or `stop NAME...`, which leave the runner alone. To recover a session, run `start` for its crew. Workspace Kit's [operations guide](https://github.com/andornaut/workspace-kit/blob/main/docs/guides/operations.md) defines the behavior.
 
 To change harness, run `workspace-kit start CREW --harness OTHER`, then `workspace-kit stop --crew CREW --harness HARNESS` for the old one; without `--crew`, `stop` ends every session of that harness. No transfer record is needed: the new session rebuilds its state as below and takes the crew's work items.
 
