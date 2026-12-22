@@ -32,4 +32,4 @@ ck() { node "$root/node_modules/@andornaut/coordination-kit/dist/cli.js" --root 
 dk() { node "$root/node_modules/@andornaut/delivery-kit/dist/cli.js" --root "$root" "$@"; }
 ```
 
-This workspace's role [addresses](https://github.com/andornaut/coordination-kit/blob/main/docs/reference/commands.md#addresses) are `games-workspace` for the coordinator, the app ID for a kit (`delivery-kit`) and `APP/ROLE` for a game role (`ada-the-navigator/tech`). Delivery Kit commands take the game's app ID.
+This workspace's role [addresses](https://github.com/andornaut/coordination-kit/blob/main/docs/reference/commands.md#addresses) are `games-workspace` for the coordinator, the app ID for a kit (`game-kit`) and `APP/ROLE` for a game role (`ada-the-navigator/tech`). Delivery Kit commands take the game's app ID.

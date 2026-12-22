@@ -25,6 +25,8 @@ An action on live state needs its own precondition: a checkout move needs affect
 
 ## Communication
 
+Coordination Kit, Delivery Kit and Workspace Kit belong to the Dev Workspace, which has its own store: roles send requests for them to `games-workspace`, which forwards them to the Dev Workspace.
+
 Every role, on either harness, uses the one Coordination Kit store in the games-workspace checkout through the [coordinator-installed CLI](../reference/commands.md#kit-clis), never `npx` or a game-local copy. Delivery Kit is pinned and run at the workspace root only. Coordination Kit's [message reference](https://github.com/andornaut/coordination-kit/blob/main/docs/reference/messages.md) defines sending, wakes, the inbox and closing.
 
 - **Send** only when a specific recipient must act, decide or collect a required handoff; routine progress and proof stay in the work record or handoff. Check first for an open request with the same recipient and action. If the required action or evidence changes, send one follow-up that links the unchanged original and states the change. Address one role, link related work (`--link work:ID`) and reuse the message key on retries.
