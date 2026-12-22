@@ -15,7 +15,7 @@ To define or change a policy:
 
 ## Decisions and ownership guards
 
-Implement requested or approved scope only; a question is not authorization. The decision's owner opens a visible structured prompt in its own session, recommendation first, with exact text and options, and keeps it until the user explicitly answers or cancels. Silence, elapsed time and transport acceptance are not decisions.
+Implement requested or approved scope only; a question is not authorization. The decision's owner opens a visible structured prompt in its own session, recommendation first, with exact text and options, and keeps it until the user explicitly answers or cancels. Silence, elapsed time and transport acceptance are not decisions. One approval is standing: each game's Tech self-approves adopting an announced kit release, recording `approved: APP/tech` in the work file.
 
 Route dependencies to the role that can clear them. Only the owner resolves its questions and holds ([work lifecycle](#work-lifecycle)). Preserve file ownership maps, WIP, exact pins, recipient guards and independent holds. Unavailable question state is not clearance.
 
@@ -65,7 +65,7 @@ Every interactive owner (game roles, kits and the coordinator) starts in its man
 
 - Integrate approved, reviewed work into local main promptly after focused relevant checks. Workers run focused checks; the integration owner runs combined full gates on the exact integrated revision before publication or deployment. Avoid repeated full feature-branch gates. Rules and design changes ship with the behavior they describe.
 - Reporting an immutable prior release does not freeze later approved integration; each candidate needs its own exact-revision gates.
-- Kit owners may publish after required CI passes on the exact release commit. Each game's Tech self-approves adopting an announced kit release, recording `approved: APP/tech` in the work file; other live pin changes follow their own authorization.
+- Kit owners may publish after required CI passes on the exact release commit. Live pin changes follow their own [authorization](#decisions-and-ownership-guards).
 - Working games that pass mandatory gates ship on the normal cadence despite known visual or design regressions, unfinished approved refinements or missing final acceptance. Fix forward, without rollback or polish-based delivery holds. Game-breaking failures, required red gates and explicit user delivery pauses still block. Unknown feature authority limits that feature, not unrelated releases.
 - Scheduled and user-authorized ad hoc releases use the existing Delivery Kit runner and the [same exact-commit workflow](../guides/operations.md#delivery); the operational owner submits ad hoc releases through its request command.
 - Acceptance stays open until its clauses are proved, even after deployment. Worker READY, source presence and a successful deployment alone do not prove complete behavior.

@@ -23,7 +23,7 @@ The project skills, including Coordination Kit's and Workspace Kit's managed ski
 The committed `coordination-kit.json` describes this workspace ([values](../reference/configuration.md#coordination-kitjson)).
 
 1. Through the approved harness, create or select the coordinator project and conversation in this checkout. Verify the returned project and conversation IDs, working directory and parentage, and reconcile an ambiguous creation before retrying.
-2. In that conversation, run `ck role join games-workspace`. Each other role joins from its own conversation with `ck role join ADDRESS`, where the address is the app ID for a kit and `APP/ROLE` for a game role.
+2. In that conversation, run `ck role join games-workspace`. Each other role joins from its own conversation with `ck role join ADDRESS`, using the role's [address](../reference/commands.md#kit-clis).
 3. Run `./node_modules/.bin/workspace-kit check`, which also runs Coordination Kit's and Delivery Kit's checks. Verify a Codex control socket or Claude Remote Control connection separately.
 
 When recovering a workspace, preserve the existing `.coordination-kit/` store and independent backups.
