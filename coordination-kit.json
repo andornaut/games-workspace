@@ -26,10 +26,6 @@
       "roles": ["art", "gameplay", "tech"],
       "defaultRole": "tech"
     },
-    "coordination-kit": {
-      "short": "coord",
-      "path": "../coordination-kit"
-    },
     "game-kit": {
       "path": "../game-kit"
     },
