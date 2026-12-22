@@ -19,7 +19,7 @@ Every game has three permanent roles, Art, Gameplay and Tech. Each registered ki
 
 - Art and Gameplay design and build within their scope through workers.
 - Tech owns the game's `main`, integrates reviewed work and supplies checked source and pins. Tech is each game's default role and receives its delivery messages. The coordinator takes over delivery operations only after a verified transfer.
-- Art Kit and Game Kit roles own their kit's source, interfaces, checks and releases. Coordination Kit, Delivery Kit and Workspace Kit are developed in the Dev Workspace.
+- Art Kit and Game Kit roles own their kit's source, interfaces, checks and releases. Coordination Kit, Delivery Kit and Workspace Kit are developed in the Agents Workspace.
 - The games-workspace coordinator owns shared policy, routing, the registry, monitoring and the status audit. It coordinates; it does not implement game or kit work.
 
 Substantive work goes to short-lived workers, each in its own worktree at `.worktrees/<work-id>` on branch `<work-id>`. The parent role reviews and integrates their results by fast-forward.
