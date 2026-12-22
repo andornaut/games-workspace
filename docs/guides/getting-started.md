@@ -34,9 +34,9 @@ Use [game-create](../../.agents/skills/game-create/SKILL.md) for authorized crea
 
 1. Prepare the game repository on `main` with its source, checks, kit pins, lockfile and a schema 1 `delivery-kit.json` ([values](../reference/configuration.md#delivery-kitjson)). For a new game, set `cron` to an approved unused minute, omit `deploy` until deployment is separately approved, and start `gate` with type checking and a small boot smoke suite, keeping any check that hosted CI does not cover. Meet Delivery Kit's [Git settings](https://github.com/andornaut/delivery-kit/blob/main/docs/reference/configuration.md#git-settings).
 2. Add `.worktrees/` to the game's `.gitignore`. Every crew runs in the game's primary checkout on `main`, so verify that each session starts there.
-3. Add the game's entry, such as the object below as `apps.example-app`, to this checkout's `coordination-kit.json`, and commit it. Art, Gameplay and Tech use the shared crew instructions in [docs/crews/](../crews/README.md).
+3. Add the game's entry, such as the object below as `apps.example-app`, to this checkout's `coordination-kit.json` and commit it, then run `ck init`, which writes Coordination Kit's section into each app's local `AGENTS.md`. Art, Gameplay and Tech use the shared crew instructions in [docs/crews/](../crews/README.md).
 4. Install the game's locked dependencies in its primary checkout. From this checkout, run `./node_modules/.bin/workspace-kit check`, then start each crew with `./node_modules/.bin/workspace-kit start example-app/CREW --harness HARNESS`, which creates its conversation, joins it and sends its startup instructions. Verify actual replies and harness capability.
-5. After the approved Tech activation and before runner startup, the registered Tech initializes `paused` [delivery control](operations.md#delivery-control).
+5. After the approved Tech activation and before runner startup, the registered Tech pauses the app with `dk delivery pause example-app --reason TEXT` ([delivery control](operations.md#delivery-control)) and verifies `dk status`.
 
 ```json
 {
