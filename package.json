@@ -2,6 +2,7 @@
   "name": "games-workspace",
   "private": true,
   "scripts": {
+    "check": "workspace-kit check",
     "prepare": "husky",
     "start": "workspace-kit start",
     "stop": "workspace-kit stop --all",

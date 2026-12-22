@@ -19,23 +19,12 @@ Clone the game and kit repositories next to this checkout at the paths in [`coor
 
 ```sh
 npm ci --ignore-scripts
-npm start -- --harness claude
+npm start -- --harness claude   # create each crew's session
+npm start                       # later: resume them
+npm stop
 ```
 
-[Getting started](docs/guides/getting-started.md) covers this workspace's setup and adding a game.
-
-## Agent conversations
-
-Across harnesses, group single-role projects under Games Workspace and
-multi-role projects under their own checkout's project wherever the harness
-supports assigning conversations to projects. Codex uses the Games Workspace
-directory for the coordinator and the kit conversations so they appear
-together on mobile. Ada the Navigator, Archie and Chibi each use their own
-checkout for their Art, Gameplay and Tech group. Run repository commands with
-the crew's registered checkout as the working directory.
-
-From a shell in tmux, run `npm exec -- workspace-kit pick` at the workspace
-root to switch to a verified live conversation in any harness.
+[Getting started](docs/guides/getting-started.md) covers this workspace's setup and adding a game. Workspace Kit's [getting started](https://github.com/andornaut/workspace-kit/blob/main/docs/guides/getting-started.md) and [operations](https://github.com/andornaut/workspace-kit/blob/main/docs/guides/operations.md) cover sessions.
 
 ## Documentation
 
