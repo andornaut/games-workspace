@@ -13,7 +13,7 @@ Set up the games-workspace coordinator checkout after [Workspace Kit's getting s
 From the primary games-workspace checkout, install the pinned kits. Kit commands in these guides run with the CLIs installed here (`node node_modules/@andornaut/<kit>/dist/cli.js --root <checkout>`, or `./node_modules/.bin/workspace-kit`), never `npx` or a game-local copy.
 
 ```sh
-npm ci --ignore-scripts
+npm ci --ignore-scripts && npm run prepare
 ```
 
 The project skill [game-create](../../.agents/skills/game-create/SKILL.md) is committed in `.agents/skills/` with the `.claude/skills` link.

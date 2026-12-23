@@ -25,7 +25,7 @@ Use Workspace Kit's [package-set procedure](https://github.com/andornaut/workspa
 
 - The [operational owner](../design/architecture.md#ownership-and-authority) runs the window and records the pins, delivery controls, schedules, pending decisions and blocks.
 - Change the pins together, in one window. Stop only the runner with Delivery Kit's `runner stop`, which waits until every game is idle; `npm stop` also exits every frontend, including the coordinator running the window.
-- Install with `npm ci --ignore-scripts` and the `.nvmrc` Node version, then restart with `npm start`.
+- Install with `npm ci --ignore-scripts && npm run prepare` and the `.nvmrc` Node version, then restart with `npm start`.
 - Preserve the desired delivery control and schedule, and verify the next normal deliveries.
 
 ## Monitoring
