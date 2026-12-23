@@ -1,0 +1,8 @@
+node_modules/
+.*-kit/
+.worktrees/
+.codex-attachments/
+package-lock.json
+AGENTS.md
+CLAUDE.md
+GEMINI.md

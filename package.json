@@ -3,6 +3,8 @@
   "private": true,
   "scripts": {
     "check": "workspace-kit check",
+    "format": "prettier --write .",
+    "lint": "prettier --check .",
     "prepare": "husky",
     "start": "workspace-kit start",
     "stop": "workspace-kit stop --all",
