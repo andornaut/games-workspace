@@ -3,7 +3,8 @@
   "tmuxSessionSuffix": "games",
   "harnesses": {
     "claude": { "mode": "bypass", "remoteControl": true },
-    "codex": { "mode": "bypass" }
+    "codex": { "mode": "bypass" },
+    "mistral": { "mode": "bypass" }
   },
   "delivery": { "managed": true, "notify": ["games-workspace"] }
 }
