@@ -100,7 +100,7 @@ Follow Coordination Kit's [rename procedure](https://github.com/andornaut/coordi
 
 ## Conventions
 
-- `make check` runs ShellCheck and Markdown lint in isolated containers. Husky runs lint-staged with Prettier before each commit.
+- `make check` runs ShellCheck, the Prettier check and Markdown lint in isolated containers. Husky runs lint-staged with Prettier before each commit.
 - Test suites and harnesses run in isolated containers with only the project checkout and scratch writable. Preserve per-job CPU, memory and worker caps.
 - Tooling runs through a CLI or an imported Node module. Shell is limited to thin build wrappers, and there is no Python.
 - Store project file references, including attachment paths, relative to their owning checkout, and resolve them against that checkout where an interface needs an absolute path.
