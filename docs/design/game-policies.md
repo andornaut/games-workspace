@@ -246,7 +246,7 @@ Before game version 1.0, host only the current build's required assets and bank,
 
 Check for Service Worker and Cache Storage before starting the production installer or entering the game. If either is missing, stop loading progress and show one readable failure panel with no action.
 
-Required assets load before game entry. A recoverable failure shows **Loading failed**, **Some game files could not load. Try again.** and **Retry** through the published game-kit loading-failure presentation, readable even if the normal font fails, with the Retry label in the visible text colour of the game's primary Start button. Retry is explicit, at most one load attempt in flight, on the single top loading bar like new loads; success continues and another failure returns to the same error. Saves and optional-asset placeholders stay.
+Required assets load before game entry. A recoverable failure shows **Loading failed**, **Some game files could not load. Try again.** and **Retry** through the published game-kit loading-failure presentation, readable even if the normal font fails, with the Retry label in the visible text colour of the game's primary Start button. Retry is explicit, at most one load attempt in flight, on the single top loading bar like new loads; success continues and another failure returns to the same error. When the device's storage is full, the body is **This device's storage is full. Free some space, then try again.**, with the same title and Retry. Saves and optional-asset placeholders stay.
 
 ### Updates
 
