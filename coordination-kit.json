@@ -13,8 +13,7 @@
       "short": "archie",
       "path": "../archies-dog-walks",
       "crews": ["art", "gameplay", "tech"],
-      "defaultCrew": "tech",
-      "summaries": { "maxTotalKB": 60 }
+      "defaultCrew": "tech"
     },
     "art-kit": {
       "path": "../art-kit"
