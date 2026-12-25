@@ -1,10 +1,9 @@
 {
-  "schema": 6,
+  "schema": 7,
+  "mode": "bypass",
   "tmuxSessionSuffix": "games",
   "harnesses": {
-    "claude": { "mode": "bypass", "remoteControl": true },
-    "codex": { "mode": "bypass" },
-    "mistral": { "mode": "bypass" }
+    "claude": { "remoteControl": true }
   },
   "delivery": { "managed": true, "notify": ["games-workspace"] }
 }
