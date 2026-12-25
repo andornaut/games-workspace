@@ -30,12 +30,13 @@ npm run check                                # verify the configuration
 
 ## Documentation
 
-| Section                         | Contents                                                   |
-| ------------------------------- | ---------------------------------------------------------- |
-| [Guides](docs/guides/README.md) | Getting started and this workspace's operations            |
-| [Design](docs/design/README.md) | Crews, authority and the canonical cross-game policies     |
-| [Crews](docs/crews/README.md)   | Crew instructions that Workspace Kit sends to each session |
-| [Work](docs/work/README.md)     | Coordinator work records (`gc-*`)                          |
+| Section                               | Contents                                                   |
+| ------------------------------------- | ---------------------------------------------------------- |
+| [Guides](docs/guides/README.md)       | Getting started and this workspace's operations            |
+| [Design](docs/design/README.md)       | Crews, authority and the canonical cross-game policies     |
+| [Crews](docs/crews/README.md)         | Crew instructions that Workspace Kit sends to each session |
+| [Summaries](docs/summaries/README.md) | What closed work decided and still holds, by topic         |
+| [Work](docs/work/README.md)           | Coordinator work records (`gc-*`)                          |
 
 ## Delivery
 

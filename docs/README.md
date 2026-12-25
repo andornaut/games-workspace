@@ -16,6 +16,10 @@ Start with the [README](../README.md) for the projects and delivery schedule. Ea
 
 - [Crew instructions](crews/README.md): each crew's responsibilities, boundaries, handoffs and tools.
 
+## Summaries
+
+- [Summaries](summaries/README.md): what the closed work records decided and still holds, by topic. Read them before the records.
+
 ## Work
 
-- [Coordinator work records](work/README.md): one `gc-*` record per coordinator request.
+- [Coordinator work records](work/README.md): the `gc-*` records that no summary covers yet.

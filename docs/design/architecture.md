@@ -51,7 +51,7 @@ Games Workspace tracks this instance's configuration, kit pins, crew instruction
 | ------------------------------------------------------- | ------- | ------------------------------------------------------------------------------------------------------------------------------- |
 | `coordination-kit.json`, `workspace-kit.json`, `.nvmrc` | yes     | Workspace configuration                                                                                                         |
 | `package.json`, `package-lock.json`                     | yes     | The pinned Coordination Kit, Delivery Kit and Workspace Kit releases                                                            |
-| `docs/`                                                 | yes     | Guides, design, shared policy, crew instructions and work records                                                               |
+| `docs/`                                                 | yes     | Guides, design, shared policy, crew instructions, summaries and work records                                                    |
 | `scripts/`, `tests/container/`, `Makefile`              | yes     | The storage check and the isolated `make check` wrappers                                                                        |
 | `.agents/skills/`, `.claude/skills`                     | yes     | The game-create skill and the Claude Code link                                                                                  |
 | `.github/`                                              | yes     | Source check and AI attribution workflows, Dependabot configuration                                                             |

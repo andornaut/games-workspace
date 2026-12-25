@@ -151,7 +151,7 @@ Every game homepage has these sections, in order:
 2. One compact **About** or **Highlights** section: a short gameplay summary or up to three brief highlights.
 3. The [Controls section](#game-website-controls), which ends the page. No footer or footer navigation.
 
-Chibi and Archie also omit the homepage navigation bar. Archie omits all public Tuning and Gallery pages but keeps the asset paths the game uses.
+No homepage has a navigation bar. Archie omits all public Tuning and Gallery pages but keeps the asset paths the game uses.
 
 Keep the reading order and one content column at every width; the hero may pair art and copy when wide and stack them when narrow. Use comparable hierarchy and density across homepages, with each game's own assets and identity in its existing site build. Preserve functionality and page metadata.
 
@@ -280,10 +280,10 @@ The current game/runtime release version, not the save schema version or save ag
 - One **Cheats** button sits directly in the Menu or Pause modal, whichever applies. Ada and Chibi use a shared modal with a title, a top-right X and a bottom primary Back; both return one layer to the invoking Menu or Pause with focus on the Cheats entry.
 - Archie opens Cheats and Settings as full-screen pages. Page Back, Escape and system Back return one layer to the invoking Menu or Pause with focus on the entry.
 - Cheats actions are grouped logically, in a modal or page sized to the game's controls. Ada uses two logical columns without scrolling.
-- Cheats act on the real save like normal play: progress, unlocks, currency, achievements and statistics from cheats, cheated runs and run-link runs are saved, banked and earned as usual, with no cheat session. Cheats also work on Start/title and apply to the next Play or Continue.
+- Cheats act on the real save like normal play: progress, unlocks, currency, achievements and statistics from cheats, cheated runs and run-link runs are saved, banked and earned as usual, with no cheat session. A Chibi run link saves completion only for a stage its map already opens. Cheats also work on Start/title and apply to the next Play or Continue.
 - Grants that add an amount (currency, resources) are buttons adding a fixed amount per press.
 - Keep ordinary first-time tips and hints; game menus have no **Show tips again** control.
-- Ada and Chibi offer **Restart** on their Start screens; it keeps what that game's rules list. Archie offers **Reset save**, which clears saved progress, only as the last action in Cheats, never in its normal menu or Settings.
+- Ada and Chibi offer **Restart** on their Start screens, and Chibi also on its finish celebration; it keeps what that game's rules list. Archie offers **Reset save**, which clears saved progress, only as the last action in Cheats, never in its normal menu or Settings.
 - Archie's **Reset save** stays visible, enabled only when a valid saved game exists: disabled before first play and after a confirmed reset. Default data written at startup is not a saved game. While disabled, tap, hold, keyboard and programmatic activation are blocked.
 - Reset save requires confirmation before clearing all saved progress, including achievements. Cancel and X leave the save intact. Device preferences stored apart from progress survive.
 - Each game lists its cheats in its own cheats spec.

@@ -37,11 +37,11 @@ Review on inbox notices, owner updates and explicit review requests. Use Deliver
 - Each recipient collects its own originals from its bound session.
 - Review gaps in closed work in batches. Start with existing work evidence, then published source and delivery receipts for the work ID. For new work, record the integrated revision with its CI, release or runner receipt. Report closed evidence gaps in delivery audits.
 - Record durable questions and each owner's latest answer reference without answer text, separately from local markers and native prompt visibility. Where Codex history leaves the live prompt unknown, verify it with its owner or report the missing evidence and preserve its guard.
-- Native queue reads are separate from the durable inbox. Check worker lineage under the actual parent, and report partial lineage, unavailable worker queues and refused acknowledgments under that parent with a reason and next boundary.
+- Ask a parent session about its workers: the kits do not read worker queues. Report what is unavailable under that parent with a reason and next boundary. One unreadable session does not void the evidence from others.
 
 ### Review pass
 
-1. Inventory open messages and ready work items for every registered game, kit and coordinator crew, including verified workers through supported queue reads and parent evidence. An idle session can still have a backlog.
+1. Inventory open messages and ready work items for every registered game, kit and coordinator crew, and use the parents' reports for their workers. An idle session can still have a backlog.
 2. Work from exact originals and owner dispositions. Prioritize user replies and dependency unblockers, then independent work.
 3. Use the existing owner pull for unread, unconfirmed or ambiguous cases. Send new confirmed unblockers as crew messages. Reconcile ambiguity before any retry and preserve guarded originals.
 4. Surface pending user decisions through their owning session's structured prompt. Never answer or cancel another owner's question, interrupt or restart its turn, or treat silence as a decision. Route release failures and cross-role dependencies to the role that can resolve them.
