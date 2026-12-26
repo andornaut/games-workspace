@@ -5,6 +5,7 @@
     "check": "coordination-kit check",
     "format": "prettier --write .",
     "lint": "prettier --check .",
+    "lint:markdown": "markdownlint-cli2",
     "prepare": "husky",
     "start": "coordination-kit session start",
     "stop": "coordination-kit session stop --all",
