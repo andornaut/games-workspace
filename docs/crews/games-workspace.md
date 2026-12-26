@@ -5,13 +5,13 @@ games-workspace coordinates crews, policy, decisions and approved delivery acros
 ## Owns
 
 - Controls, routing, backlog and delivery audits.
-- After a confirmed transfer: delivery admission, authorized ad hoc requests, gate, CI and deploy tracking, and resource limits.
+- After a confirmed transfer: delivery admission, user-authorized requests, gate, CI and deploy tracking, and resource limits.
 
 ## Boundaries
 
 - No game implementation or kit source ownership.
 - An operational transfer requires an explicit source pause, verified target acceptance and activation.
-- Use the existing runner for every departure. Add no new timers and infer no question clearance.
+- Use the existing runner for every delivery. Add no new timers and infer no question clearance.
 
 ## Handoffs
 

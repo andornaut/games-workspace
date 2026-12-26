@@ -7,7 +7,7 @@ Day-to-day operation of this workspace. [Getting started](getting-started.md#ins
 The [development and delivery policy](../design/game-policies.md#development-and-delivery) defines integration and release eligibility. The [work lifecycle](../design/game-policies.md#work-lifecycle) records progress, evidence and acceptance.
 
 1. Art and Gameplay hand Tech an exact branch and commit. Tech reviews it and merges it into the game's local `main` once its tests pass. Kit owners integrate their approved work the same way. The integrating owner removes the branch and worktree as part of landing.
-2. One root Delivery Kit runner delivers every game on the schedule in the [README](../../README.md#delivery). The operational owner can submit a user-authorized ad hoc delivery to the same runner.
+2. One root Delivery Kit runner delivers every game on the schedule in the [README](../../README.md#delivery). The operational owner can submit a user-authorized delivery to the same runner.
 3. GitHub Actions builds each delivered commit and deploys it to Cloudflare. Delivery Kit's [runner reference](https://github.com/andornaut/delivery-kit/blob/main/docs/reference/runner.md#deliveries) defines the gate, push, CI watch and documentation-only path.
 4. Failures are fixed forward with a new change on `main`. Failed trees are never retried unchanged, and nothing is reverted.
 
@@ -15,7 +15,7 @@ The gate is a fast subset run through the game's Make targets, which run its own
 
 ### Delivery control
 
-The game's operational owner pauses, resumes and submits ad hoc deliveries with Delivery Kit's [delivery controls](https://github.com/andornaut/delivery-kit/blob/main/docs/guides/operations.md#pause-and-resume), naming the requester in the reason. Tech readiness and blockers stay separate from desired control.
+The game's operational owner pauses, resumes and submits user-authorized deliveries with Delivery Kit's [delivery controls](https://github.com/andornaut/delivery-kit/blob/main/docs/guides/operations.md#pause-and-resume), naming the requester in the reason. Tech readiness and blockers stay separate from desired control.
 
 <a id="update-a-runner"></a>
 
