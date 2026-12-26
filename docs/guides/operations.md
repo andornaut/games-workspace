@@ -81,7 +81,7 @@ Every build input belongs in the repository or an immutable published dependency
 
 A role's sessions run in its project's primary checkout on the default branch; the three roles of a game share its checkout. A role edits there only to integrate (fast-forward) and for bookkeeping; all other changes happen in [worker worktrees](../design/game-policies.md#worktree-location).
 
-- Coordination Kit [names each session](https://github.com/andornaut/coordination-kit/blob/main/docs/design/architecture.md#session-identity): a role's first session is its project's `short` plus the role (`ada-tech`, `archie-art`, `chibi-gameplay`), or the project ID for a kit or the coordinator; one on another harness adds that harness (`ada-tech-codex`). The name is the conversation title and the window in tmux session `claude-games` or `codex-games`.
+- Coordination Kit [names each session](https://github.com/andornaut/coordination-kit/blob/main/docs/design/architecture.md#session-identity) after its role: the project's `short` plus the role (`ada-tech`, `archie-art`, `chibi-gameplay`), or the project ID for a kit or the coordinator. A role's sessions on different harnesses share the name. The name is the conversation title and the window in tmux session `claude-games` or `codex-games`.
 - Moving windows preserves processes and does not activate a session.
 
 ### Start and stop the workspace
