@@ -17,7 +17,7 @@ Coordination Kit keeps messages, questions and session records in one journal un
 
 ### Crews
 
-- Gameplay writes exact rules, values and copy into the design docs together with the implementation, and keeps proposals apart from decided rules ([Gameplay](../crews/gameplay.md), gc-0003).
+- Gameplay writes exact rules, values and copy into the design docs together with the implementation, and keeps proposals apart from decided rules (Gameplay role instructions, gc-0003).
 
 ### Checks
 
