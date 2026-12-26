@@ -1,19 +1,19 @@
 {
-  "schema": 3,
-  "apps": {
+  "schema": 4,
+  "projects": {
     "ada-the-navigator": {
       "name": "Ada the Navigator",
       "short": "ada",
       "path": "../ada-the-navigator",
-      "crews": ["art", "gameplay", "tech"],
-      "defaultCrew": "tech"
+      "roles": ["art", "gameplay", "tech"],
+      "defaultRole": "tech"
     },
     "archies-dog-walks": {
       "name": "Archie",
       "short": "archie",
       "path": "../archies-dog-walks",
-      "crews": ["art", "gameplay", "tech"],
-      "defaultCrew": "tech"
+      "roles": ["art", "gameplay", "tech"],
+      "defaultRole": "tech"
     },
     "art-kit": {
       "path": "../art-kit"
@@ -22,8 +22,8 @@
       "name": "Chibi",
       "short": "chibi",
       "path": "../chibis-way-home",
-      "crews": ["art", "gameplay", "tech"],
-      "defaultCrew": "tech"
+      "roles": ["art", "gameplay", "tech"],
+      "defaultRole": "tech"
     },
     "game-kit": {
       "path": "../game-kit"
@@ -31,6 +31,19 @@
     "games-workspace": {
       "short": "games",
       "path": "."
+    }
+  },
+  "launch": {
+    "mode": "bypass",
+    "tmuxSessionSuffix": "games",
+    "harnesses": {
+      "claude": {
+        "remoteControl": true
+      }
+    },
+    "delivery": {
+      "managed": true,
+      "notify": ["games-workspace"]
     }
   }
 }

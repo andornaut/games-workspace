@@ -1,9 +1,0 @@
-{
-  "schema": 7,
-  "mode": "bypass",
-  "tmuxSessionSuffix": "games",
-  "harnesses": {
-    "claude": { "remoteControl": true }
-  },
-  "delivery": { "managed": true, "notify": ["games-workspace"] }
-}
