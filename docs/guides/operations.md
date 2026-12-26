@@ -1,6 +1,6 @@
 # Operations
 
-Day-to-day operation of this workspace. [Getting started](getting-started.md#install) says how kit commands run, [Architecture](../design/architecture.md) defines ownership and state. Each kit's operations guide covers its own procedures: [Workspace Kit](https://github.com/andornaut/workspace-kit/blob/main/docs/guides/operations.md), [Delivery Kit](https://github.com/andornaut/delivery-kit/blob/main/docs/guides/operations.md) and [Coordination Kit](https://github.com/andornaut/coordination-kit/blob/main/docs/guides/operations.md).
+Day-to-day operation of this workspace. [Getting started](getting-started.md#install) says how kit commands run, [Architecture](../design/architecture.md) defines ownership and state. Each kit's operations guide covers its own procedures: [Coordination Kit](https://github.com/andornaut/coordination-kit/blob/main/docs/guides/operations.md) and [Delivery Kit](https://github.com/andornaut/delivery-kit/blob/main/docs/guides/operations.md).
 
 ## Delivery
 
@@ -21,7 +21,7 @@ The game's operational owner pauses, resumes and submits user-authorized deliver
 
 ### Change the package set
 
-Use Workspace Kit's [package-set procedure](https://github.com/andornaut/workspace-kit/blob/main/docs/guides/operations.md#change-the-package-set) for a new Coordination Kit, Delivery Kit or Workspace Kit release, a `delivery-kit.json` change and any intentional runner replacement. In this workspace:
+Use Coordination Kit's [upgrade procedure](https://github.com/andornaut/coordination-kit/blob/main/docs/guides/operations.md#upgrade) for a new Coordination Kit or Delivery Kit release, a `delivery-kit.json` change and any intentional runner replacement. In this workspace:
 
 - The [operational owner](../design/architecture.md#ownership-and-authority) runs the window and records the pins, delivery controls, schedules, pending decisions and blocks.
 - Change the pins together, in one window. Stop only the runner with Delivery Kit's `runner stop`, which waits until every game is idle; `npm stop` also exits every frontend, including the coordinator running the window.
@@ -41,9 +41,9 @@ Review on inbox notices, owner updates and explicit review requests. Use Deliver
 
 ### Review pass
 
-1. Inventory open messages and ready work items for every registered game, kit and coordinator crew, and use the parents' reports for their workers. An idle session can still have a backlog.
+1. Inventory open messages and ready work items for every registered game, kit and coordinator role, and use the parents' reports for their workers. An idle session can still have a backlog.
 2. Work from exact originals and owner dispositions. Prioritize user replies and dependency unblockers, then independent work.
-3. Use the existing owner pull for unread, unconfirmed or ambiguous cases. Send new confirmed unblockers as crew messages. Reconcile ambiguity before any retry and preserve guarded originals.
+3. Use the existing owner pull for unread, unconfirmed or ambiguous cases. Send new confirmed unblockers as role messages. Reconcile ambiguity before any retry and preserve guarded originals.
 4. Surface pending user decisions through their owning session's structured prompt. Never answer or cancel another owner's question, interrupt or restart its turn, or treat silence as a decision. Route release failures and cross-role dependencies to the role that can resolve them.
 5. Escalate open items and watchdog wake failure reports in one packet per owner with each exact ID, blocker and next action, and reuse it while those facts are unchanged. Ask owners to close finished or stalled jobs after preserving diagnostics. Retain protected live resources and unresolved ownership.
 6. Close the input notice after handling it, linking existing dispositions on the originals, work records or accepted successors. Record a new receipt only for a result the existing records cannot express.
@@ -58,9 +58,9 @@ Adding or changing a workspace trigger or schedule requires user approval. Prese
 | 10 GB | Ceiling for coordination bookkeeping: journal, shared state, runner bookkeeping, backups and scratch |
 | 8 GB  | Prioritize verified cleanup and defer discretionary allocations that would exceed the ceiling        |
 
-Count each location once and check usage at safe boundaries and before allocating scratch. Inbox handling and delivery continue at any level. `npm run storage:check` reports the largest folders of `.coordination-kit/`, `.delivery-kit/`, `.workspace-kit/` and `.worktrees/`, sets `cleanupRequired` at 8 GB and fails above the 10 GB ceiling or when a directory cannot be measured. Route the largest spent directories to their owners at the same boundary. The check adds no delivery gate.
+Count each location once and check usage at safe boundaries and before allocating scratch. Inbox handling and delivery continue at any level. `npm run storage:check` reports the largest folders of `.coordination-kit/`, `.delivery-kit/` and `.worktrees/`, sets `cleanupRequired` at 8 GB and fails above the 10 GB ceiling or when a directory cannot be measured. Route the largest spent directories to their owners at the same boundary. The check adds no delivery gate.
 
-- Record app receipts in the existing work item or message, linking exact revisions, outcomes and durable decisions. Keep design decisions in their owning records. Use a [verified reference](../design/game-policies.md#resource-cleanup) when the consumer can use one.
+- Record project receipts in the existing work item or message, linking exact revisions, outcomes and durable decisions. Keep design decisions in their owning records. Use a [verified reference](../design/game-policies.md#resource-cleanup) when the consumer can use one.
 - Apply [resource cleanup](../design/game-policies.md#resource-cleanup) at shipment and transaction closure, even below the threshold. While reconciling a backlog, keep full queue, status and history exports in transaction scratch. Close the reconciliation with counts, dispositions and links for unresolved originals, decisions and unavailable scope, then delete its exports and rehearsal copies once references and consumers clear. Record cleanup counts, verification and retained exceptions in a compact receipt. Routine cleanup makes no backup, restore or archive of closed metadata.
 - At safe boundaries, reconcile retained payloads against live work, message and operation records. A folder name or historical reference alone is insufficient. Remove closed derived payloads and unassociated files with no verified current use. Preserve unique unshipped work, unresolved questions and blocked work.
 - Prune the store with Coordination Kit's [prune procedure](https://github.com/andornaut/coordination-kit/blob/main/docs/guides/operations.md#prune-the-store) at a verified idle and drained boundary. Account for every bookkeeping location outside the kit's managed roots, including any external backup and restore locations.
@@ -79,16 +79,16 @@ Every build input belongs in the repository or an immutable published dependency
 
 ## Sessions
 
-Each role is a Coordination Kit crew. Its sessions run in their app's primary checkout on the default branch; the three crews of a game share its checkout. A crew edits there only to integrate (fast-forward) and for bookkeeping; all other changes happen in [worker worktrees](../design/game-policies.md#worktree-location).
+A role's sessions run in its project's primary checkout on the default branch; the three roles of a game share its checkout. A role edits there only to integrate (fast-forward) and for bookkeeping; all other changes happen in [worker worktrees](../design/game-policies.md#worktree-location).
 
-- Workspace Kit [names each session](https://github.com/andornaut/workspace-kit/blob/main/docs/design/architecture.md#session-names): a crew's first session is its app's `short` plus the role (`ada-tech`, `archie-art`, `chibi-gameplay`), or the app ID for a kit or the coordinator; later ones add a number (`ada-tech-2`). The name is the conversation title and the window in tmux session `claude-games` or `codex-games`.
+- Coordination Kit [names each session](https://github.com/andornaut/coordination-kit/blob/main/docs/design/architecture.md#session-identity): a role's first session is its project's `short` plus the role (`ada-tech`, `archie-art`, `chibi-gameplay`), or the project ID for a kit or the coordinator; one on another harness adds that harness (`ada-tech-codex`). The name is the conversation title and the window in tmux session `claude-games` or `codex-games`.
 - Moving windows preserves processes and does not activate a session.
 
 ### Start and stop the workspace
 
-Run `npm start` after a reboot, a crash or a partial start to resume every existing session and start the root runner; add `-- --harness claude` to also create missing sessions. Run `npm stop` before rebooting or to put the workspace idle. To start or stop only some sessions, run `./node_modules/.bin/workspace-kit start CREW... --harness HARNESS` or `stop CREW...`, which leave the runner alone. To recover a session, run `start` for its crew. Workspace Kit's [operations guide](https://github.com/andornaut/workspace-kit/blob/main/docs/guides/operations.md) defines the behavior.
+Run `npm start` after a reboot, a crash or a partial start to resume every existing session and start the root runner; add `-- --harness claude` to also create missing sessions. Run `npm stop` before rebooting or to put the workspace idle. To start or stop only some sessions, run `./node_modules/.bin/coordination-kit session start ADDRESS... --harness HARNESS` or `session stop ADDRESS...`, which leave the runner alone. To recover a session, run `session start` for its role. Coordination Kit's [running sessions](https://github.com/andornaut/coordination-kit/blob/main/docs/guides/run-sessions.md) defines the behavior.
 
-To change harness, run `workspace-kit start CREW --harness OTHER`, then `workspace-kit stop CREW --harness HARNESS` for the old one; without `CREW`, `stop` ends every session of that harness. No transfer record is needed: the new session rebuilds its state as below and takes the crew's work items.
+To change harness, run `coordination-kit session start ADDRESS --harness OTHER --lead`, then `session stop ADDRESS --harness HARNESS` for the old one; without `ADDRESS`, `session stop` ends every session of that harness. No transfer record is needed: the new session rebuilds its state as below and takes the role's work items.
 
 ### Resume a role
 
@@ -96,7 +96,7 @@ A session keeps no checkpoint file: it rebuilds its state from `git worktree lis
 
 ## Rename the coordinator
 
-Follow Coordination Kit's [rename procedure](https://github.com/andornaut/coordination-kit/blob/main/docs/guides/operations.md#rename-an-app-or-a-crew), and rename `docs/crews/games-workspace.md` to the new ID.
+Follow Coordination Kit's [rename procedure](https://github.com/andornaut/coordination-kit/blob/main/docs/guides/operations.md#rename-a-project-or-a-role), and rename `docs/roles/games-workspace.md` to the new ID.
 
 ## Conventions
 

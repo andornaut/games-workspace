@@ -9,12 +9,12 @@ Start with the [README](../README.md) for the projects and delivery schedule. Ea
 
 ## Design
 
-- [Architecture](design/architecture.md): crews, work flow, authority and where state lives.
+- [Architecture](design/architecture.md): roles, work flow, authority and where state lives.
 - [Cross-game policies](design/game-policies.md): the canonical shared product and development rules.
 
-## Crews
+## Roles
 
-- [Crew instructions](crews/README.md): each crew's responsibilities, boundaries, handoffs and tools.
+- [Role instructions](roles/README.md): each role's responsibilities, boundaries, handoffs and tools.
 
 ## Summaries
 

@@ -1,6 +1,6 @@
 # Games Workspace
 
-Games Workspace coordinates the crews, shared policies and delivery of Ada the Navigator, Archie and Chibi. It runs on [Workspace Kit](https://github.com/andornaut/workspace-kit), [Delivery Kit](https://github.com/andornaut/delivery-kit) and [Coordination Kit](https://github.com/andornaut/coordination-kit).
+Games Workspace coordinates the roles, shared policies and delivery of Ada the Navigator, Archie and Chibi. It runs on [Coordination Kit](https://github.com/andornaut/coordination-kit) and [Delivery Kit](https://github.com/andornaut/delivery-kit).
 
 <a id="choose-a-setup"></a>
 
@@ -20,23 +20,23 @@ Clone the projects next to this checkout at the paths in [`coordination-kit.json
 
 ```sh
 npm ci --ignore-scripts && npm run prepare   # install, then set up the git hook
-npm start -- --harness claude                # create each crew's session
+npm start -- --harness claude                # create each role's session
 npm start                                    # later: resume them
 npm stop
 npm run check                                # verify the configuration
 ```
 
-[Getting started](docs/guides/getting-started.md) covers this workspace's setup and adding a game. Workspace Kit's [getting started](https://github.com/andornaut/workspace-kit/blob/main/docs/guides/getting-started.md) and [operations](https://github.com/andornaut/workspace-kit/blob/main/docs/guides/operations.md) cover sessions.
+[Getting started](docs/guides/getting-started.md) covers this workspace's setup and adding a game. Coordination Kit's [running sessions](https://github.com/andornaut/coordination-kit/blob/main/docs/guides/run-sessions.md) covers sessions.
 
 ## Documentation
 
-| Section                               | Contents                                                   |
-| ------------------------------------- | ---------------------------------------------------------- |
-| [Guides](docs/guides/README.md)       | Getting started and this workspace's operations            |
-| [Design](docs/design/README.md)       | Crews, authority and the canonical cross-game policies     |
-| [Crews](docs/crews/README.md)         | Crew instructions that Workspace Kit sends to each session |
-| [Summaries](docs/summaries/README.md) | What closed work decided and still holds, by topic         |
-| [Work](docs/work/README.md)           | Coordinator work records (`gc-*`)                          |
+| Section                               | Contents                                                      |
+| ------------------------------------- | ------------------------------------------------------------- |
+| [Guides](docs/guides/README.md)       | Getting started and this workspace's operations               |
+| [Design](docs/design/README.md)       | Roles, authority and the canonical cross-game policies        |
+| [Roles](docs/roles/README.md)         | Role instructions that Coordination Kit sends to each session |
+| [Summaries](docs/summaries/README.md) | What closed work decided and still holds, by topic            |
+| [Work](docs/work/README.md)           | Coordinator work records (`gc-*`)                             |
 
 ## Delivery
 

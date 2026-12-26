@@ -15,7 +15,7 @@ To define or change a policy:
 
 ## Decisions and ownership guards
 
-One approval is standing: each game's Tech self-approves adopting an announced kit release, recording `approved: APP/tech` in the work file.
+One approval is standing: each game's Tech self-approves adopting an announced kit release, recording `approved: PROJECT/tech` in the work file.
 
 Route dependencies to the role that can clear them. Preserve file ownership maps, WIP, exact pins, recipient guards, blocks and pauses. Unavailable question state is not clearance.
 
@@ -23,7 +23,7 @@ An action on live state needs its own precondition: a checkout move needs affect
 
 ## Communication
 
-Coordination Kit, Delivery Kit and Workspace Kit belong to the Agents Workspace; send kit requests there with `msg send --workspace /home/andornaut/src/github.com/andornaut/agents-workspace --to CREW`. Delivery Kit is pinned and run at the workspace root only.
+Coordination Kit and Delivery Kit belong to the Agents Workspace; send kit requests there with `msg send --workspace /home/andornaut/src/github.com/andornaut/agents-workspace --to ROLE`. Delivery Kit is pinned and run at the workspace root only.
 
 Communication authorizes no activation, interruption, restart or routing change. Adding or changing a workspace trigger or schedule requires user approval.
 
@@ -44,7 +44,7 @@ The coordinator owns communication health and escalation and receives `coordinat
 
 ### Resource admission
 
-Admission uses only the one-minute load average, below twice the CPU count: Delivery Kit's default [`loadLimit`](https://github.com/andornaut/delivery-kit/blob/main/docs/reference/configuration.md#app-delivery-kitjson) for scheduled and requested deliveries, which games do not set, and the same limit for every other container. Every game and kit that starts check containers admits them through an identical `tests/container/admit` script, which exits 75 at or above the limit. A container keeps at most four CPUs and four test workers. Every container launched for the games-workspace (gate check containers, other checks, browser tools, previews) has a 4 GiB memory ceiling, applied at its next clean launch or, for a resident needing replacement, at an idle, drained boundary. These caps add no admission conditions.
+Admission uses only the one-minute load average, below twice the CPU count: Delivery Kit's default [`loadLimit`](https://github.com/andornaut/delivery-kit/blob/main/docs/reference/configuration.md#project-delivery-kitjson) for scheduled and requested deliveries, which games do not set, and the same limit for every other container. Every game and kit that starts check containers admits them through an identical `tests/container/admit` script, which exits 75 at or above the limit. A container keeps at most four CPUs and four test workers. Every container launched for the games-workspace (gate check containers, other checks, browser tools, previews) has a 4 GiB memory ceiling, applied at its next clean launch or, for a resident needing replacement, at an idle, drained boundary. These caps add no admission conditions.
 
 ## Testing
 
@@ -335,11 +335,11 @@ Work records add no admission gate and never change delivery controls.
 
 ## Art review
 
-Art owners and workers inspect each actual mockup and production artifact before presenting it or recording `work ready` or `work close`, against the cumulative latest instructions, applicable approved references and the specification, preserving approved details unless explicitly superseded. Check affected states, views and sizes, including visible pixel geometry and occlusion; DOM bounds alone are insufficient. Record the artifact or source pin and disclose deviations and unverified limits. Present incomplete or nonconforming work as WIP with its differences stated. Art review adds no delivery hold; fix-forward stays in force.
+Art owners and workers inspect each actual mockup and production artifact before presenting it or recording `work close`, against the cumulative latest instructions, applicable approved references and the specification, preserving approved details unless explicitly superseded. Check affected states, views and sizes, including visible pixel geometry and occlusion; DOM bounds alone are insufficient. Record the artifact or source pin and disclose deviations and unverified limits. Present incomplete or nonconforming work as WIP with its differences stated. Art review adds no delivery hold; fix-forward stays in force.
 
 ## Worktree location
 
-Each role runs in its app's primary checkout on the default branch and edits there only to integrate (fast-forward only) and for bookkeeping. Every other change happens in a worker worktree at `<repo>/.worktrees/<work-id>` on branch `<work-id>`.
+Each role runs in its project's primary checkout on the default branch and edits there only to integrate (fast-forward only) and for bookkeeping. Every other change happens in a worker worktree at `<repo>/.worktrees/<work-id>` on branch `<work-id>`.
 
 ## Resource cleanup
 

@@ -8,7 +8,6 @@ const cleanupThresholdBytes = 8_000_000_000;
 const directories = {
   coordinationKit: new URL("../.coordination-kit/", import.meta.url),
   deliveryKit: new URL("../.delivery-kit/", import.meta.url),
-  workspaceKit: new URL("../.workspace-kit/", import.meta.url),
   worktrees: new URL("../.worktrees/", import.meta.url),
 };
 
