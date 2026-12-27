@@ -25,6 +25,7 @@ Use Coordination Kit's [upgrade procedure](https://github.com/andornaut/coordina
 
 - The [operational owner](../design/architecture.md#ownership-and-authority) runs the window and records the pins, delivery controls, schedules, pending decisions and blocks.
 - Change the pins together, in one window. Stop only the runner with Delivery Kit's `runner stop`, which waits until every game is idle; `npm stop` also exits every frontend, including the coordinator running the window.
+- When `delivery-kit check` reports `workflow-pin-mismatch`, each game's Tech moves its hosted workflow pins to the new release's commit on local `main` while the runner is stopped.
 - Install with `npm ci --ignore-scripts && npm run prepare` and the `.nvmrc` Node version, then restart with `npm start`.
 - Preserve the desired delivery control and schedule, and verify the next normal deliveries.
 

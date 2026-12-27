@@ -345,5 +345,5 @@ Each role runs in its project's primary checkout on the default branch and edits
 
 - Release a copy only once its consumer can resolve the exact bytes or record for the required lifetime; a scratch path or a Git object without durable custody is insufficient.
 - Generated transaction data goes in the [transaction scratch tree](../guides/operations.md#transaction-scratch); remove it at verified shipment once its use ends.
-- Delete branches and worktrees only once the owner releases them and nothing uses them; resolve uncommitted edits first and keep work in progress.
+- Delete merged, superseded and abandoned branches and their worktrees once the owner releases them and nothing uses them, uncommitted edits included, without saving a patch or archive first. Keep work in progress.
 - Preserve authoritative distribution artifacts, live runtime data, scheduled backups an active policy requires and evidence protected by existing decisions.

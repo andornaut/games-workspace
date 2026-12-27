@@ -11,7 +11,7 @@ Games Workspace configures Coordination Kit and Delivery Kit for Ada the Navigat
 
 ## Kit pins
 
-Games pin Game Kit as a dependency and Art Kit as a dev dependency, both to GitHub release tarballs. Coordination Kit and Delivery Kit are pinned and run only at the games-workspace root. Games call Delivery Kit's hosted workflow and actions at the commit of the root's Delivery Kit release.
+Games pin Game Kit as a dependency and Art Kit as a dev dependency, both to GitHub release tarballs. Coordination Kit and Delivery Kit are pinned and run only at the games-workspace root. Games call Delivery Kit's hosted workflow and actions at the commit of a release whose hosted code matches the root's Delivery Kit release; `check` reports a mismatch.
 
 ## Roles and sessions
 
