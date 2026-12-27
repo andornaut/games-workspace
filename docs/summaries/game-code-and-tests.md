@@ -17,7 +17,3 @@ The games share a way to layer source, build generated systems and test them. Th
 - A game uses the published Game Kit or Art Kit API where one exists and accepts its behaviour instead of keeping a copy. A capability moves into a kit when a second game needs it or it fits the kit closely ([shared code](../design/game-policies.md#shared-code), [gc-0061](../work/gc-0061.md)).
 - A game's routine tests finish in under 10 minutes, locally and hosted (gc-0080).
 - Routine tests validate the committed art and do not rebuild it. After an input or producer changes, regenerate only the affected outputs with Art Kit's `--regenerate`; a full rebuild is a separate, occasional check (gc-0080).
-
-## Limits
-
-- Ada still pins digests of its spawn plans, saved campaign and ore fields as lasting tests, and replaces the values with each deliberate change ([spawn plans](https://github.com/andornaut/ada-the-navigator/blob/main/src/model/spawnPlanDigest.test.ts), against gc-0028).
