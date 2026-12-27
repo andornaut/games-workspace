@@ -44,7 +44,7 @@ The coordinator owns communication health and escalation and receives `coordinat
 
 ### Resource admission
 
-Admission uses only the one-minute load average, below twice the CPU count: Delivery Kit's default [`loadLimit`](https://github.com/andornaut/delivery-kit/blob/main/docs/reference/configuration.md#project-delivery-kitjson) for scheduled and requested deliveries, which games do not set, and the same limit for every other container. Every game and kit that starts check containers admits them through an identical `tests/container/admit` script, which exits 75 at or above the limit. A container keeps at most four CPUs and four test workers. Every container launched for the games-workspace (gate check containers, other checks, browser tools, previews) has a 4 GiB memory ceiling, applied at its next clean launch or, for a resident needing replacement, at an idle, drained boundary. These caps add no admission conditions.
+Admission uses only the one-minute load average, below twice the CPU count, for gate containers and every other container. Delivery Kit does not check the load, so a refusal inside a gate fails that commit's gate: retry it with `delivery ship PROJECT`, which needs no new commit. Every game and kit that starts check containers admits them through an identical `tests/container/admit` script, which exits 75 at or above the limit. A container keeps at most four CPUs and four test workers. Every container launched for the games-workspace (gate check containers, other checks, browser tools, previews) has a 4 GiB memory ceiling, applied at its next clean launch or, for a resident needing replacement, at an idle, drained boundary. These caps add no admission conditions.
 
 ## Testing
 

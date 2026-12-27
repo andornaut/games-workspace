@@ -15,7 +15,7 @@ Read the installed Coordination Kit configuration and Delivery Kit configuration
 Follow [add a game](../../../docs/guides/getting-started.md#add-a-game). In addition:
 
 - Preserve other projects, schedules, paused controls, state and artifacts. Add no runner, timer, daemon, manual wake or delivery.
-- Delivery Kit runs no gate container: the `gate` targets run the game's own check container (at most four CPUs and 4 GiB) under the default `loadLimit`.
+- Delivery Kit runs no gate container: the `gate` targets run the game's own check container (at most four CPUs and 4 GiB), which `tests/container/admit` refuses to start at a one-minute load of twice the CPU count or more.
 - The root runner loads each `delivery-kit.json` at startup, so the new game delivers only after the [package-set procedure](../../../docs/guides/operations.md#change-the-package-set). Runner startup and delivery enablement need a separate checked Tech READY and explicit activation. Only an actual scheduled receipt proves coverage.
 
 ## Sessions
