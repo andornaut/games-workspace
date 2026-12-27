@@ -1,6 +1,6 @@
 # Games Workspace
 
-Games Workspace coordinates the roles, shared policies and delivery of Ada the Navigator, Archie and Chibi. It runs on [Coordination Kit](https://github.com/andornaut/coordination-kit) and [Delivery Kit](https://github.com/andornaut/delivery-kit).
+Games Workspace coordinates the roles, shared policies and delivery of Ada the Navigator, Archie and Chibi. It also hosts the session of GamepadAutoBars, which the shared game policies and delivery schedule do not cover. It runs on [Coordination Kit](https://github.com/andornaut/coordination-kit) and [Delivery Kit](https://github.com/andornaut/delivery-kit).
 
 <a id="choose-a-setup"></a>
 
@@ -13,6 +13,7 @@ Games Workspace coordinates the roles, shared policies and delivery of Ada the N
 | [Chibi](https://github.com/andornaut/chibis-way-home)               | Game    | Source, design, build and CI workflow                        |
 | [Game Kit](https://github.com/andornaut/game-kit)                   | Library | Shared TypeScript runtime, input, UI, layout and Phaser code |
 | [Art Kit](https://github.com/andornaut/art-kit)                     | Library | Build-time raster, frame, font and Aseprite asset tools      |
+| [GamepadAutoBars](https://github.com/andornaut/GamepadAutoBars)     | Addon   | World of Warcraft addon, with its own release process        |
 
 ## Get started
 
