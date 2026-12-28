@@ -23,7 +23,7 @@ An action on live state needs its own precondition: a checkout move needs affect
 
 ## Communication
 
-Coordination Kit and Delivery Kit belong to the Agents Workspace; send kit requests there with `msg send --workspace /home/andornaut/src/github.com/andornaut/agents-workspace --to ROLE`. Delivery Kit is pinned and run at the workspace root only.
+Coordination Kit and Delivery Kit belong to the Agents Workspace; send kit requests there with `msg send --to ROLE`. Delivery Kit is pinned and run at the workspace root only.
 
 Communication authorizes no activation, interruption, restart or routing change. Adding or changing a workspace trigger or schedule requires user approval.
 
