@@ -6,15 +6,15 @@ Games Workspace coordinates the roles, shared policies and delivery of Ada the N
 
 ## Projects
 
-| Project                                                             | Kind    | Contents                                                     |
-| ------------------------------------------------------------------- | ------- | ------------------------------------------------------------ |
-| [Ada the Navigator](https://github.com/andornaut/ada-the-navigator) | Game    | Source, design, build and CI workflow                        |
-| [Archie](https://github.com/andornaut/archies-dog-walks)            | Game    | Source, design, build and CI workflow                        |
-| [Chibi](https://github.com/andornaut/chibis-way-home)               | Game    | Source, design, build and CI workflow                        |
-| [Game Kit](https://github.com/andornaut/game-kit)                   | Library | Shared TypeScript runtime, input, UI, layout and Phaser code |
-| [Art Kit](https://github.com/andornaut/art-kit)                     | Library | Build-time raster, frame, font and Aseprite asset tools      |
-| [GamepadAutoBars](https://github.com/andornaut/GamepadAutoBars)     | Addon   | World of Warcraft addon, with its own release process        |
-| SteamControllerCompanion                                            | Addon   | World of Warcraft addon, with its own release process        |
+| Project                                                                           | Kind    | Contents                                                     |
+| --------------------------------------------------------------------------------- | ------- | ------------------------------------------------------------ |
+| [Ada the Navigator](https://github.com/andornaut/ada-the-navigator)               | Game    | Source, design, build and CI workflow                        |
+| [Archie](https://github.com/andornaut/archies-dog-walks)                          | Game    | Source, design, build and CI workflow                        |
+| [Chibi](https://github.com/andornaut/chibis-way-home)                             | Game    | Source, design, build and CI workflow                        |
+| [Game Kit](https://github.com/andornaut/game-kit)                                 | Library | Shared TypeScript runtime, input, UI, layout and Phaser code |
+| [Art Kit](https://github.com/andornaut/art-kit)                                   | Library | Build-time raster, frame, font and Aseprite asset tools      |
+| [GamepadAutoBars](https://github.com/andornaut/GamepadAutoBars)                   | Addon   | World of Warcraft addon, with its own release process        |
+| [SteamControllerCompanion](https://github.com/andornaut/SteamControllerCompanion) | Addon   | World of Warcraft addon, with its own release process        |
 
 ## Get started
 
