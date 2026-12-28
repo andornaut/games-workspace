@@ -36,6 +36,11 @@
       "path": "../GamepadAutoBars",
       "name": "GamepadAutoBars",
       "short": "autobars"
+    },
+    "steamcontrollercompanion": {
+      "name": "SteamControllerCompanion",
+      "short": "steam",
+      "path": "../SteamControllerCompanion"
     }
   },
   "launch": {
