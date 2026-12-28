@@ -5,7 +5,7 @@ description: Create a game repository and register its Art, Gameplay and Tech ro
 
 # game-create
 
-`<root>` is the primary games-workspace checkout. Kit commands run with the CLIs installed there (`node <root>/node_modules/@andornaut/<kit>/dist/cli.js --root <root>`). Create only the requested infrastructure under the supplied display name. Invent no gameplay, story, assets, licence or publication plan; creation authorizes no production deployment, credentials or resident runner. Existing games, kits, the coordinator, their sessions, holds, questions and cadences stay unchanged.
+`<root>` is the primary games-workspace checkout. Kit commands run with the CLIs installed there (`node <root>/node_modules/@andornaut/<kit>/dist/cli.js --workspace <root>`). Create only the requested infrastructure under the supplied display name. Invent no gameplay, story, assets, licence or publication plan; creation authorizes no production deployment, credentials or resident runner. Existing games, kits, the coordinator, their sessions, holds, questions and cadences stay unchanged.
 
 1. Read `coordination-kit.json`, the pinned kit docs and [contracts.md](contracts.md). Use the schemas and commands of the installed releases.
 2. Check the slug and checkout against local and remote repositories. Create a public repository only with explicit authorization, using existing authentication, and build the starter per the [repository contract](contracts.md#repository).

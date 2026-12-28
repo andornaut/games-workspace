@@ -10,7 +10,7 @@ Set up the games-workspace coordinator checkout after [Coordination Kit's gettin
 
 ## Install
 
-From the primary games-workspace checkout, install the pinned kits. Kit commands in these guides run with the CLIs installed here (`node node_modules/@andornaut/<kit>/dist/cli.js --root <checkout>`, or `./node_modules/.bin/<kit>`), never `npx` or a game-local copy.
+From the primary games-workspace checkout, install the pinned kits. Kit commands in these guides run with the CLIs installed here (`node node_modules/@andornaut/<kit>/dist/cli.js --workspace <checkout>`, or `./node_modules/.bin/<kit>`), never `npx` or a game-local copy.
 
 ```sh
 npm ci --ignore-scripts && npm run prepare
