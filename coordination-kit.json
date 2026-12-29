@@ -45,7 +45,6 @@
   },
   "launch": {
     "mode": "bypass",
-    "tmuxSessionSuffix": "games",
     "harnesses": {
       "claude": {
         "remoteControl": true
