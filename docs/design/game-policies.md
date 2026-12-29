@@ -33,7 +33,8 @@ The coordinator owns communication health and escalation and receives `coordinat
 
 ## Development and delivery
 
-- Integrate approved, reviewed work into local main promptly after focused relevant checks. Workers run focused checks; the integration owner runs combined full gates on the exact integrated revision before publication or deployment. Avoid repeated full feature-branch gates. Rules and design changes ship with the behavior they describe.
+- Integrate approved, reviewed work into local main promptly after focused relevant checks. Workers run focused checks; the integration owner runs combined full gates on the exact integrated revision before publication or deployment. Avoid repeated full feature-branch gates, except to make an earlier delivery. Rules and design changes ship with the behavior they describe.
+- **Ship at the earliest delivery.** Every approved change goes into the next delivery it can make. If a change arrives during a check, add it and restart the check when it can still finish in time. An early delivery comes before saving a repeated check. Never name a later delivery without the blocker and a time estimate for the work. Do not hold finished work for approval nobody asked for.
 - Reporting an immutable prior release does not freeze later approved integration; each candidate needs its own exact-revision gates.
 - Kit owners may publish after required CI passes on the exact release commit. Live pin changes follow their own [authorization](#decisions-and-ownership-guards).
 - Working games that pass mandatory gates ship on the normal cadence despite known visual or design regressions, unfinished approved refinements or missing final acceptance. Fix forward, without rollback or polish-based delivery holds. Game-breaking failures, required red gates and explicit user delivery pauses still block. Unknown feature authority limits that feature, not unrelated releases.
