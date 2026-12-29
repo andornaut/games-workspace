@@ -13,7 +13,7 @@
   },
   "devDependencies": {
     "@andornaut/coordination-kit": "https://github.com/andornaut/coordination-kit/releases/download/v0.50.1/coordination-kit-0.50.1.tgz",
-    "@andornaut/delivery-kit": "https://github.com/andornaut/delivery-kit/releases/download/v0.37.1/delivery-kit-0.37.1.tgz",
+    "@andornaut/delivery-kit": "https://github.com/andornaut/delivery-kit/releases/download/v0.37.2/delivery-kit-0.37.2.tgz",
     "husky": "^9.1.7",
     "lint-staged": "^17.7.1",
     "markdownlint-cli2": "0.25.0",
