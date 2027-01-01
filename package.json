@@ -12,8 +12,8 @@
     "storage:check": "node scripts/storage-check.mjs"
   },
   "devDependencies": {
-    "@andornaut/coordination-kit": "https://github.com/andornaut/coordination-kit/releases/download/v0.54.0/coordination-kit-0.54.0.tgz",
-    "@andornaut/delivery-kit": "https://github.com/andornaut/delivery-kit/releases/download/v0.37.2/delivery-kit-0.37.2.tgz",
+    "@andornaut/coordination-kit": "https://github.com/andornaut/coordination-kit/releases/download/v0.55.0/coordination-kit-0.55.0.tgz",
+    "@andornaut/delivery-kit": "https://github.com/andornaut/delivery-kit/releases/download/v0.38.0/delivery-kit-0.38.0.tgz",
     "husky": "^9.1.7",
     "lint-staged": "^17.7.1",
     "markdownlint-cli2": "0.25.0",
